@@ -9,8 +9,9 @@ const columns = [
   {
     title: "Club",
     links: [
+      { href: "/about", label: "About & history" },
       { href: "/projects", label: "Projects" },
-      { href: "/team", label: "Current team" },
+      { href: "/team", label: "Team by year" },
       { href: "/alumni", label: "Alumni" },
       { href: "/join", label: "Apply to join" },
     ],
@@ -18,7 +19,10 @@ const columns = [
   {
     title: "Resources",
     links: [
+      { href: "/posts", label: "Flight notes & posts" },
+      { href: "/sponsors", label: "Sponsors" },
       { href: "/documentation", label: "Technical docs" },
+      { href: "/themes", label: "Theme lab" },
       { href: "/contact", label: "Support" },
     ],
   },
@@ -46,10 +50,10 @@ export function SiteFooter() {
             The aerial robotics club of BITS Pilani, Hyderabad Campus. Building and flying since 2019.
           </p>
           <div className="mt-6 flex gap-5 text-haze">
-            <a href={socials.instagram} aria-label="Instagram" className="hover:text-fog">
+            <a href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-fog">
               <Instagram className="h-5 w-5" />
             </a>
-            <a href={socials.linkedin} aria-label="LinkedIn" className="hover:text-fog">
+            <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-fog">
               <Linkedin className="h-5 w-5" />
             </a>
             <a href={`mailto:${socials.email}`} aria-label="Email" className="hover:text-fog">

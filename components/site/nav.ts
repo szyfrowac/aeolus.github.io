@@ -1,9 +1,10 @@
 export const navItems = [
+  { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
   { href: "/team", label: "Team" },
-  { href: "/alumni", label: "Alumni" },
+  { href: "/posts", label: "Posts" },
+  { href: "/sponsors", label: "Sponsors" },
   { href: "/documentation", label: "Docs" },
-  { href: "/contact", label: "Contact" },
 ];
 
 export const socials = {

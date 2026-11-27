@@ -2,6 +2,7 @@
 
 import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
+import CustomShaderMaterial from "three-custom-shader-material/vanilla";
 import { useFrame } from "@react-three/fiber";
 import { useScroll, useTexture } from "@react-three/drei";
 import { cloudTexture, groundTexture, placeholderTexture } from "./textures";
@@ -21,9 +22,25 @@ export function Ground() {
   );
 }
 
-/** Thousands of grass blades that sway in the wind (vertex shader tweak). */
-export function Grass({ count }: { count: number }) {
-  const uniforms = useMemo(() => ({ uTime: { value: 0 } }), []);
+/**
+ * Thousands of grass blades powered by three-custom-shader-material:
+ * layered wind gusts, blade bend, root ambient darkening, and sunlit tip tinting
+ * while preserving Three.js instancing, hemisphere/sun lighting, and distance fog.
+ */
+export function Grass({
+  count,
+  windRef,
+}: {
+  count: number;
+  windRef?: React.RefObject<{ windMultiplier: number }>;
+}) {
+  const uniforms = useMemo(
+    () => ({
+      uTime: { value: 0 },
+      uWind: { value: 1 },
+    }),
+    []
+  );
 
   const geometry = useMemo(() => {
     const g = new THREE.PlaneGeometry(0.045, 0.34, 1, 4);
@@ -36,24 +53,48 @@ export function Grass({ count }: { count: number }) {
     return g;
   }, []);
 
-  const material = useMemo(() => {
-    const m = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
-    m.onBeforeCompile = (shader) => {
-      shader.uniforms.uTime = uniforms.uTime;
-      shader.vertexShader = shader.vertexShader
-        .replace("#include <common>", "#include <common>\nuniform float uTime;")
-        .replace(
-          "#include <begin_vertex>",
-          `#include <begin_vertex>
-           float h = position.y / 0.34;
-           vec3 ip = vec3(instanceMatrix[3][0], 0.0, instanceMatrix[3][2]);
-           float gust = sin(uTime * 1.6 + ip.x * 0.35 + ip.z * 0.2) * 0.5 + sin(uTime * 3.1 + ip.z * 0.9) * 0.2;
-           transformed.x += gust * h * h * 0.22;
-           transformed.z += gust * h * h * 0.1;`
-        );
-    };
-    return m;
-  }, [uniforms]);
+  const material = useMemo(
+    () =>
+      new CustomShaderMaterial({
+        baseMaterial: THREE.MeshLambertMaterial,
+        side: THREE.DoubleSide,
+        uniforms,
+        vertexShader: /* glsl */ `
+          uniform float uTime;
+          uniform float uWind;
+          varying float vBladeH;
+          varying float vGust;
+          varying vec3 vGrassCol;
+
+          void main() {
+            float h = clamp(position.y / 0.34, 0.0, 1.0);
+            vBladeH = h;
+            vec3 ip = vec3(instanceMatrix[3][0], 0.0, instanceMatrix[3][2]);
+            float rnd = fract(sin(dot(ip.xz, vec2(12.9898, 78.233))) * 43758.5453);
+            vGrassCol = mix(vec3(0.35, 0.55, 0.21), vec3(0.56, 0.72, 0.32), rnd);
+            float wave = sin(uTime * 1.65 + ip.x * 0.34 + ip.z * 0.21) * 0.55
+                       + sin(uTime * 3.05 + ip.z * 0.85 - ip.x * 0.18) * 0.22;
+            float gust = wave * uWind;
+            vGust = gust;
+            csm_Position.x += gust * h * h * 0.23;
+            csm_Position.z += gust * h * h * 0.11;
+            csm_Position.y -= abs(gust) * h * h * 0.03;
+          }
+        `,
+        fragmentShader: /* glsl */ `
+          varying float vBladeH;
+          varying float vGust;
+          varying vec3 vGrassCol;
+
+          void main() {
+            float ao = mix(0.68, 1.15, smoothstep(0.0, 0.95, vBladeH));
+            vec3 tipSun = vec3(0.07, 0.09, 0.01) * smoothstep(0.45, 1.0, vBladeH) * (0.5 + 0.5 * clamp(vGust, -1.0, 1.0));
+            csm_DiffuseColor.rgb = vGrassCol * ao + tipSun;
+          }
+        `,
+      }),
+    [uniforms]
+  );
 
   const fill = (m: THREE.InstancedMesh | null) => {
     if (!m || m.userData.filled) return;
@@ -66,8 +107,10 @@ export function Grass({ count }: { count: number }) {
       const x = near ? (Math.random() - 0.5) * 30 : (Math.random() - 0.5) * 80;
       const z = FIELD_MAX_Z - Math.random() * (FIELD_MAX_Z - FIELD_MIN_Z);
       const underTent = Math.abs(x) < 2.6 && z > -2 && z < 4;
+      const onBuildMat = Math.abs(x + 2.0) < 1.8 && Math.abs(z + 22.2) < 1.8;
+      const inPond = Math.hypot((x - 15.5) / 8.5, (z + 82) / 6.2) < 1.05;
       const onPad = Math.hypot(x, z + 172) < 2.4;
-      dummy.position.set(x, underTent || onPad ? -1 : 0, z);
+      dummy.position.set(x, underTent || onBuildMat || inPond || onPad ? -1 : 0, z);
       dummy.rotation.y = Math.random() * Math.PI;
       const s = 0.6 + Math.random() * 0.9;
       dummy.scale.set(1, s, 1);
@@ -82,9 +125,83 @@ export function Grass({ count }: { count: number }) {
 
   useFrame((state) => {
     uniforms.uTime.value = state.clock.elapsedTime;
+    uniforms.uWind.value = windRef?.current?.windMultiplier ?? 1;
   });
 
   return <instancedMesh ref={fill} args={[geometry, material, count]} frustumCulled={false} />;
+}
+
+/**
+ * Meadow stormwater pond beside the flight corridor, shaded with
+ * three-custom-shader-material ripples (cheap static surface in lite mode).
+ */
+export function WaterPond({ lite }: { lite: boolean }) {
+  const uniforms = useMemo(
+    () => ({
+      uTime: { value: 0 },
+    }),
+    []
+  );
+
+  const waterMat = useMemo(() => {
+    if (lite) {
+      return new THREE.MeshStandardMaterial({
+        color: "#2b6785",
+        roughness: 0.2,
+        metalness: 0.55,
+      });
+    }
+    return new CustomShaderMaterial({
+      baseMaterial: THREE.MeshStandardMaterial,
+      color: "#2c6d8c",
+      roughness: 0.14,
+      metalness: 0.68,
+      uniforms,
+      vertexShader: /* glsl */ `
+        uniform float uTime;
+        varying vec2 vPondUv;
+        varying float vWave;
+
+        void main() {
+          vPondUv = uv;
+          float d = length(uv - 0.5) * 2.0;
+          float edge = 1.0 - smoothstep(0.75, 1.0, d);
+          float w = sin(position.x * 2.4 + uTime * 1.9) * 0.022
+                  + cos(position.y * 3.1 - uTime * 1.45) * 0.018;
+          vWave = w * edge;
+          csm_Position.z += vWave;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        varying vec2 vPondUv;
+        varying float vWave;
+
+        void main() {
+          float rim = smoothstep(0.68, 0.98, length(vPondUv - 0.5) * 2.0);
+          vec3 shallow = vec3(0.24, 0.52, 0.56);
+          vec3 deep = vec3(0.11, 0.30, 0.45);
+          csm_DiffuseColor.rgb = mix(deep, shallow, rim) + vec3(0.12, 0.16, 0.2) * max(vWave * 10.0, 0.0);
+          csm_Roughness = mix(0.1, 0.45, rim);
+        }
+      `,
+    });
+  }, [lite, uniforms]);
+
+  useFrame((state) => {
+    if (!lite) uniforms.uTime.value = state.clock.elapsedTime;
+  });
+
+  return (
+    <group position={[15.5, 0.035, -82]} scale={[1.35, 1, 1]}>
+      <mesh rotation-x={-Math.PI / 2}>
+        <ringGeometry args={[5.8, 6.4, 36]} />
+        <meshStandardMaterial color="#7d7258" roughness={0.95} />
+      </mesh>
+      <mesh rotation-x={-Math.PI / 2} position-y={0.01} material={waterMat} receiveShadow={!lite}>
+        <circleGeometry args={[5.85, lite ? 24 : 48]} />
+      </mesh>
+    </group>
+  );
 }
 
 /** Rounded deciduous trees around the edge of the field: each canopy is a cluster of soft blobs. */

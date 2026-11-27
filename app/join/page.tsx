@@ -1,8 +1,14 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import dynamic from "next/dynamic";
 import { Loader2 } from "lucide-react";
 import { PageIntro } from "@/components/site/page-intro";
+
+const DronePropLottie = dynamic(
+  () => import("@/components/site/drone-lottie").then((m) => m.DronePropLottie),
+  { ssr: false }
+);
 
 type JoinFormData = {
   name: string;
@@ -93,6 +99,13 @@ export default function JoinPage() {
 
       <div className="mt-12 grid gap-14 md:grid-cols-[1fr_2fr]">
         <aside className="space-y-6 text-haze md:pt-2">
+          <div className="flex items-center gap-3.5 rounded-lg border border-strut bg-hull/60 p-4">
+            <DronePropLottie size={46} label="Spinning quadrotor recruitment indicator" />
+            <div>
+              <p className="font-display text-xs font-semibold uppercase tracking-wider text-led">F-Block Flight Line</p>
+              <p className="mt-0.5 text-xs text-haze">Applications open across all 3 sub-teams</p>
+            </div>
+          </div>
           <div>
             <h2 className="font-display text-lg font-semibold text-fog">Nucleus</h2>
             <p className="mt-1 text-sm leading-relaxed">Runs the club: events, sponsorships, finances and outreach.</p>

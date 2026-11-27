@@ -18,18 +18,29 @@ export const themes: ThemeInfo[] = [
     mood: "Calm, photographic, easy to maintain.",
     swatches: ["#0b1120", "#131b2e", "#e6eaf2", "#f25ad6", "#4ee6a6"],
     type: "Chakra Petch + IBM Plex Sans",
-    tech: ["CSS animation", "next/image"],
+    tech: ["CSS animation", "GSAP SplitText", "next/image"],
   },
   {
     slug: "flight-path",
     href: "/themes/flight-path",
     name: "Flight Path",
     pitch:
-      "A day on the field in 3D. Scroll from sunrise at the club tent to night: a detailed quad assembles itself, a survey drone paints a live crop map, a swarm spells AEOLUS at sunset, and the race lights up after dark. Your photos stand on easels in every scene.",
+      "A day on the field in 3D. Scroll from sunrise at the club tent to night: a detailed quad assembles itself, prototype frames bump and settle on the build mat, a survey drone paints a live crop map, a swarm spells AEOLUS at sunset, and the race lights up after dark.",
     mood: "Lively, warm and human. Every side of the club, with racing as the finale rather than the headline.",
     swatches: ["#bcd9ff", "#6f9e3f", "#ffb370", "#f25ad6", "#0d1226"],
     type: "Chakra Petch",
-    tech: ["three.js", "@react-three/fiber", "@react-three/drei", "@react-three/postprocessing (bloom)"],
+    tech: ["three.js", "@react-three/fiber", "@react-three/drei", "three-custom-shader-material", "@react-three/rapier"],
+  },
+  {
+    slug: "where-we-fly",
+    href: "/themes/where-we-fly",
+    name: "Where We Fly",
+    pitch:
+      "An interactive WebGL globe that zooms from all-India competition arcs into BITS Pilani Hyderabad’s 350 m night FPV track and F-Block workshop, with swipeable photo reels per pin.",
+    mood: "Reconnaissance atlas meets club scrapbook. Fast on mobile and desktop.",
+    swatches: ["#060d1a", "#0b1628", "#59d0ff", "#f25ad6", "#4ee6a6"],
+    type: "Chakra Petch + Space Grotesk",
+    tech: ["cobe WebGL globe", "embla-carousel-react", "SVG campus flight grid"],
   },
   {
     slug: "blueprint",

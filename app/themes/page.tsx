@@ -5,8 +5,8 @@ import { themes } from "@/components/themes/catalog";
 export default function ThemesPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-5 pb-24 md:px-8">
-      <PageIntro title="Theme lab">
-        Five directions for the Aeolus site, each a working prototype. Open one, try it on your phone too, and pick what
+      <PageIntro title="Theme lab" eyebrow="Interactive Prototypes">
+        Six directions for the Aeolus site, each a working prototype. Open one, try it on your phone too, and pick what
         feels like the club.
       </PageIntro>
 

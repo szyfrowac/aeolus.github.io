@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import Balancer from "react-wrap-balancer";
 import { ArrowUpRight, Instagram, Mail, MapPin } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { projects } from "@/lib/projects";
 import { socials } from "@/components/site/nav";
+import { SplitHeadline } from "@/components/site/split-headline";
 
 const facts = [
   { term: "Founded", value: "2019" },
@@ -98,16 +100,16 @@ export default function HomePage() {
         </div>
 
         <div className="relative mx-auto w-full max-w-6xl px-8 pb-20 md:px-14 md:pb-24">
-          <h1
-            className="anim-rise font-display text-[clamp(4rem,11vw,8.5rem)] font-bold leading-[0.88] tracking-[-0.02em] text-fog"
-            style={{ animationDelay: "0.35s" }}
+          <SplitHeadline
+            delay={0.2}
+            className="font-display text-[clamp(4rem,11vw,8.5rem)] font-bold leading-[0.88] tracking-[-0.02em] text-fog"
           >
             Build.
             <br />
             Fly.
             <br />
             Crash.
-          </h1>
+          </SplitHeadline>
           <div className="anim-rise mt-8 max-w-xl" style={{ animationDelay: "0.55s" }}>
             <p className="text-lg leading-relaxed text-fog/85">
               Then fix it and fly again. Aeolus is the aerial robotics club of BITS Pilani, Hyderabad, where students
@@ -136,12 +138,15 @@ export default function HomePage() {
         <div className="grid gap-14 md:grid-cols-[1.2fr_1fr] md:gap-20">
           <div>
             <h2 className="font-display text-3xl font-semibold leading-tight text-fog md:text-5xl">
-              A workshop full of students who would rather fly it than read about it.
+              <Balancer>A workshop full of students who would rather fly it than read about it.</Balancer>
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-haze">
               Since 2019, Aeolus has been where BPHC students learn aerospace engineering by doing it: airframes,
               avionics, control and autonomy, tested in the field and taken to national competitions.
             </p>
+            <Link href="/about" className="mt-6 inline-block font-display font-medium text-gate hover:text-[#ff7be2]">
+              Explore our 2019–2027 timeline &amp; flight map →
+            </Link>
           </div>
           <dl className="self-end border-t border-strut">
             {facts.map((f) => (
@@ -164,7 +169,9 @@ export default function HomePage() {
                 i < 2 ? "border-b border-strut" : i === 2 ? "border-b border-strut md:border-b-0" : ""
               }`}
             >
-              <h3 className="font-display text-2xl font-semibold text-fog">{d.title}</h3>
+              <h3 className="font-display text-2xl font-semibold text-fog">
+                <Balancer>{d.title}</Balancer>
+              </h3>
               <p className="mt-3 max-w-md leading-relaxed text-haze">{d.body}</p>
             </div>
           ))}
@@ -191,6 +198,9 @@ export default function HomePage() {
               >
                 <span className={`font-display tabular-nums ${p.year === "Ongoing" ? "text-led" : "text-haze"}`}>{p.year}</span>
                 <span>
+                  <span className="mr-2.5 inline-block rounded border border-gate/40 bg-gate/10 px-2 py-0.5 align-middle font-display text-xs font-semibold tracking-wider text-gate">
+                    {p.codename}
+                  </span>
                   <span className="font-display text-xl font-semibold text-fog md:text-2xl">{p.title}</span>
                   <span className="mt-1 block text-sm text-haze md:hidden">{p.type}</span>
                 </span>
@@ -207,7 +217,7 @@ export default function HomePage() {
         <div className="mx-auto grid w-full max-w-6xl gap-14 px-5 py-24 md:grid-cols-2 md:gap-20 md:px-8 md:py-32">
           <div>
             <h2 className="font-display text-3xl font-semibold leading-tight text-fog md:text-5xl">
-              No experience needed. Just show up and build.
+              <Balancer>No experience needed. Just show up and build.</Balancer>
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-haze">
               We take students from every branch and year. Tell us what you want to work on and we will find you a
@@ -235,7 +245,12 @@ export default function HomePage() {
 
       {/* Contact */}
       <section id="contact" className="mx-auto w-full max-w-6xl scroll-mt-20 px-5 py-20 md:px-8">
-        <h2 className="font-display text-2xl font-semibold text-fog">Sponsorships, collaborations, questions</h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="font-display text-2xl font-semibold text-fog">Sponsorships, collaborations, questions</h2>
+          <Link href="/sponsors" className="font-display text-sm font-medium text-gate hover:text-[#ff7be2]">
+            View sponsorship tiers →
+          </Link>
+        </div>
         <ul className="mt-8 grid gap-8 md:grid-cols-3">
           <li className="flex gap-4">
             <Mail className="mt-0.5 h-5 w-5 shrink-0 text-gate" />
@@ -245,7 +260,12 @@ export default function HomePage() {
           </li>
           <li className="flex gap-4">
             <Instagram className="mt-0.5 h-5 w-5 shrink-0 text-gate" />
-            <a href={socials.instagram} className="text-fog underline-offset-4 hover:underline">
+            <a
+              href={socials.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-fog underline-offset-4 hover:underline"
+            >
               @aeolusbphc on Instagram
             </a>
           </li>
