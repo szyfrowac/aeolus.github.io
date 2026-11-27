@@ -12,31 +12,34 @@ type SceneProps = { onProgress: (p: number) => void; onReady: () => void; childr
 
 // Kept here (not imported from ./scene) so the 3D bundle stays lazy.
 const STOPS = [
-  { name: "Takeoff", color: "#f25ad6" },
-  { name: "Build", color: "#2f9bd6" },
-  { name: "Autonomy", color: "#e07a1f" },
-  { name: "Swarm", color: "#d94f8a" },
-  { name: "Race", color: "#7b5cff" },
-  { name: "Join", color: "#f25ad6" },
+  { name: "Takeoff", time: "06:45 IST · F-BLOCK FIELD BENCH", color: "#f25ad6" },
+  { name: "Build", time: "09:30 IST · AIRFRAME INTEGRATION", color: "#59d0ff" },
+  { name: "Autonomy", time: "12:15 IST · WAYPOINT SURVEY", color: "#ffb000" },
+  { name: "Swarm", time: "17:40 IST · GOLDEN HOUR FORMATION", color: "#ff8c66" },
+  { name: "Race", time: "20:30 IST · ATMOS 350m NIGHT TRACK", color: "#f25ad6" },
+  { name: "Join", time: "21:15 IST · PAD TOUCHDOWN", color: "#4ee6a6" },
 ];
 
 /** Background for the readable page shown while (or instead of) the 3D loading: a day-to-night sky. */
 const POSTER_SKY =
-  "linear-gradient(180deg, #bcd9ff 0%, #d6e6f3 18%, #e9f1e0 34%, #f6d2a8 58%, #c98fb3 74%, #4b5390 90%, #2a2f5a 100%)";
+  "linear-gradient(180deg, #1b2c47 0%, #243b55 20%, #2f4739 42%, #593b2e 64%, #1f2442 82%, #0b1120 100%)";
 
 const cardShell =
-  "rounded-2xl border border-white/60 bg-white/75 p-6 shadow-[0_20px_60px_-20px_rgba(20,30,60,.35)] backdrop-blur-md md:p-8";
+  "rounded-2xl border border-white/15 bg-slate-950/76 p-6 text-slate-100 shadow-[0_24px_64px_-16px_rgba(6,10,22,0.72)] backdrop-blur-xl md:p-8";
 
 function Card({ stop, title, children, wide }: { stop: number; title: string; children: React.ReactNode; wide?: boolean }) {
   const s = STOPS[stop];
   return (
     <section className="flex h-screen items-end px-4 pb-24 md:items-center md:px-14 md:pb-0">
-      <div className={`${cardShell} ${wide ? "max-w-xl" : "max-w-md"}`} style={{ borderTop: `4px solid ${s.color}` }}>
-        <p className={`${chakra.className} text-base font-semibold`} style={{ color: s.color }}>
-          {s.name}
-        </p>
-        <h2 className={`${chakra.className} mt-1 text-3xl font-bold leading-tight text-slate-900 md:text-4xl`}>{title}</h2>
-        <div className="mt-3 text-[17px] leading-relaxed text-slate-700">{children}</div>
+      <div className={`${cardShell} ${wide ? "max-w-xl" : "max-w-md"}`} style={{ borderTop: `2px solid ${s.color}` }}>
+        <div className="flex items-center justify-between gap-3">
+          <p className={`${chakra.className} text-sm font-semibold uppercase tracking-wider`} style={{ color: s.color }}>
+            0{stop + 1} · {s.name}
+          </p>
+          <span className="font-mono text-[11px] text-slate-400">{s.time.split("·")[0].trim()}</span>
+        </div>
+        <h2 className={`${chakra.className} mt-2 text-3xl font-bold leading-tight text-white md:text-4xl`}>{title}</h2>
+        <div className="mt-3 text-[16px] leading-relaxed text-slate-300">{children}</div>
       </div>
     </section>
   );
@@ -47,50 +50,65 @@ function Panels() {
   return (
     <>
       <section className="flex h-screen items-end px-4 pb-24 md:items-center md:px-14 md:pb-0">
-        <div className={`${cardShell} max-w-xl`}>
-          <p className={`${chakra.className} font-semibold text-[#c93fb0]`}>Aeolus, BITS Pilani Hyderabad</p>
-          <h1 className={`${chakra.className} mt-2 text-[clamp(3rem,8vw,6.5rem)] font-bold leading-[0.9] tracking-tight text-slate-900`}>
+        <div className={`${cardShell} max-w-xl`} style={{ borderTop: "2px solid #f25ad6" }}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className={`${chakra.className} text-xs font-semibold uppercase tracking-[0.18em] text-[#f25ad6]`}>
+              Aeolus · BITS Pilani Hyderabad
+            </p>
+            <span className="font-mono text-[11px] text-[#4ee6a6]">17.5449° N, 78.5718° E</span>
+          </div>
+          <h1 className={`${chakra.className} mt-2.5 text-[clamp(2.8rem,7.5vw,5.8rem)] font-bold leading-[0.9] tracking-tight text-white`}>
             Build. Fly. Crash.
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-slate-700">
-            The aerial robotics club of BPHC. Scroll to spend a day on the field with us, from the workbench at sunrise to
-            the race at night.
+          <p className="mt-4 text-base leading-relaxed text-slate-300 md:text-lg">
+            Spend a full day on the BPHC flight field with us — from soldering STM32 stacks under the morning canopy to
+            autonomous surveys, sunset swarm formations, and 350 m night FPV gates.
           </p>
         </div>
       </section>
 
       <Card stop={1} title="Every airframe starts on the bench">
-        Members design frames in CAD, wire STM32 flight controllers and ELRS radios, and tune everything themselves.
-        Workshops take beginners from first sketch to first hover.
+        Members design 3K carbon-fibre frames in CAD, wire STM32 flight controllers and ELRS 2.4 GHz links, and tune
+        PIDs from scratch. Prototype builds on the field mat take real hits so competition aircraft don’t.
       </Card>
 
       <Card stop={2} title="Then it flies itself" wide>
-        Autonomous UAVs for SAE AeroTHON: mission planning, PX4 and ROS 2, and computer vision. Research tracks like
-        Chakravaat, Pralaya and ChipWings push on-board compute and resilient control.
+        Autonomous UAVs for SAE AeroTHON run PX4, ROS 2 Humble, and onboard vision. Research tracks like Chakravaat,
+        Pralaya, and VLSID 2026 ChipWings push resilient control and low-power edge compute.
       </Card>
 
-      <Card stop={3} title="And flies together">
-        Our swarm robotics research works on multi-agent coordination and formation control, with many drones sharing one
-        mission.
+      <Card stop={3} title="And coordinates as a fleet">
+        Our swarm robotics track studies decentralized formation control, task allocation, and fault-tolerant links so
+        multiple aircraft execute one shared mission against the evening sky.
       </Card>
 
-      <Card stop={4} title="Race night">
-        DRL ’22, ’23, ’24 at ATMoS. FPV quads through LED gates, built and flown by students.
+      <Card stop={4} title="ATMoS race night">
+        DRL ’22, ’23, ’24 and ATMoS ’25: student-built 5-inch quads threading illuminated gates at night under stadium
+        floodlights.
       </Card>
 
       <section className="flex h-screen items-end px-4 pb-24 md:items-center md:px-14 md:pb-0">
-        <div className={`${cardShell} max-w-md bg-white/85`}>
-          <h2 className={`${chakra.className} text-4xl font-bold leading-tight text-slate-900 md:text-5xl`}>Come fly with us.</h2>
-          <p className="mt-3 text-[17px] leading-relaxed text-slate-700">
-            Building, autonomy, research, racing or running the club. Any branch, any year, no experience needed.
+        <div className={`${cardShell} max-w-md`} style={{ borderTop: "2px solid #4ee6a6" }}>
+          <p className={`${chakra.className} text-xs font-semibold uppercase tracking-[0.18em] text-[#4ee6a6]`}>
+            06 · Touchdown
+          </p>
+          <h2 className={`${chakra.className} mt-2 text-4xl font-bold leading-tight text-white md:text-5xl`}>
+            Come fly with us.
+          </h2>
+          <p className="mt-3 text-[16px] leading-relaxed text-slate-300">
+            Mechanical, Avionics, or Nucleus — open to every branch and year at BPHC, with zero prior drone experience
+            required.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/join" className={`${chakra.className} rounded-lg bg-[#f25ad6] px-6 py-3 text-lg font-semibold text-white shadow-lg`}>
+            <Link
+              href="/join"
+              className={`${chakra.className} rounded-lg bg-[#f25ad6] px-6 py-3 text-base font-semibold text-slate-950 transition-colors hover:bg-[#ff7be2]`}
+            >
               Apply to join
             </Link>
             <Link
               href="/projects"
-              className={`${chakra.className} rounded-lg border border-slate-300 bg-white px-6 py-3 text-lg font-semibold text-slate-900`}
+              className={`${chakra.className} rounded-lg border border-white/25 bg-white/10 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-white/20`}
             >
               See our projects
             </Link>
@@ -107,11 +125,11 @@ export default function FlightPathPage() {
   const [Scene, setScene] = useState<ComponentType<SceneProps> | null>(null);
   const [status, setStatus] = useState<Status>("loading");
   const [in3D, setIn3D] = useState(false);
-  const dots = useRef<HTMLSpanElement[]>([]);
+  const dots = useRef<HTMLButtonElement[]>([]);
   const nameRef = useRef<HTMLSpanElement>(null);
+  const timeRef = useRef<HTMLSpanElement>(null);
   const last = useRef(-1);
 
-  // Fetch the 3D bundle in the background, retrying if a chunk fails on a flaky connection.
   useEffect(() => {
     let alive = true;
     const load = (attempt: number) => {
@@ -133,7 +151,6 @@ export default function FlightPathPage() {
     };
   }, []);
 
-  // Switch automatically if the reader is still at the top; otherwise offer a button.
   const onReady = useCallback(() => {
     setStatus("ready");
     if (window.scrollY < 80) setIn3D(true);
@@ -148,15 +165,27 @@ export default function FlightPathPage() {
       nameRef.current.textContent = STOPS[i].name;
       nameRef.current.style.color = STOPS[i].color;
     }
+    if (timeRef.current) {
+      timeRef.current.textContent = STOPS[i].time;
+    }
     dots.current.forEach((d, k) => {
       if (!d) return;
-      d.style.background = k <= i ? STOPS[k].color : "rgba(255,255,255,.55)";
+      d.style.background = k <= i ? STOPS[k].color : "rgba(255,255,255,.32)";
       d.style.width = k === i ? "22px" : "8px";
     });
   }, []);
 
-  // Built once per Scene load so page state changes (loading → ready → 3D) never
-  // re-render the Canvas, which would detach its scroll handling.
+  const jumpToStop = useCallback((stopIdx: number) => {
+    const scroller = Array.from(document.querySelectorAll("div")).find(
+      (d) => d.scrollHeight > d.clientHeight + 400 && getComputedStyle(d).overflowY !== "hidden"
+    );
+    if (scroller) {
+      const max = scroller.scrollHeight - scroller.clientHeight;
+      scroller.scrollTo({ top: (max * stopIdx) / 5, behavior: "smooth" });
+    }
+  }, []);
+
+  // Built once per Scene load so page state changes never re-render the Canvas.
   const scene = useMemo(
     () =>
       Scene ? (
@@ -169,43 +198,56 @@ export default function FlightPathPage() {
 
   return (
     <main className={plex.className}>
-      {/* Readable page: visible instantly, and the fallback if 3D can't load. */}
       {!in3D && (
         <div style={{ background: POSTER_SKY }}>
           <Panels />
         </div>
       )}
 
-      {/* 3D layer: mounts as soon as the code arrives, fades in once the first frame is drawn. */}
       {Scene && (
         <div
           className="fixed inset-0 transition-opacity duration-700"
-          style={{ opacity: in3D ? 1 : 0, pointerEvents: in3D ? "auto" : "none", visibility: in3D || status === "warming" ? "visible" : "hidden" }}
+          style={{
+            opacity: in3D ? 1 : 0,
+            pointerEvents: in3D ? "auto" : "none",
+            visibility: in3D || status === "warming" ? "visible" : "hidden",
+          }}
           aria-hidden={!in3D}
         >
           {scene}
         </div>
       )}
 
-      {/* top bar */}
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-10 flex items-center justify-between p-4 md:p-6">
-        <div className={`${chakra.className} rounded-full bg-white/70 px-4 py-2 text-sm font-semibold text-slate-900 shadow backdrop-blur`}>
+      {/* Telemetry top HUD bar */}
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-10 flex items-center justify-between gap-3 p-4 md:p-6">
+        <Link
+          href="/"
+          className={`${chakra.className} pointer-events-auto flex items-center gap-2.5 rounded-full border border-white/15 bg-slate-950/75 px-4 py-2 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-colors hover:border-white/35`}
+        >
+          <span className="h-2 w-2 rounded-full bg-[#4ee6a6]" />
           Aeolus BPHC
-        </div>
+        </Link>
+
         {in3D ? (
-          <div className="flex items-center gap-3 rounded-full bg-white/70 px-4 py-2 shadow backdrop-blur">
+          <div className="pointer-events-auto flex items-center gap-3 rounded-full border border-white/15 bg-slate-950/75 px-4 py-2 text-white shadow-lg backdrop-blur-md">
+            <span ref={timeRef} className="hidden font-mono text-[11px] text-slate-400 lg:inline">
+              {STOPS[0].time}
+            </span>
             <span ref={nameRef} className={`${chakra.className} text-sm font-semibold`} style={{ color: STOPS[0].color }}>
               Takeoff
             </span>
-            <span className="flex items-center gap-1.5" aria-hidden>
+            <span className="flex items-center gap-1.5">
               {STOPS.map((s, k) => (
-                <span
+                <button
                   key={s.name}
+                  type="button"
+                  aria-label={`Jump to ${s.name}`}
+                  onClick={() => jumpToStop(k)}
                   ref={(el) => {
                     if (el) dots.current[k] = el;
                   }}
-                  className="h-2 rounded-full transition-all duration-300"
-                  style={{ width: k === 0 ? 22 : 8, background: k === 0 ? s.color : "rgba(255,255,255,.55)" }}
+                  className="h-2 cursor-pointer rounded-full transition-all duration-300"
+                  style={{ width: k === 0 ? 22 : 8, background: k === 0 ? s.color : "rgba(255,255,255,.32)" }}
                 />
               ))}
             </span>
@@ -217,16 +259,18 @@ export default function FlightPathPage() {
               window.scrollTo(0, 0);
               setIn3D(true);
             }}
-            className={`${chakra.className} pointer-events-auto rounded-full bg-[#f25ad6] px-4 py-2 text-sm font-semibold text-white shadow-lg`}
+            className={`${chakra.className} pointer-events-auto rounded-full bg-[#f25ad6] px-4 py-2 text-sm font-semibold text-slate-950 shadow-lg`}
           >
             Fly through in 3D
           </button>
         ) : status === "failed" ? (
-          <span className="rounded-full bg-white/70 px-4 py-2 text-sm text-slate-700 shadow backdrop-blur">3D view unavailable</span>
+          <span className="rounded-full border border-white/15 bg-slate-950/75 px-4 py-2 text-sm text-slate-300 shadow backdrop-blur-md">
+            3D view unavailable
+          </span>
         ) : (
-          <span className="flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 text-sm text-slate-700 shadow backdrop-blur">
+          <span className="flex items-center gap-2 rounded-full border border-white/15 bg-slate-950/75 px-4 py-2 text-sm text-slate-200 shadow backdrop-blur-md">
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#f25ad6]" />
-            Loading 3D…
+            Loading 3D field…
           </span>
         )}
       </div>

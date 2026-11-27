@@ -4,7 +4,13 @@ import { forwardRef, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame, type ThreeElements } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
-import { batteryTexture, carbonTexture, propBlurTexture } from "./textures";
+import {
+  batteryTexture,
+  carbonBumpTexture,
+  carbonTexture,
+  pcbTexture,
+  propBlurTexture,
+} from "./textures";
 
 type Val = number | React.RefObject<number>;
 
@@ -68,55 +74,142 @@ export const Drone = forwardRef<THREE.Group, DroneProps>(function Drone(
 ) {
   const mats = useMemo(() => {
     const carbon = carbonTexture();
+    const carbonBump = carbonBumpTexture();
     const lite = droneQuality.lite;
     return {
       carbon: lite
-        ? new THREE.MeshStandardMaterial({ map: carbon, roughness: 0.3, metalness: 0.3 })
-        : new THREE.MeshPhysicalMaterial({ map: carbon, roughness: 0.35, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.15 }),
-      anodized: new THREE.MeshStandardMaterial({ color: accent, metalness: 0.85, roughness: 0.3 }),
-      steel: new THREE.MeshStandardMaterial({ color: "#c8ccd4", metalness: 1, roughness: 0.22 }),
-      stator: new THREE.MeshStandardMaterial({ color: "#3a2a1a", metalness: 0.7, roughness: 0.45 }),
-      black: new THREE.MeshStandardMaterial({ color: "#16181d", metalness: 0.2, roughness: 0.6 }),
-      pcb: new THREE.MeshStandardMaterial({ color: "#1d4d3a", metalness: 0.3, roughness: 0.5 }),
-      battery: new THREE.MeshStandardMaterial({ map: batteryTexture(), roughness: 0.55 }),
-      strap: new THREE.MeshStandardMaterial({ color: "#f2c94c", roughness: 0.8 }),
-      lens: new THREE.MeshStandardMaterial({ color: "#0a0f1e", metalness: 0.3, roughness: 0.05 }),
-      blade: new THREE.MeshStandardMaterial({ color: accent, roughness: 0.25, transparent: true, opacity: 0.88, side: THREE.DoubleSide }),
-      blur: new THREE.MeshBasicMaterial({ map: propBlurTexture(), transparent: true, depthWrite: false, side: THREE.DoubleSide }),
+        ? new THREE.MeshStandardMaterial({
+            map: carbon,
+            roughness: 0.28,
+            metalness: 0.35,
+          })
+        : new THREE.MeshPhysicalMaterial({
+            map: carbon,
+            bumpMap: carbonBump,
+            bumpScale: 0.005,
+            roughness: 0.26,
+            metalness: 0.28,
+            clearcoat: 1,
+            clearcoatRoughness: 0.12,
+          }),
+      anodized: new THREE.MeshStandardMaterial({
+        color: accent,
+        metalness: 0.88,
+        roughness: 0.24,
+      }),
+      bellGunmetal: new THREE.MeshStandardMaterial({
+        color: "#222733",
+        metalness: 0.9,
+        roughness: 0.25,
+      }),
+      steel: new THREE.MeshStandardMaterial({
+        color: "#d4d8e0",
+        metalness: 0.96,
+        roughness: 0.18,
+      }),
+      copper: new THREE.MeshStandardMaterial({
+        color: "#c87236",
+        metalness: 0.92,
+        roughness: 0.28,
+      }),
+      tpu: new THREE.MeshStandardMaterial({
+        color: "#1b1f29",
+        metalness: 0.08,
+        roughness: 0.72,
+      }),
+      pcb: new THREE.MeshStandardMaterial({
+        map: pcbTexture(),
+        metalness: 0.35,
+        roughness: 0.42,
+      }),
+      battery: new THREE.MeshStandardMaterial({
+        map: batteryTexture(),
+        roughness: 0.45,
+        metalness: 0.12,
+      }),
+      strap: new THREE.MeshStandardMaterial({
+        color: "#1d222c",
+        roughness: 0.88,
+      }),
+      xt60: new THREE.MeshStandardMaterial({
+        color: "#f2b705",
+        roughness: 0.42,
+      }),
+      lens: lite
+        ? new THREE.MeshStandardMaterial({ color: "#0b1329", metalness: 0.8, roughness: 0.06 })
+        : new THREE.MeshPhysicalMaterial({
+            color: "#091024",
+            metalness: 0.2,
+            roughness: 0.04,
+            clearcoat: 1,
+            clearcoatRoughness: 0.04,
+            iridescence: 0.65,
+            iridescenceIOR: 1.3,
+          }),
+      blade: new THREE.MeshStandardMaterial({
+        color: accent,
+        roughness: 0.2,
+        metalness: 0.12,
+        transparent: true,
+        opacity: 0.86,
+        side: THREE.DoubleSide,
+      }),
+      blur: new THREE.MeshBasicMaterial({
+        map: propBlurTexture(),
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      }),
       led: (() => {
         const m = new THREE.MeshBasicMaterial({ color: accent });
-        m.color.multiplyScalar(2.2);
+        m.color.multiplyScalar(2.4);
         m.toneMapped = false;
         return m;
       })(),
-      redWire: new THREE.MeshStandardMaterial({ color: "#d63a3a", roughness: 0.5 }),
-      blackWire: new THREE.MeshStandardMaterial({ color: "#222", roughness: 0.5 }),
+      redWire: new THREE.MeshStandardMaterial({ color: "#cc2929", roughness: 0.48 }),
+      blackWire: new THREE.MeshStandardMaterial({ color: "#1c1e24", roughness: 0.48 }),
     };
   }, [accent]);
 
   const geo = useMemo(() => {
     const ext = (shape: THREE.Shape, depth: number, bevel = 0.008) =>
-      new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 10 })
+      new THREE.ExtrudeGeometry(shape, {
+        depth,
+        bevelEnabled: true,
+        bevelThickness: bevel,
+        bevelSize: bevel,
+        bevelSegments: 2,
+        curveSegments: 10,
+      })
         .rotateX(-Math.PI / 2)
         .translate(0, -depth / 2, 0);
-    const blade = new THREE.ExtrudeGeometry(bladeShape(), { depth: 0.006, bevelEnabled: false, curveSegments: 16 }).rotateX(-Math.PI / 2);
-    blade.rotateX(0.18); // blade pitch
+    const blade = new THREE.ExtrudeGeometry(bladeShape(), {
+      depth: 0.006,
+      bevelEnabled: false,
+      curveSegments: 16,
+    }).rotateX(-Math.PI / 2);
+    blade.rotateX(0.18);
     const wire = (pts: [number, number, number][]) =>
-      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), 24, 0.012, 6);
+      new THREE.TubeGeometry(
+        new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))),
+        24,
+        0.013,
+        6
+      );
     return {
-      bottom: ext(roundedRect(0.34, 0.62, 0.08), 0.03),
-      top: ext(roundedRect(0.3, 0.42, 0.06), 0.02),
-      arm: ext(roundedRect(0.13, 1.06, 0.06), 0.035),
+      bottom: ext(roundedRect(0.35, 0.64, 0.08), 0.03),
+      top: ext(roundedRect(0.31, 0.44, 0.06), 0.022),
+      arm: ext(roundedRect(0.13, 1.06, 0.06), 0.038),
       blade,
       red: wire([
-        [0.04, 0.24, 0.15],
-        [0.09, 0.2, 0.26],
-        [0.06, 0.12, 0.2],
+        [0.045, 0.24, 0.16],
+        [0.095, 0.2, 0.28],
+        [0.055, 0.12, 0.22],
       ]),
       black: wire([
-        [-0.04, 0.24, 0.15],
-        [-0.09, 0.2, 0.26],
-        [-0.06, 0.12, 0.2],
+        [-0.045, 0.24, 0.16],
+        [-0.095, 0.2, 0.28],
+        [-0.055, 0.12, 0.22],
       ]),
     };
   }, []);
@@ -167,60 +260,80 @@ export const Drone = forwardRef<THREE.Group, DroneProps>(function Drone(
 
   return (
     <group ref={ref} {...rest}>
-      {/* main frame: bottom plate, top plate, standoffs */}
+      {/* main frame: bottom plate, knurled standoffs */}
       <group {...part(0, [0, 0, 0])}>
         <mesh geometry={geo.bottom} material={mats.carbon} castShadow />
         {ARMS.map(([sx, sz], i) => (
-          <mesh key={i} position={[sx * 0.09, 0.2, sz * 0.15]} material={mats.anodized} castShadow>
-            <cylinderGeometry args={[0.016, 0.016, 0.38, 10]} />
+          <mesh key={i} position={[sx * 0.095, 0.2, sz * 0.16]} material={mats.anodized} castShadow>
+            <cylinderGeometry args={[0.016, 0.016, 0.38, 12]} />
           </mesh>
         ))}
       </group>
       <mesh {...part(1, [0, 0.4, 0])} geometry={geo.top} material={mats.carbon} castShadow />
 
-      {/* flight controller stack */}
+      {/* 4-in-1 ESC + STM32 FC stack + low-ESR capacitor + XT60 */}
       <group {...part(2, [0, 0.16, 0])}>
         <mesh material={mats.pcb} castShadow>
-          <boxGeometry args={[0.2, 0.025, 0.2]} />
+          <boxGeometry args={[0.21, 0.024, 0.21]} />
         </mesh>
-        <mesh position-y={0.02} material={mats.black}>
-          <boxGeometry args={[0.07, 0.015, 0.07]} />
+        <mesh position-y={0.022} material={mats.tpu}>
+          <boxGeometry args={[0.075, 0.015, 0.075]} />
         </mesh>
-        <mesh position-y={0.06} material={mats.pcb}>
+        <mesh position-y={0.065} material={mats.pcb}>
           <boxGeometry args={[0.2, 0.02, 0.2]} />
+        </mesh>
+        <mesh position-y={0.082} material={mats.steel}>
+          <boxGeometry args={[0.06, 0.012, 0.06]} />
+        </mesh>
+        {/* Low-ESR capacitor + XT60 plug at rear */}
+        <mesh position={[0, 0.02, 0.14]} rotation-z={Math.PI / 2} material={mats.tpu}>
+          <cylinderGeometry args={[0.024, 0.024, 0.09, 12]} />
+        </mesh>
+        <mesh position={[0, 0.08, 0.26]} material={mats.xt60}>
+          <boxGeometry args={[0.065, 0.04, 0.07]} />
         </mesh>
         <mesh geometry={geo.red} material={mats.redWire} position={[0, -0.16, 0]} />
         <mesh geometry={geo.black} material={mats.blackWire} position={[0, -0.16, 0]} />
       </group>
 
-      {/* battery with strap, on top */}
+      {/* 6S LiPo battery with rubberized Kevlar straps */}
       <group {...part(3, [0, 0.52, -0.03])}>
         <RoundedBox args={[0.22, 0.2, 0.48]} radius={0.03} smoothness={3} material={mats.battery} castShadow />
-        <mesh position-z={0.06} material={mats.strap}>
-          <boxGeometry args={[0.235, 0.215, 0.05]} />
-        </mesh>
+        {[-0.09, 0.1].map((zOff, k) => (
+          <mesh key={k} position-z={zOff} material={mats.strap}>
+            <boxGeometry args={[0.232, 0.212, 0.042]} />
+          </mesh>
+        ))}
       </group>
 
-      {/* FPV camera + antenna */}
-      <group {...part(4, [0, 0.14, -0.3])} rotation-x={-0.35}>
-        <RoundedBox args={[0.12, 0.12, 0.1]} radius={0.015} material={mats.black} castShadow />
-        <mesh position-z={-0.07} rotation-x={Math.PI / 2} material={mats.lens}>
-          <cylinderGeometry args={[0.04, 0.045, 0.06, 20]} />
+      {/* FPV camera in 3D-printed TPU cage + coated glass lens */}
+      <group {...part(4, [0, 0.15, -0.29])} rotation-x={-0.38}>
+        <RoundedBox args={[0.13, 0.13, 0.11]} radius={0.018} material={mats.tpu} castShadow />
+        <mesh position-z={-0.072} rotation-x={Math.PI / 2} material={mats.bellGunmetal}>
+          <cylinderGeometry args={[0.046, 0.05, 0.06, 22]} />
+        </mesh>
+        <mesh position-z={-0.102} rotation-x={Math.PI / 2} material={mats.lens}>
+          <sphereGeometry args={[0.041, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.45]} />
         </mesh>
         <mesh position-z={-0.101} rotation-x={Math.PI / 2} material={mats.anodized}>
-          <torusGeometry args={[0.043, 0.006, 8, 24]} />
-        </mesh>
-      </group>
-      <group {...part(5, [0, 0.42, 0.28])} rotation-x={0.6}>
-        <mesh position-y={0.12} material={mats.black}>
-          <cylinderGeometry args={[0.008, 0.008, 0.24, 8]} />
-        </mesh>
-        <mesh position-y={0.25} material={mats.anodized}>
-          <capsuleGeometry args={[0.02, 0.04, 4, 10]} />
+          <torusGeometry args={[0.045, 0.005, 8, 24]} />
         </mesh>
       </group>
 
-      {/* arms, motors, props, LEDs */}
+      {/* LHCP pagoda / lollipop 5.8 GHz VTX antenna + ELRS T-antenna */}
+      <group {...part(5, [0, 0.42, 0.28])} rotation-x={0.58}>
+        <mesh position-y={0.12} material={mats.tpu}>
+          <cylinderGeometry args={[0.009, 0.009, 0.24, 8]} />
+        </mesh>
+        <mesh position-y={0.25} material={mats.anodized}>
+          <capsuleGeometry args={[0.022, 0.04, 4, 12]} />
+        </mesh>
+        <mesh position={[0, -0.06, 0.04]} rotation-z={Math.PI / 2} material={mats.tpu}>
+          <cylinderGeometry args={[0.006, 0.006, 0.28, 6]} />
+        </mesh>
+      </group>
+
+      {/* 4 carbon arms, TPU motor bumpers, copper-wound brushless motors, tri-blade props */}
       {ARMS.map(([sx, sz], i) => {
         const angle = Math.atan2(sx, sz);
         return (
@@ -228,19 +341,27 @@ export const Drone = forwardRef<THREE.Group, DroneProps>(function Drone(
             <group {...part(6 + i, [sx * 0.38, 0.01, sz * 0.38])} rotation-y={angle}>
               <mesh geometry={geo.arm} material={mats.carbon} castShadow />
               <mesh position={[0, -0.03, 0.1]} material={mats.led}>
-                <boxGeometry args={[0.05, 0.012, 0.36]} />
+                <boxGeometry args={[0.045, 0.012, 0.36]} />
               </mesh>
             </group>
             <group {...part(10 + i, [sx * 0.78, 0.08, sz * 0.78])}>
-              {/* stator, bell, shaft */}
-              <mesh material={mats.stator} castShadow>
-                <cylinderGeometry args={[0.085, 0.09, 0.07, 24]} />
+              {/* TPU arm tip guard */}
+              <mesh position-y={-0.055} material={mats.tpu}>
+                <cylinderGeometry args={[0.105, 0.105, 0.03, 18]} />
               </mesh>
-              <mesh position-y={0.055} material={mats.anodized} castShadow>
-                <cylinderGeometry args={[0.095, 0.092, 0.06, 24]} />
+              {/* Copper stator coils */}
+              <mesh position-y={0.01} material={mats.copper} castShadow>
+                <cylinderGeometry args={[0.082, 0.084, 0.065, 20]} />
               </mesh>
-              <mesh position-y={0.09} material={mats.steel}>
-                <cylinderGeometry args={[0.035, 0.035, 0.03, 16]} />
+              {/* Gunmetal motor bell + anodized accent top ring */}
+              <mesh position-y={0.052} material={mats.bellGunmetal} castShadow>
+                <cylinderGeometry args={[0.096, 0.094, 0.058, 24]} />
+              </mesh>
+              <mesh position-y={0.082} material={mats.anodized}>
+                <torusGeometry args={[0.088, 0.008, 8, 24]} />
+              </mesh>
+              <mesh position-y={0.095} material={mats.steel}>
+                <cylinderGeometry args={[0.032, 0.036, 0.032, 16]} />
               </mesh>
               <group
                 position-y={0.11}
@@ -251,8 +372,8 @@ export const Drone = forwardRef<THREE.Group, DroneProps>(function Drone(
                 {[0, 1, 2].map((b) => (
                   <mesh key={b} geometry={geo.blade} material={mats.blade} rotation-y={(b * Math.PI * 2) / 3} castShadow />
                 ))}
-                <mesh material={mats.steel}>
-                  <cylinderGeometry args={[0.03, 0.03, 0.03, 12]} />
+                <mesh material={mats.anodized}>
+                  <cylinderGeometry args={[0.026, 0.03, 0.032, 8]} />
                 </mesh>
               </group>
               <mesh

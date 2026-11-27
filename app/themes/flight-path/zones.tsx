@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { Html, Trail, useScroll } from "@react-three/drei";
 import { Drone, type PART_ANCHORS } from "./drone";
-import { wordPoints } from "./textures";
+import { contactShadowTexture, wordPoints } from "./textures";
 
 const smooth = (a: number, b: number, x: number) => THREE.MathUtils.smoothstep(x, a, b);
 
@@ -15,16 +15,15 @@ export const RACE_CENTER = new THREE.Vector3(0, 0, -150);
 
 /* ------------------------------------------------------------- build labels */
 
-// Label pins sit a little outside the part so the callouts don't pile up.
-const LABELS: { key: keyof typeof PART_ANCHORS; text: string; dx: number; at: [number, number, number] }[] = [
-  { key: "battery", text: "6S LiPo", dx: 1, at: [0.15, 0.85, 0] },
-  { key: "fc", text: "STM32 flight controller", dx: 1, at: [1.05, 0.25, 0.2] },
-  { key: "camera", text: "FPV camera", dx: -1, at: [-0.35, 0.2, -0.75] },
-  { key: "frame", text: "Carbon-fibre frame", dx: 1, at: [0.9, -0.15, 1.0] },
-  { key: "motor", text: "Brushless motor", dx: -1, at: [-1.05, 0.25, 0.75] },
+const LABELS: { key: keyof typeof PART_ANCHORS; text: string; sub: string; dx: number; at: [number, number, number] }[] = [
+  { key: "battery", text: "6S 1300mAh LiPo", sub: "120C · XT60", dx: 1, at: [0.15, 0.85, 0] },
+  { key: "fc", text: "STM32 Flight Stack", sub: "PX4 / ELRS 2.4GHz", dx: 1, at: [1.05, 0.25, 0.2] },
+  { key: "camera", text: "Low-Latency FPV Cam", sub: "TPU Vibration Mount", dx: -1, at: [-0.35, 0.2, -0.75] },
+  { key: "frame", text: "3K Carbon Airframe", sub: "5-inch True-X", dx: 1, at: [0.9, -0.15, 1.0] },
+  { key: "motor", text: "2207 Brushless Motor", sub: "M3 Stator Mount", dx: -1, at: [-1.05, 0.25, 0.75] },
 ];
 
-/** Little callouts that hang off the hero drone during the Build section. */
+/** Aerospace telemetry callouts attached to the exploded hero quad during the Build section. */
 export function BuildLabels({ visible }: { visible: (p: number) => number }) {
   const scroll = useScroll();
   const wrap = useRef<HTMLDivElement[]>([]);
@@ -45,11 +44,19 @@ export function BuildLabels({ visible }: { visible: (p: number) => number }) {
               if (el) wrap.current[i] = el;
             }}
             className="flex items-center gap-2 whitespace-nowrap"
-            style={{ opacity: 0, transition: "opacity .2s", flexDirection: l.dx > 0 ? "row" : "row-reverse", translate: l.dx > 0 ? "0 -50%" : "-100% -50%" }}
+            style={{
+              opacity: 0,
+              transition: "opacity .2s",
+              flexDirection: l.dx > 0 ? "row" : "row-reverse",
+              translate: l.dx > 0 ? "0 -50%" : "-100% -50%",
+            }}
           >
-            <span className="h-2 w-2 shrink-0 rounded-full bg-white shadow-[0_0_0_3px_rgba(242,90,214,.55)]" />
-            <span className="h-px w-8 bg-white/80" />
-            <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-900 shadow-lg backdrop-blur">{l.text}</span>
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#4ee6a6] shadow-[0_0_0_3px_rgba(78,230,166,0.35)]" />
+            <span className="h-px w-8 bg-white/75" />
+            <div className="rounded-lg border border-white/20 bg-slate-950/85 px-3 py-1.5 text-left shadow-xl backdrop-blur-md">
+              <span className="block text-xs font-semibold text-white">{l.text}</span>
+              <span className="block font-mono text-[10px] text-[#94a0b8]">{l.sub}</span>
+            </div>
           </div>
         </Html>
       ))}
@@ -89,7 +96,14 @@ export function Survey() {
 
   const coneMat = useMemo(
     () =>
-      new THREE.MeshBasicMaterial({ color: "#7fe0ff", transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }),
+      new THREE.MeshBasicMaterial({
+        color: "#59d0ff",
+        transparent: true,
+        opacity: 0.14,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+      }),
     []
   );
 
@@ -99,7 +113,6 @@ export function Survey() {
       progress.current = 0;
       ctx.clearRect(0, 0, 256, 256);
     }
-    // lawnmower: sweep a lane in x, step in z, reverse
     const lanePos = progress.current * LANES;
     const lane = Math.floor(lanePos);
     const f = lanePos - lane;
@@ -114,14 +127,13 @@ export function Survey() {
     }
     if (cone.current) cone.current.position.set(x, 2.1, z);
 
-    // paint a swath under the drone
     const px = u * 256;
     const py = v * 256;
     const swath = 256 / LANES;
     for (let k = -3; k <= 3; k++) {
       const yy = py + (k * swath) / 7;
       ctx.fillStyle = `#${health(u, yy / 256).getHexString()}`;
-      ctx.globalAlpha = 0.85;
+      ctx.globalAlpha = 0.82;
       ctx.fillRect(px - 4, yy - swath / 14 - 0.5, 8, swath / 7 + 1.5);
     }
     tex.needsUpdate = true;
@@ -129,21 +141,27 @@ export function Survey() {
 
   return (
     <>
-      <mesh rotation-x={-Math.PI / 2} position={[FIELD_CENTER.x, 0.06, FIELD_CENTER.z]}>
+      <mesh rotation-x={-Math.PI / 2} position={[FIELD_CENTER.x, 0.045, FIELD_CENTER.z]}>
         <planeGeometry args={[MAP_SIZE, MAP_SIZE]} />
-        <meshBasicMaterial map={tex} transparent opacity={0.85} depthWrite={false} />
+        <meshBasicMaterial map={tex} transparent opacity={0.82} depthWrite={false} />
       </mesh>
-      {/* survey boundary markers */}
+      {/* Survey perimeter pylons with high-vis reflective bands */}
       {[
         [-1, -1],
         [1, -1],
         [-1, 1],
         [1, 1],
       ].map(([sx, sz], i) => (
-        <mesh key={i} position={[FIELD_CENTER.x + (sx * MAP_SIZE) / 2, 0.6, FIELD_CENTER.z + (sz * MAP_SIZE) / 2]} castShadow>
-          <coneGeometry args={[0.25, 1.2, 12]} />
-          <meshStandardMaterial color="#ff8a1f" roughness={0.6} />
-        </mesh>
+        <group key={i} position={[FIELD_CENTER.x + (sx * MAP_SIZE) / 2, 0, FIELD_CENTER.z + (sz * MAP_SIZE) / 2]}>
+          <mesh position-y={0.55} castShadow>
+            <coneGeometry args={[0.24, 1.1, 16]} />
+            <meshStandardMaterial color="#e86a17" roughness={0.52} />
+          </mesh>
+          <mesh position-y={0.62}>
+            <cylinderGeometry args={[0.11, 0.15, 0.18, 16]} />
+            <meshStandardMaterial color="#f4f6fa" roughness={0.35} />
+          </mesh>
+        </group>
       ))}
       <group ref={drone}>
         <Drone scale={0.9} accent="#ff8a1f" spin={1} />
@@ -167,15 +185,17 @@ export function SwarmWord({ lite }: { lite: boolean }) {
     const pts = wordPoints("AEOLUS", lite ? 10 : 7);
     const t = pts.map(([x, y]) => new THREE.Vector3(SWARM_CENTER.x + x * 1.6, SWARM_CENTER.y + y * 1.6, SWARM_CENTER.z));
     const s = t.map(
-      () => new THREE.Vector3(SWARM_CENTER.x + (Math.random() - 0.5) * 50, 0.3 + Math.random() * 1.5, SWARM_CENTER.z + 8 + Math.random() * 20)
+      (_, i) =>
+        new THREE.Vector3(
+          SWARM_CENTER.x + (((i * 29) % 100) / 100 - 0.5) * 50,
+          0.3 + ((i * 17) % 15) * 0.1,
+          SWARM_CENTER.z + 8 + ((i * 31) % 20)
+        )
     );
     return { targets: t, starts: s, n: t.length };
   }, [lite]);
 
-  const ledMat = useMemo(() => {
-    const m = new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false });
-    return m;
-  }, []);
+  const ledMat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false }), []);
 
   const colorsSet = useRef(false);
   const d = useMemo(() => new THREE.Object3D(), []);
@@ -195,7 +215,6 @@ export function SwarmWord({ lite }: { lite: boolean }) {
       colorsSet.current = true;
     }
     for (let i = 0; i < n; i++) {
-      // staggered take-off so the word "draws itself"
       const stagger = (targets[i].x - SWARM_CENTER.x + 25) / 50;
       const f = smooth(0.41 + stagger * 0.06, 0.52 + stagger * 0.06, p);
       tmp.lerpVectors(starts[i], targets[i], f);
@@ -216,8 +235,8 @@ export function SwarmWord({ lite }: { lite: boolean }) {
   return (
     <>
       <instancedMesh ref={bodies} args={[undefined, undefined, n]} frustumCulled={false} castShadow>
-        <boxGeometry args={[0.36, 0.08, 0.36]} />
-        <meshStandardMaterial color="#2a2f3a" metalness={0.5} roughness={0.4} />
+        <boxGeometry args={[0.36, 0.07, 0.36]} />
+        <meshStandardMaterial color="#1f2430" metalness={0.65} roughness={0.32} />
       </instancedMesh>
       <instancedMesh ref={leds} args={[undefined, ledMat, n]} frustumCulled={false}>
         <sphereGeometry args={[0.11, 10, 10]} />
@@ -228,30 +247,71 @@ export function SwarmWord({ lite }: { lite: boolean }) {
 
 /* ------------------------------------------------------------------- race */
 
-const GATE_COLORS = ["#ff3ad8", "#3bffa0", "#4d7cff", "#ffb000", "#ff3ad8"];
+const GATE_COLORS = ["#f25ad6", "#4ee6a6", "#59d0ff", "#ffb000", "#f25ad6"];
 
-/** Night finale: LED gates in a loop and a racer leaving a light trail. */
+/**
+ * Night finale: ATMoS DRL padded fabric race gates with recessed LED diffuser tubes,
+ * ground neon light pools on the grass, and a high-speed FPV racer leaving a light ribbon.
+ */
 export function NightRace({ night }: { night: (p: number) => number }) {
   const scroll = useScroll();
   const racer = useRef<THREE.Group>(null);
   const trailGroup = useRef<THREE.Group>(null);
+  const glowTex = useMemo(() => contactShadowTexture(), []);
+
+  const collarMat = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: "#171b26",
+        roughness: 0.78,
+        metalness: 0.12,
+      }),
+    []
+  );
+
   const gateMats = useMemo(
     () =>
       GATE_COLORS.map((c) => {
-        const m = new THREE.MeshStandardMaterial({ color: "#20232c", emissive: c, emissiveIntensity: 0, roughness: 0.6 });
+        const m = new THREE.MeshStandardMaterial({
+          color: "#222634",
+          emissive: c,
+          emissiveIntensity: 0,
+          roughness: 0.35,
+        });
         m.toneMapped = false;
         return m;
       }),
     []
   );
+
+  const poolMats = useMemo(
+    () =>
+      GATE_COLORS.map(
+        (c) =>
+          new THREE.MeshBasicMaterial({
+            map: glowTex,
+            color: c,
+            transparent: true,
+            opacity: 0,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          })
+      ),
+    [glowTex]
+  );
+
   const gates = useMemo(
     () =>
       GATE_COLORS.map((_, i) => {
         const a = (i / GATE_COLORS.length) * Math.PI * 2;
-        return { pos: new THREE.Vector3(RACE_CENTER.x + Math.cos(a) * 9, 1.6, RACE_CENTER.z + Math.sin(a) * 6), rot: -a };
+        return {
+          pos: new THREE.Vector3(RACE_CENTER.x + Math.cos(a) * 9, 1.65, RACE_CENTER.z + Math.sin(a) * 6),
+          rot: -a,
+        };
       }),
     []
   );
+
   const loop = useMemo(
     () =>
       new THREE.CatmullRomCurve3(
@@ -264,16 +324,17 @@ export function NightRace({ night }: { night: (p: number) => number }) {
 
   useFrame((state) => {
     const n = night(scroll.offset);
-    gateMats.forEach((m) => (m.emissiveIntensity = 0.4 + n * 5));
+    gateMats.forEach((m) => (m.emissiveIntensity = 0.55 + n * 4.8));
+    poolMats.forEach((m) => (m.opacity = n * 0.65));
     if (trailGroup.current) trailGroup.current.visible = scroll.offset > 0.66;
     if (racer.current) {
-      const t = (state.clock.elapsedTime * 0.12) % 1;
+      const t = (state.clock.elapsedTime * 0.13) % 1;
       const p = loop.getPointAt(t);
       const ahead = loop.getPointAt((t + 0.01) % 1);
       racer.current.position.copy(p);
       racer.current.lookAt(ahead);
       racer.current.rotateY(Math.PI);
-      racer.current.rotateX(-0.35);
+      racer.current.rotateX(-0.38);
     }
   });
 
@@ -281,28 +342,54 @@ export function NightRace({ night }: { night: (p: number) => number }) {
     <>
       {gates.map((g, i) => (
         <group key={i} position={g.pos} rotation-y={g.rot + Math.PI / 2}>
+          {/* Outer padded DRL fabric gate arch */}
           {[
-            [0, 1.2, 3.2, 0.14],
-            [0, -1.2, 3.2, 0.14],
-            [-1.6, 0, 0.14, 2.4],
-            [1.6, 0, 0.14, 2.4],
+            [0, 1.32, 3.55, 0.24],
+            [-1.68, 0.05, 0.26, 2.75],
+            [1.68, 0.05, 0.26, 2.75],
           ].map(([x, y, w, h], k) => (
-            <mesh key={k} position={[x, y, 0]} material={gateMats[i]} castShadow>
-              <boxGeometry args={[w, h, 0.14]} />
+            <mesh key={`pad-${k}`} position={[x, y, 0]} material={collarMat} castShadow>
+              <boxGeometry args={[w, h, 0.26]} />
             </mesh>
           ))}
-          {[-1.6, 1.6].map((x, k) => (
-            <mesh key={k} position={[x, -1.2 - g.pos.y / 2 + 0.6, 0]}>
-              <cylinderGeometry args={[0.05, 0.05, g.pos.y - 0.4, 8]} />
-              <meshStandardMaterial color="#3a3f4b" />
+
+          {/* Inner continuous neon LED diffuser frame */}
+          {[
+            [0, 1.16, 3.12, 0.1],
+            [0, -1.16, 3.12, 0.1],
+            [-1.52, 0, 0.1, 2.38],
+            [1.52, 0, 0.1, 2.38],
+          ].map(([x, y, w, h], k) => (
+            <mesh key={`led-${k}`} position={[x, y, 0]} material={gateMats[i]}>
+              <boxGeometry args={[w, h, 0.29]} />
             </mesh>
           ))}
+
+          {/* Steel anchor baseplates & legs */}
+          {[-1.68, 1.68].map((x, k) => (
+            <group key={`leg-${k}`} position={[x, -1.63, 0]}>
+              <mesh position-y={0.16}>
+                <cylinderGeometry args={[0.045, 0.045, 0.34, 8]} />
+                <meshStandardMaterial color="#2e3442" metalness={0.75} roughness={0.35} />
+              </mesh>
+              <mesh position-y={0.01}>
+                <boxGeometry args={[0.42, 0.03, 0.65]} />
+                <meshStandardMaterial color="#1f2430" metalness={0.6} roughness={0.5} />
+              </mesh>
+            </group>
+          ))}
+
+          {/* Neon ground light pool on the grass beneath the gate */}
+          <mesh rotation-x={-Math.PI / 2} position={[0, -g.pos.y + 0.025, 0]} material={poolMats[i]}>
+            <planeGeometry args={[5.8, 3.8]} />
+          </mesh>
         </group>
       ))}
+
       <group ref={trailGroup} visible={false}>
-        <Trail width={1.4} length={6} color={new THREE.Color("#ff3ad8").multiplyScalar(3)} attenuation={(w) => w * w}>
+        <Trail width={1.35} length={6} color={new THREE.Color("#f25ad6").multiplyScalar(3)} attenuation={(w) => w * w}>
           <group ref={racer} position={gates[0].pos}>
-            <Drone scale={0.5} spin={1} accent="#ff3ad8" />
+            <Drone scale={0.5} spin={1} accent="#f25ad6" />
           </group>
         </Trail>
       </group>
