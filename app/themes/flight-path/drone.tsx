@@ -7,6 +7,9 @@ import { RoundedBox } from "@react-three/drei";
 import { batteryTexture, carbonTexture, propBlurTexture } from "./textures";
 
 type Val = number | React.RefObject<number>;
+
+/** Set by the scene before render: phones get cheaper (faster-compiling) materials. */
+export const droneQuality = { lite: false };
 const read = (v: Val, fallback = 1) => (typeof v === "number" ? v : (v.current ?? fallback));
 
 export type DroneProps = ThreeElements["group"] & {
@@ -65,8 +68,11 @@ export const Drone = forwardRef<THREE.Group, DroneProps>(function Drone(
 ) {
   const mats = useMemo(() => {
     const carbon = carbonTexture();
+    const lite = droneQuality.lite;
     return {
-      carbon: new THREE.MeshPhysicalMaterial({ map: carbon, roughness: 0.35, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.15 }),
+      carbon: lite
+        ? new THREE.MeshStandardMaterial({ map: carbon, roughness: 0.3, metalness: 0.3 })
+        : new THREE.MeshPhysicalMaterial({ map: carbon, roughness: 0.35, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.15 }),
       anodized: new THREE.MeshStandardMaterial({ color: accent, metalness: 0.85, roughness: 0.3 }),
       steel: new THREE.MeshStandardMaterial({ color: "#c8ccd4", metalness: 1, roughness: 0.22 }),
       stator: new THREE.MeshStandardMaterial({ color: "#3a2a1a", metalness: 0.7, roughness: 0.45 }),
@@ -74,15 +80,8 @@ export const Drone = forwardRef<THREE.Group, DroneProps>(function Drone(
       pcb: new THREE.MeshStandardMaterial({ color: "#1d4d3a", metalness: 0.3, roughness: 0.5 }),
       battery: new THREE.MeshStandardMaterial({ map: batteryTexture(), roughness: 0.55 }),
       strap: new THREE.MeshStandardMaterial({ color: "#f2c94c", roughness: 0.8 }),
-      lens: new THREE.MeshPhysicalMaterial({ color: "#0a0f1e", metalness: 0.2, roughness: 0.05, clearcoat: 1 }),
-      blade: new THREE.MeshPhysicalMaterial({
-        color: accent,
-        roughness: 0.25,
-        transparent: true,
-        opacity: 0.88,
-        clearcoat: 1,
-        side: THREE.DoubleSide,
-      }),
+      lens: new THREE.MeshStandardMaterial({ color: "#0a0f1e", metalness: 0.3, roughness: 0.05 }),
+      blade: new THREE.MeshStandardMaterial({ color: accent, roughness: 0.25, transparent: true, opacity: 0.88, side: THREE.DoubleSide }),
       blur: new THREE.MeshBasicMaterial({ map: propBlurTexture(), transparent: true, depthWrite: false, side: THREE.DoubleSide }),
       led: (() => {
         const m = new THREE.MeshBasicMaterial({ color: accent });

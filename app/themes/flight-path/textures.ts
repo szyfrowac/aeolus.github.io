@@ -42,20 +42,20 @@ export function carbonTexture() {
 
 /** Mottled grass for the ground plane. */
 export function groundTexture() {
-  const [c, g] = canvas(512, 512);
+  const [c, g] = canvas(256, 256);
   g.fillStyle = "#5e8a3a";
-  g.fillRect(0, 0, 512, 512);
+  g.fillRect(0, 0, 256, 256);
   const greens = ["#4f7a2f", "#6b9a44", "#76a24c", "#557f35", "#86ad57", "#7a7a3e"];
-  for (let i = 0; i < 9000; i++) {
+  for (let i = 0; i < 2500; i++) {
     g.fillStyle = greens[i % greens.length];
     g.globalAlpha = 0.25 + Math.random() * 0.35;
-    const r = 1 + Math.random() * 5;
+    const r = 0.5 + Math.random() * 2.5;
     g.beginPath();
-    g.arc(Math.random() * 512, Math.random() * 512, r, 0, Math.PI * 2);
+    g.arc(Math.random() * 256, Math.random() * 256, r, 0, Math.PI * 2);
     g.fill();
   }
   g.globalAlpha = 1;
-  return finish(c, { repeat: [60, 60] });
+  return finish(c, { repeat: [120, 120] });
 }
 
 /** Soft cumulus puff for billboard clouds. */

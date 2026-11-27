@@ -4,8 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { PerformanceMonitor, Scroll, ScrollControls, Sky, Stars, useScroll } from "@react-three/drei";
-import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
-import { Drone } from "./drone";
+import { Drone, droneQuality } from "./drone";
 import { Clouds, Floodlights, Grass, Ground, LandingPad, PhotoBoard, Trees, Workshop, type Photo } from "./world";
 import { BuildLabels, NightRace, SwarmWord, Survey } from "./zones";
 
@@ -66,8 +65,8 @@ const PHOTOS: Photo[] = [
   { label: "SAE AeroTHON team", position: [-13, 0, -55], rotationY: 0.8, hue: 40, width: 3.6 },
   { label: "Ground station during a mission", position: [11.5, 0, -50], rotationY: -0.7, hue: 170 },
   { label: "Workshop day with juniors", position: [-6, 0, -103], rotationY: 0.45, hue: 20 },
-  { label: "ATMoS race night", src: "/D72_2524.jpg", position: [-4.2, 0, -142], rotationY: 0.9 },
-  { label: "Race quad on the grass", src: "/aeoluscover.png", position: [12, 0, -146], rotationY: -1.1 },
+  { label: "ATMoS race night", src: "/photos/atmos-race-night.jpg", position: [-4.2, 0, -142], rotationY: 0.9 },
+  { label: "Race quad on the grass", src: "/photos/race-quad-grass.jpg", position: [12, 0, -146], rotationY: -1.1 },
   { label: "The whole club", position: [4.6, 0, -177], rotationY: -0.35, hue: 300, width: 3.6 },
 ];
 
@@ -101,9 +100,14 @@ function World({ lite, shadows, onProgress }: { lite: boolean; shadows: boolean;
     const k = 1 - Math.pow(0.0005, delta);
     const night = nightFactor(p);
 
-    // camera
-    state.camera.position.lerp(camCurve.getPoint(e), k);
-    look.current.lerp(lookCurve.getPoint(e), k);
+    // camera: on tall portrait screens, back off along the view line so subjects still fit
+    const lookAt = lookCurve.getPoint(e);
+    const camAt = camCurve.getPoint(e);
+    const aspect = state.size.width / state.size.height;
+    if (aspect < 1) camAt.sub(lookAt).multiplyScalar(THREE.MathUtils.clamp(1.15 / aspect, 1, 2.2)).add(lookAt);
+    camAt.y = Math.max(camAt.y, 1.4); // never sink below the grass
+    state.camera.position.lerp(camAt, k);
+    look.current.lerp(lookAt, k);
     state.camera.lookAt(look.current);
 
     // time of day
@@ -168,7 +172,7 @@ function World({ lite, shadows, onProgress }: { lite: boolean; shadows: boolean;
         sunPosition={[0, 1, -1]}
       />
       <group ref={stars} visible={false}>
-        <Stars radius={180} depth={60} count={lite ? 1500 : 4000} factor={5} fade speed={0.5} />
+        <Stars radius={180} depth={60} count={lite ? 800 : 3000} factor={5} fade speed={0.5} />
       </group>
       <hemisphereLight ref={hemi} args={["#bcd9ff", "#5a6b3a", 1.1]} />
       <directionalLight
@@ -184,8 +188,8 @@ function World({ lite, shadows, onProgress }: { lite: boolean; shadows: boolean;
       />
 
       <Ground />
-      <Grass count={lite ? 14000 : 60000} />
-      <Trees count={lite ? 60 : 140} />
+      <Grass count={lite ? 7000 : 45000} />
+      <Trees count={lite ? 40 : 120} />
       <Clouds tint={cloudTint} />
 
       <Workshop position={[0, 0, 0.1]} />
@@ -216,33 +220,52 @@ function World({ lite, shadows, onProgress }: { lite: boolean; shadows: boolean;
   );
 }
 
-export default function FlightPathScene({
-  onProgress,
-  children,
-}: {
-  onProgress: (p: number) => void;
-  children: React.ReactNode;
-}) {
+/** Tells the page the first frame has been drawn, so it can fade the 3D in. */
+function FirstFrame({ onReady }: { onReady: () => void }) {
+  const done = useRef(false);
+  useFrame(() => {
+    if (done.current) return;
+    done.current = true;
+    requestAnimationFrame(() => onReady());
+  });
+  return null;
+}
+
+type SceneProps = { onProgress: (p: number) => void; onReady: () => void; children: React.ReactNode };
+
+export default function FlightPathScene({ onProgress, onReady, children }: SceneProps) {
   // Phones (or ?lite=1) get a lighter render: capped pixel ratio, fewer grass blades, no shadows or bloom.
   const lite = useMemo(() => {
     if (typeof window === "undefined") return false;
     if (new URLSearchParams(window.location.search).has("lite")) return true;
     return window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
   }, []);
-  // And any device that can't hold a good frame rate steps down automatically.
-  // (Canvas props must stay constant: changing them reconfigures the root and
-  // detaches ScrollControls' scroll listener, so quality is adjusted from inside.)
-  const [degraded, setDegraded] = useState(false);
-  const fancy = !lite && !degraded;
-
+  droneQuality.lite = lite;
+  // The Canvas must render exactly once: any re-render reconfigures the R3F root,
+  // which reclaims the event source and silently detaches ScrollControls' scroll
+  // listener. All changing state therefore lives in <Inner>, below the Canvas.
   return (
     <Canvas
       shadows={!lite}
       camera={{ fov: 55, near: 0.1, far: 5000, position: [0.9, 1.6, 2.7] }}
       dpr={lite ? 1 : 1.5}
-      gl={{ antialias: true, powerPreference: "high-performance" }}
+      gl={{ antialias: !lite, powerPreference: "high-performance" }}
     >
+      <Inner lite={lite} onProgress={onProgress} onReady={onReady}>
+        {children}
+      </Inner>
+    </Canvas>
+  );
+}
+
+function Inner({ lite, onProgress, onReady, children }: { lite: boolean } & SceneProps) {
+  // Any device that can't hold a good frame rate drops shadows automatically.
+  const [degraded, setDegraded] = useState(false);
+  const fancy = !lite && !degraded;
+  return (
+    <>
       {!lite && <Quality onFallback={() => setDegraded(true)} />}
+      <FirstFrame onReady={onReady} />
       <fog attach="fog" args={["#cfe2f2", 40, 260]} />
       <ScrollControls pages={6} damping={0.25}>
         <World lite={lite} shadows={fancy} onProgress={onProgress} />
@@ -250,13 +273,7 @@ export default function FlightPathScene({
           {children}
         </Scroll>
       </ScrollControls>
-      {fancy && (
-        <EffectComposer>
-          <Bloom mipmapBlur intensity={0.9} luminanceThreshold={1} luminanceSmoothing={0.15} />
-          <Vignette eskil={false} offset={0.3} darkness={0.45} />
-        </EffectComposer>
-      )}
-    </Canvas>
+    </>
   );
 }
 
