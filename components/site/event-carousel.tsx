@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { skipOptimise } from "@/lib/images";
 import useEmblaCarousel from "embla-carousel-react";
 import { Camera, ChevronLeft, ChevronRight } from "lucide-react";
 import type { EventSlide } from "@/lib/events";
@@ -41,7 +42,7 @@ export function EventCarousel({
 
   return (
     <div role="region" aria-roledescription="carousel" aria-label={ariaLabel} className="w-full">
-      <div ref={emblaRef} className="overflow-hidden rounded-xl border border-strut bg-night">
+      <div ref={emblaRef} className="overflow-hidden rounded-sm border border-strut bg-night">
         <div className="flex touch-pan-y">
           {slides.map((slide, idx) => (
             <div key={`${slide.caption}-${idx}`} className="relative min-w-0 flex-[0_0_100%]">
@@ -52,6 +53,7 @@ export function EventCarousel({
                     alt={slide.caption}
                     fill
                     sizes="(max-width: 768px) 100vw, 640px"
+                    unoptimized={skipOptimise(slide.src)}
                     className="object-cover"
                   />
                 ) : (

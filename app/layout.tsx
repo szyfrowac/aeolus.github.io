@@ -1,13 +1,23 @@
 import type { Metadata } from "next";
-import { Chakra_Petch, IBM_Plex_Sans } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
+import { RevealObserver } from "@/components/site/lab";
 
-const chakra = Chakra_Petch({
-  variable: "--font-chakra",
+// Archivo: a grotesque cut for technical documents, with a width axis for
+// the expanded sheet titles. Plex Sans for reading, Plex Mono for measurements.
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  axes: ["wdth"],
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -39,8 +49,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${chakra.variable} ${plex.variable}`}>
-      <body className="min-h-screen bg-night font-body text-fog antialiased">
+    <html lang="en" className={`dark ${archivo.variable} ${plex.variable} ${plexMono.variable}`}>
+      <body className="min-h-screen font-body text-fog antialiased">
+        <div aria-hidden className="lab-env" />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-gate focus:px-4 focus:py-2 focus:text-night"
@@ -50,6 +61,7 @@ export default function RootLayout({
         <SiteHeader />
         <div id="main">{children}</div>
         <SiteFooter />
+        <RevealObserver />
       </body>
     </html>
   );

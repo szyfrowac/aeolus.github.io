@@ -27,25 +27,31 @@ export function PersonCard({ person }: { person: Person }) {
   const hasPhoto = person.image && person.image !== "/";
 
   return (
-    <article className="group">
-      <div className="relative aspect-[4/5] overflow-hidden rounded bg-hull">
+    <article data-reveal className="group">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-strut bg-hull">
         {hasPhoto ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={person.image}
             alt={person.name}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover grayscale-[85%] contrast-[1.05] transition-[filter,transform] duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-hull to-strut">
-            <span className="font-display text-5xl font-semibold text-haze">{initials(person.name)}</span>
+            <span className="font-display text-5xl font-extrabold text-haze [font-stretch:120%]">{initials(person.name)}</span>
           </div>
         )}
+        {person.group && (
+          <span className="lab-label absolute left-2 top-2 rounded-sm bg-night/80 px-1.5 py-0.5 !text-[9.5px] text-fog/80 backdrop-blur-sm">
+            {person.group}
+          </span>
+        )}
+        <span aria-hidden className="absolute bottom-0 left-0 h-[2px] w-0 bg-gate transition-all duration-500 group-hover:w-full" />
       </div>
       <div className="mt-4 flex items-start justify-between gap-3">
         <div>
-          <h3 className="font-display text-lg font-semibold leading-snug text-fog">{person.name}</h3>
+          <h3 className="font-display text-lg font-bold leading-snug text-fog">{person.name}</h3>
           <p className="text-sm text-haze">{[person.role, person.group].filter(Boolean).join(", ")}</p>
         </div>
         <div className="flex shrink-0 gap-3 pt-1 text-haze">

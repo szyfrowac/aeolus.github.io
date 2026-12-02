@@ -55,7 +55,7 @@ export function FlightGlobe({
     const markers = sites.map((s) => ({
       location: s.coords,
       size: s.id === activeId ? 0.095 : 0.055,
-      color: (s.id === activeId ? [0.95, 0.35, 0.84] : [0.31, 0.9, 0.65]) as [number, number, number],
+      color: (s.id === activeId ? [1, 0.42, 0.17] : [0.44, 0.83, 0.76]) as [number, number, number],
       id: s.id,
     }));
 
@@ -64,7 +64,7 @@ export function FlightGlobe({
       .map((s) => ({
         from: BPHC_COORDS,
         to: s.coords,
-        color: [0.95, 0.35, 0.84] as [number, number, number],
+        color: [1, 0.42, 0.17] as [number, number, number],
       }));
 
     let width = canvas.offsetWidth || 360;
@@ -85,13 +85,13 @@ export function FlightGlobe({
         diffuse: 1.35,
         mapSamples: 14000,
         mapBrightness: 6.5,
-        baseColor: [0.12, 0.17, 0.29],
-        markerColor: [0.95, 0.35, 0.84],
-        glowColor: [0.14, 0.19, 0.34],
+        baseColor: [0.13, 0.15, 0.18],
+        markerColor: [1, 0.42, 0.17],
+        glowColor: [0.16, 0.18, 0.21],
         scale: currentScale.current,
         markers,
         arcs,
-        arcColor: [0.95, 0.35, 0.84],
+        arcColor: [1, 0.42, 0.17],
         arcWidth: 0.45,
         arcHeight: 0.22,
       });
@@ -120,7 +120,7 @@ export function FlightGlobe({
         markers: sites.map((s) => ({
           location: s.coords,
           size: s.id === activeId ? 0.095 : 0.055,
-          color: (s.id === activeId ? [0.95, 0.35, 0.84] : [0.31, 0.9, 0.65]) as [number, number, number],
+          color: (s.id === activeId ? [1, 0.42, 0.17] : [0.44, 0.83, 0.76]) as [number, number, number],
         })),
       });
 

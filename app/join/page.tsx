@@ -31,7 +31,19 @@ const initialFormData: JoinFormData = {
 };
 
 const fieldClass =
-  "mt-2 w-full rounded border border-strut bg-night px-3 py-2.5 text-fog placeholder:text-haze/70 focus:border-gate focus:outline-none focus:ring-2 focus:ring-gate/40";
+  "mt-2 w-full rounded-sm border border-strut bg-night/80 px-3 py-2.5 text-fog placeholder:text-haze/60 transition-colors focus:border-gate focus:outline-none focus:ring-2 focus:ring-gate/30";
+
+const steps = [
+  { n: "01", title: "Apply", body: "Five minutes, right here. Tell us why, and what you have tinkered with. Coursework counts." },
+  { n: "02", title: "Talk", body: "A short interview with people from the sub-team you picked. Half technical, half getting to know you." },
+  { n: "03", title: "Build", body: "Join a project team and get a mentor. Your first workshop takes you from sketch to hover." },
+];
+
+const answers = [
+  { q: "No experience?", a: "Most members start with none. Workshops cover CAD, electronics and flight control from zero." },
+  { q: "How much time?", a: "Usually 5 to 10 hours a week. More in the weeks before a competition." },
+  { q: "Which branch?", a: "Any branch, any year. Nucleus also needs people who run events, money and outreach." },
+];
 
 function Field({
   label,
@@ -44,8 +56,8 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="font-display text-sm font-medium text-fog">{label}</span>
-      {hint && <span className="ml-2 text-sm text-haze">{hint}</span>}
+      <span className="lab-label text-fog/90">{label}</span>
+      {hint && <span className="ml-2 text-xs text-haze">{hint}</span>}
       {children}
     </label>
   );
@@ -92,35 +104,58 @@ export default function JoinPage() {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-5 pb-24 md:px-8">
-      <PageIntro title="Apply to join">
-        Open to every BPHC student, any branch, any year. We read every application and invite shortlisted students
-        to a short interview.
+      <PageIntro title="Apply to join" eyebrow="Recruitment open" measure="Apply → Talk → Build">
+        Open to every BPHC student, any branch, any year. We read every application and invite shortlisted students to
+        a short interview.
       </PageIntro>
 
-      <div className="mt-12 grid gap-14 md:grid-cols-[1fr_2fr]">
+      <ol className="grid gap-5 md:grid-cols-3">
+        {steps.map((st, i) => (
+          <li key={st.n} data-reveal style={{ "--reveal-delay": `${i * 0.08}s` } as React.CSSProperties} className="lab-card p-6">
+            <p className="font-mono text-sm text-gate">{st.n}</p>
+            <h2 className="lab-title mt-3 text-2xl">{st.title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-haze">{st.body}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-16 grid gap-14 md:grid-cols-[1fr_2fr]">
         <aside className="space-y-6 text-haze md:pt-2">
-          <div className="flex items-center gap-3.5 rounded-lg border border-strut bg-hull/60 p-4">
+          <div className="lab-card flex items-center gap-3.5 p-4">
             <DronePropLottie size={46} label="Spinning quadrotor recruitment indicator" />
             <div>
-              <p className="font-display text-xs font-semibold uppercase tracking-wider text-led">F-Block Flight Line</p>
+              <p className="lab-label text-fog/90">F-Block flight line</p>
               <p className="mt-0.5 text-xs text-haze">Applications open across all 3 sub-teams</p>
             </div>
           </div>
+          <dl className="space-y-5 border-t border-strut pt-6">
+            {answers.map((x) => (
+              <div key={x.q}>
+                <dt className="font-display font-bold text-fog">{x.q}</dt>
+                <dd className="mt-1 text-sm leading-relaxed">{x.a}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="lab-label border-t border-strut pt-6 text-haze">The three sub-teams</p>
           <div>
-            <h2 className="font-display text-lg font-semibold text-fog">Nucleus</h2>
+            <h2 className="font-display text-lg font-bold text-fog">Nucleus</h2>
             <p className="mt-1 text-sm leading-relaxed">Runs the club: events, sponsorships, finances and outreach.</p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-fog">Mechanical</h2>
+            <h2 className="font-display text-lg font-bold text-fog">Mechanical</h2>
             <p className="mt-1 text-sm leading-relaxed">Airframes, CAD, structures, aerodynamics and fabrication.</p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-fog">Avionics</h2>
+            <h2 className="font-display text-lg font-bold text-fog">Avionics</h2>
             <p className="mt-1 text-sm leading-relaxed">Flight controllers, electronics, firmware and autonomy software.</p>
           </div>
         </aside>
 
-        <form onSubmit={handleSubmit} className="grid gap-6 rounded border border-strut bg-hull p-6 md:p-8">
+        <form onSubmit={handleSubmit} className="lab-card grid gap-6 p-6 md:p-8">
+          <p className="lab-label flex items-center justify-between border-b border-strut pb-4 text-haze">
+            <span>Application form</span>
+            <span>Takes about 5 min</span>
+          </p>
           <div className="grid gap-6 md:grid-cols-2">
             <Field label="Full name">
               <input required name="name" autoComplete="name" value={formData.name} onChange={set("name")} className={fieldClass} />
@@ -165,7 +200,7 @@ export default function JoinPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex items-center justify-center gap-2 rounded bg-gate px-6 py-3 font-display font-semibold text-night transition-colors hover:bg-[#ff7be2] disabled:opacity-60"
+            className="flex items-center justify-center gap-2 rounded-sm bg-gate px-6 py-3.5 font-display font-bold text-night transition-colors hover:bg-gate-hot disabled:opacity-60"
           >
             {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
             {isSubmitting ? "Sending application…" : "Send application"}

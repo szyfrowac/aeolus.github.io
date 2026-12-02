@@ -5,7 +5,7 @@ export type RosterMember = {
   name: string;
   role: string;
   dept: Dept;
-  year: "2025–26" | "2024" | "2023";
+  year: string;
   image?: string;
   bio?: string;
   socials?: {
@@ -223,7 +223,7 @@ export const alumniMembers: RosterMember[] = [
     dept: "Avionics",
     year: "2023",
     image: "/siddhartha.png",
-    bio: "Worked on avionics integration and robust electronics deployment.",
+    bio: "Worked on avionics integration and electronics that hold up in the field.",
   },
   {
     id: "alum-10",

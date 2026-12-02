@@ -21,10 +21,10 @@ const QUAD_ROTOR_LOTTIE = {
   assets: [],
   layers: [
     ...[
-      { nm: "RotorTL", p: [30, 30, 0], dir: 1, col: [0.949, 0.353, 0.839, 1] },
-      { nm: "RotorTR", p: [90, 30, 0], dir: -1, col: [0.306, 0.902, 0.651, 1] },
-      { nm: "RotorBL", p: [30, 90, 0], dir: -1, col: [0.306, 0.902, 0.651, 1] },
-      { nm: "RotorBR", p: [90, 90, 0], dir: 1, col: [0.949, 0.353, 0.839, 1] },
+      { nm: "RotorTL", p: [30, 30, 0], dir: 1, col: [1, 0.42, 0.173, 1] },
+      { nm: "RotorTR", p: [90, 30, 0], dir: -1, col: [0.435, 0.827, 0.757, 1] },
+      { nm: "RotorBL", p: [30, 90, 0], dir: -1, col: [0.435, 0.827, 0.757, 1] },
+      { nm: "RotorBR", p: [90, 90, 0], dir: 1, col: [1, 0.42, 0.173, 1] },
     ].map((r, idx) => ({
       ddd: 0,
       ind: idx + 1,

@@ -39,7 +39,7 @@ export const FLIGHT_SITES: FlightSite[] = [
     campusZone: { x: 64, y: 38, sector: "Athletics Field · 350 m Night Gate Loop" },
     slides: [
       {
-        caption: "ATMoS race night — LED gate approach",
+        caption: "ATMoS race night: the approach to the LED gates",
         year: "2023",
         src: "/photos/atmos-race-night.jpg",
       },
@@ -56,7 +56,7 @@ export const FLIGHT_SITES: FlightSite[] = [
       {
         caption: "ATMoS ’25 race heats & pilot pit lane",
         year: "2025",
-        placeholderNote: "Placeholder — add club ATMoS ’25 highlight photo",
+        placeholderNote: "Photo coming soon from the club archive",
       },
     ],
   },
@@ -77,14 +77,14 @@ export const FLIGHT_SITES: FlightSite[] = [
         src: "/aeoluscover.png",
       },
       {
-        caption: "TechWeek ’25 — CAD & first-hover student build showcase",
+        caption: "TechWeek ’25: CAD & first-hover student build showcase",
         year: "2025",
-        placeholderNote: "Placeholder — add TechWeek ’25 workshop photo",
+        placeholderNote: "Photo coming soon from the club archive",
       },
       {
-        caption: "WILP Autonomous Drone Workshop — ROS 2 & SITL lab",
+        caption: "WILP Autonomous Drone Workshop: ROS 2 & SITL lab",
         year: "2025",
-        placeholderNote: "Placeholder — add WILP hands-on lab photo",
+        placeholderNote: "Photo coming soon from the club archive",
       },
     ],
   },
@@ -93,7 +93,7 @@ export const FLIGHT_SITES: FlightSite[] = [
     name: "SAE AeroTHON & Research Sorties",
     region: "Southern India Competition Circuit",
     coords: [12.9716, 77.5946],
-    coordsNote: "Representative regional pin — exact annual SAE airfield placeholder",
+    coordsNote: "Approximate pin. The SAE airfield changes every year.",
     years: "2023–2027",
     tag: "SAE AeroTHON ’23–’25 · Aerothon 2026–27 · VLSID ’26",
     summary:
@@ -113,7 +113,7 @@ export const FLIGHT_SITES: FlightSite[] = [
       {
         caption: "Aerothon 2026–27 trial sortie & ground station",
         year: "2026–27",
-        placeholderNote: "Placeholder — add Aerothon 2026–27 flight trial photo",
+        placeholderNote: "Photo coming soon from the club archive",
       },
     ],
   },
@@ -125,17 +125,17 @@ export const FLIGHT_SITES: FlightSite[] = [
     years: "2024–2025",
     tag: "QUARK ’24 · QUARK ’25",
     summary:
-      "Inter-campus technical festival sorties at BITS Goa — competing with custom multirotor builds and exchanging flight-stack designs.",
+      "Inter-campus technical festival sorties at BITS Goa, competing with custom multirotor builds and exchanging flight-stack designs.",
     slides: [
       {
         caption: "QUARK ’25 aerial robotics contingent",
         year: "2025",
-        placeholderNote: "Placeholder — add QUARK ’25 highlight photo",
+        placeholderNote: "Photo coming soon from the club archive",
       },
       {
         caption: "QUARK ’24 pit bench & pre-flight checks",
         year: "2024",
-        placeholderNote: "Placeholder — add QUARK ’24 highlight photo",
+        placeholderNote: "Photo coming soon from the club archive",
       },
     ],
   },
@@ -144,16 +144,16 @@ export const FLIGHT_SITES: FlightSite[] = [
     name: "ISDC 2019 Founding Milestone",
     region: "India (National Competition)",
     coords: [19.076, 72.8777],
-    coordsNote: "Representative national pin — 2019 host venue archival placeholder",
+    coordsNote: "Approximate pin for the 2019 host venue.",
     years: "2019",
     tag: "ISDC 2019 · Founding Year",
     summary:
       "One of Aeolus's earliest external UAV engagements, establishing subsystem ownership, documentation standards, and pre-flight validation discipline.",
     slides: [
       {
-        caption: "ISDC 2019 — archival competition photo slot",
+        caption: "ISDC 2019 competition",
         year: "2019",
-        placeholderNote: "Placeholder — add archival ISDC 2019 team photo",
+        placeholderNote: "Photo coming soon from the club archive",
       },
     ],
   },

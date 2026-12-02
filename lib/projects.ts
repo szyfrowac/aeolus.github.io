@@ -25,7 +25,7 @@ export const projects: Project[] = [
       "Flagship annual competition effort focused on a high-endurance autonomous UAV platform with mission planning and rapid field deployment.",
     details: [
       "The 2025 AeroTHON cycle centered on improving reliability and repeatability across full mission runs. The team redesigned subsystems for faster maintenance and cleaner data capture during tests.",
-      "A major emphasis was end-to-end mission readiness: pre-flight checks, robust communication links, and post-flight telemetry analysis. This improved turnaround between trial flights and accelerated iteration.",
+      "A major emphasis was end-to-end mission readiness: pre-flight checks, reliable radio links, and post-flight telemetry analysis. This improved turnaround between trial flights and accelerated iteration.",
     ],
     highlights: ["Mission planning workflow", "Telemetry-driven iteration", "Field-ready operations"],
   },
@@ -158,7 +158,7 @@ export const projects: Project[] = [
     objective:
       "Develop disturbance-tolerant navigation, adaptive control loops, and explicit safety envelopes for uncertain field weather.",
     summary:
-      "A mission-oriented UAV concept focused on robust operation in dynamic and uncertain field conditions.",
+      "A mission-oriented UAV concept built to keep flying in changing and uncertain field conditions.",
     details: [
       "Chakravaat prioritizes resilience in navigation and control during rapidly changing environmental scenarios.",
       "Workstreams include robustness testing, mission safety rules, and adaptive control behavior under disturbances.",
@@ -211,8 +211,8 @@ export const projects: Project[] = [
     summary:
       "Multi-agent coordination research for distributed aerial systems, collaborative behaviors, and scalable mission logic.",
     details: [
-      "Swarm Robotics investigates how multiple UAVs can coordinate tasks through decentralized decision-making and robust communication.",
-      "The project studies formation control, workload allocation, and fault-tolerant behavior to unlock larger collaborative missions.",
+      "Swarm Robotics investigates how multiple UAVs can coordinate tasks through decentralized decision-making and reliable communication.",
+      "The project studies formation control, workload allocation, and fault-tolerant behavior so bigger missions can be shared across many drones.",
     ],
     highlights: ["Multi-agent coordination", "Distributed autonomy", "Scalable missions"],
   },

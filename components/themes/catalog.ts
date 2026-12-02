@@ -11,14 +11,15 @@ export type ThemeInfo = {
 
 export const themes: ThemeInfo[] = [
   {
-    slug: "race-night",
+    slug: "graphite-lab",
     href: "/",
-    name: "Race Night OSD",
-    pitch: "The current site. Your ATMOS race photo framed like an FPV goggle feed.",
-    mood: "Calm, photographic, easy to maintain.",
-    swatches: ["#0b1120", "#131b2e", "#e6eaf2", "#f25ad6", "#4ee6a6"],
-    type: "Chakra Petch + IBM Plex Sans",
-    tech: ["CSS animation", "GSAP SplitText", "next/image"],
+    name: "Graphite Lab",
+    pitch:
+      "The current site. Scroll the homepage and a racing quad assembles itself on the lab bench while a bill of materials ticks off each part. Every page is a numbered sheet in the club's drawing set.",
+    mood: "Serious engineering lab. Precise, quiet, one signal-orange accent.",
+    swatches: ["#13161b", "#1a1e24", "#e9ecef", "#ff6b2c", "#6fd3c1"],
+    type: "Archivo + IBM Plex Sans + IBM Plex Mono",
+    tech: ["Scroll-scrubbed video (Blob + gated seeks)", "GSAP SplitText", "IntersectionObserver reveals"],
   },
   {
     slug: "flight-path",

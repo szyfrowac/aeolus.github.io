@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { navItems } from "./nav";
+import { navItems, sheetFor } from "./nav";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -36,10 +36,10 @@ export function SiteHeader() {
         <Link href="/" className="flex items-center gap-3" aria-label="Aeolus home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/AeolsuLogo-removebg-preview.png" alt="" className="h-9 w-auto" />
-          <span className="hidden text-sm leading-tight text-haze sm:block">
-            Aerial Robotics Club
+          <span className="lab-label hidden border-l border-strut pl-3 !text-[9.5px] leading-[1.6] text-haze sm:block">
+            Aerial robotics
             <br />
-            BITS Pilani, Hyderabad
+            BITS Pilani · Hyderabad
           </span>
         </Link>
 
@@ -51,17 +51,19 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`font-display text-[15px] font-medium transition-colors hover:text-fog ${
-                  active ? "text-fog" : "text-haze"
-                }`}
+                className={`lab-label relative py-1 transition-colors hover:text-fog ${active ? "text-fog" : "text-haze"}`}
               >
                 {item.label}
+                <span
+                  aria-hidden
+                  className={`absolute -bottom-0.5 left-0 h-px bg-gate transition-all duration-300 ${active ? "w-full" : "w-0"}`}
+                />
               </Link>
             );
           })}
           <Link
             href="/join"
-            className="rounded bg-gate px-4 py-2 font-display text-sm font-semibold text-night transition-colors hover:bg-[#ff7be2]"
+            className="rounded-sm bg-gate px-4 py-2 font-display text-sm font-bold text-night transition-colors hover:bg-gate-hot"
           >
             Apply to join
           </Link>
@@ -84,15 +86,16 @@ export function SiteHeader() {
           <ul>
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="block border-b border-strut/50 py-3 font-display text-lg text-fog">
+                <Link href={item.href} className="flex items-baseline justify-between border-b border-strut/50 py-3 font-display text-lg font-semibold text-fog">
                   {item.label}
+                  <span className="lab-label text-haze">{sheetFor(item.href).n}</span>
                 </Link>
               </li>
             ))}
           </ul>
           <Link
             href="/join"
-            className="mt-5 block rounded bg-gate px-4 py-3 text-center font-display font-semibold text-night"
+            className="mt-5 block rounded-sm bg-gate px-4 py-3 text-center font-display font-bold text-night"
           >
             Apply to join
           </Link>
