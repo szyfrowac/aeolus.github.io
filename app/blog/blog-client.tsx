@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import Balancer from "react-wrap-balancer";
 import { ArrowUpRight, Star } from "lucide-react";
 import type { BlogPost } from "@/lib/data";
 
@@ -98,8 +97,8 @@ export function BlogClient({ posts }: { posts: Omit<BlogPost, "bodyMd">[] }) {
 
               <div className="mt-4 flex items-start justify-between gap-4">
                 <div>
-                  <h2 className="font-display text-2xl font-bold text-fog transition-colors group-hover:text-white md:text-3xl">
-                    <Balancer>{post.title}</Balancer>
+                  <h2 className="font-display text-2xl font-bold text-fog transition-colors group-hover:text-ink md:text-3xl">
+                    <span className="text-balance">{post.title}</span>
                   </h2>
                   <p className="mt-2.5 max-w-3xl leading-relaxed text-haze">{post.summary}</p>
                   <p className="mt-4 text-xs text-haze/80">By {post.authorName}</p>

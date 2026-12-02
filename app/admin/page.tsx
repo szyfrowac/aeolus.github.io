@@ -26,6 +26,12 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
     queue = count ?? 0;
   }
 
+  let newApplications = 0;
+  if (can.viewApplications(viewer.role)) {
+    const { count } = await supabase.from("applications").select("id", { count: "exact", head: true }).eq("status", "new");
+    newApplications = count ?? 0;
+  }
+
   return (
     <>
       <AdminHeading kicker={`${ROLE_LABEL[viewer.role]} · Overview`} title={`Hi, ${viewer.name.split(" ")[0]}`} action={<PrimaryLink href="/admin/posts/new">Write a blog post</PrimaryLink>}>
@@ -57,6 +63,13 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
             <p className="lab-label text-haze">Review queue</p>
             <p className="mt-4 font-mono text-4xl text-fog">{queue}</p>
             <p className="mt-1 text-sm text-haze">{queue === 1 ? "post is" : "posts are"} waiting for an editor.</p>
+          </Link>
+        )}
+        {can.viewApplications(viewer.role) && (
+          <Link href="/admin/applications?status=new" className="lab-card group p-6">
+            <p className="lab-label text-haze">Join applications</p>
+            <p className="mt-4 font-mono text-4xl text-fog">{newApplications}</p>
+            <p className="mt-1 text-sm text-haze">new {newApplications === 1 ? "application" : "applications"} to review.</p>
           </Link>
         )}
       </div>

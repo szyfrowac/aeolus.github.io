@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Balancer from "react-wrap-balancer";
 import { Cpu, Layers, Mail, MapPin, ShieldCheck, Wrench } from "lucide-react";
 import { PageIntro } from "@/components/site/page-intro";
 import { socials } from "@/components/site/nav";
@@ -19,7 +18,7 @@ const TIERS: Tier[] = [
   {
     id: "flagship",
     name: "Title & Flagship Mission Partners",
-    accent: "#ff6b2c",
+    accent: "var(--color-gate)",
     badge: "Tier 01 · Flagship",
     perks: "Primary airframe & canopy branding at SAE AeroTHON and ATMoS DRL night races, campus workshop sessions, and technical recruitment visibility.",
     cols: "md:grid-cols-2",
@@ -31,7 +30,7 @@ const TIERS: Tier[] = [
   {
     id: "subsystem",
     name: "Avionics, Compute & Propulsion Partners",
-    accent: "#6fd3c1",
+    accent: "var(--color-led)",
     badge: "Tier 02 · Subsystem",
     perks: "In-kind or financial backing for STM32 flight stacks, onboard edge-compute modules, brushless propulsion, LiPo packs, and 3K carbon-fibre composites.",
     cols: "sm:grid-cols-2 md:grid-cols-3",
@@ -44,7 +43,7 @@ const TIERS: Tier[] = [
   {
     id: "ecosystem",
     name: "CAD, Simulation & Workshop Support",
-    accent: "#9fb3c8",
+    accent: "var(--color-steel)",
     badge: "Tier 03 · Ecosystem",
     perks: "EDA/CAD licences, CNC & 3D-printing consumables, test equipment, and support for campus-wide student drone workshops.",
     cols: "grid-cols-2 md:grid-cols-4",
@@ -61,14 +60,14 @@ function PlaceholderLogo({ code, label, accent }: { code: string; label: string;
   return (
     <div className="flex flex-col items-center justify-center rounded-sm border border-dashed border-strut bg-hull/45 px-5 py-8 text-center transition-colors hover:border-haze/60">
       <svg width="140" height="44" viewBox="0 0 140 44" aria-hidden className="opacity-85">
-        <rect x="1.5" y="1.5" width="137" height="41" rx="6" fill="#13161b" stroke={accent} strokeOpacity="0.55" strokeWidth="1.5" strokeDasharray="5 4" />
-        <circle cx="24" cy="22" r="9" fill="none" stroke={accent} strokeWidth="1.8" />
-        <circle cx="24" cy="22" r="2.5" fill={accent} />
+        <rect x="1.5" y="1.5" width="137" height="41" rx="6" className="fill-night" style={{ stroke: accent }} strokeOpacity="0.55" strokeWidth="1.5" strokeDasharray="5 4" />
+        <circle cx="24" cy="22" r="9" fill="none" style={{ stroke: accent }} strokeWidth="1.8" />
+        <circle cx="24" cy="22" r="2.5" style={{ fill: accent }} />
         <text
           x="78"
           y="26"
           textAnchor="middle"
-          fill="#e9ecef"
+          className="fill-fog"
           fontSize="11"
           fontWeight="600"
           letterSpacing="1.6"
@@ -161,7 +160,7 @@ export default async function SponsorsPage() {
                   {tier.badge}
                 </span>
                 <h2 className="lab-title mt-3 text-2xl md:text-3xl">
-                  <Balancer>{tier.name}</Balancer>
+                  <span className="text-balance">{tier.name}</span>
                 </h2>
               </div>
             </div>
@@ -191,7 +190,7 @@ export default async function SponsorsPage() {
           <div>
             <p className="lab-label text-haze">Sponsor us</p>
             <h2 className="lab-title mt-3 text-3xl md:text-4xl">
-              <Balancer>Put your hardware or brand on our next flight line.</Balancer>
+              <span className="text-balance">Put your hardware or brand on our next flight line.</span>
             </h2>
             <p className="mt-4 max-w-xl leading-relaxed text-haze">
               We welcome financial sponsorships, in-kind avionics/propulsion hardware, composite materials, and

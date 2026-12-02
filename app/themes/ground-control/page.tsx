@@ -12,7 +12,8 @@ import { projects } from "@/lib/projects";
 gsap.registerPlugin(MotionPathPlugin, useGSAP);
 
 const cond = Saira_Condensed({ subsets: ["latin"], weight: ["500", "600", "700"] });
-const saira = Saira({ subsets: ["latin"], weight: ["400", "500"] });
+// Variable font: Google sometimes serves the fixed 400/500 files from an address next/font cannot read.
+const saira = Saira({ subsets: ["latin"] });
 
 const AMBER = "#ffb000";
 const CYAN = "#59d0ff";

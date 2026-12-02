@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Balancer from "react-wrap-balancer";
 import { ArrowLeft, Star } from "lucide-react";
 
 import { getPublishedPost, getPublishedPosts } from "@/lib/data";
@@ -63,7 +62,7 @@ export default async function BlogPostPage({ params }: Props) {
         <SplitHeadline className="lab-title mt-5 text-3xl md:text-5xl">{post.title}</SplitHeadline>
         {post.summary && (
           <p className="mt-4 max-w-2xl text-lg text-haze">
-            <Balancer>{post.summary}</Balancer>
+            <span className="text-balance">{post.summary}</span>
           </p>
         )}
         <p className="lab-label mt-5 text-haze/80">Written by {post.authorName}</p>

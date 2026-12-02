@@ -32,6 +32,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { href: "/admin", label: "Overview" },
     { href: "/admin/posts", label: can.reviewPosts(viewer.role) ? "Blog posts & review" : "My blog posts" },
     ...(can.manageContent(viewer.role) ? COLLECTIONS.map((c) => ({ href: `/admin/${c.id}`, label: c.label })) : []),
+    ...(can.viewApplications(viewer.role) ? [{ href: "/admin/applications", label: "Join applications" }] : []),
     ...(can.manageMembers(viewer.role) ? [{ href: "/admin/members", label: "Members & roles" }] : []),
   ];
 

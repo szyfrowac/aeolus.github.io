@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Balancer from "react-wrap-balancer";
 import { ArrowUpRight, Instagram, Mail, MapPin } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { getFaq, getProjects } from "@/lib/data";
@@ -57,7 +56,7 @@ export default async function HomePage() {
           <div>
             <p className="lab-label text-haze">Sheet 00 · The club</p>
             <h2 className="lab-title mt-4 text-3xl md:text-5xl">
-              <Balancer>A workshop full of students who would rather fly it than read about it.</Balancer>
+              <span className="text-balance">A workshop full of students who would rather fly it than read about it.</span>
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-haze">
               Since 2019, Aeolus has been where BPHC students learn aerospace engineering by doing it: airframes,
@@ -111,7 +110,7 @@ export default async function HomePage() {
             >
               <p className="font-mono text-xs text-haze">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="mt-3 font-display text-2xl font-bold text-fog">
-                <Balancer>{d.title}</Balancer>
+                <span className="text-balance">{d.title}</span>
               </h3>
               <p className="mt-3 max-w-md leading-relaxed text-haze">{d.body}</p>
             </div>
@@ -160,7 +159,7 @@ export default async function HomePage() {
           <div>
             <p className="lab-label text-haze">Recruitment</p>
             <h2 className="lab-title mt-4 text-3xl md:text-5xl">
-              <Balancer>No experience needed. Just show up and build.</Balancer>
+              <span className="text-balance">No experience needed. Just show up and build.</span>
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-haze">
               We take students from every branch and year. Tell us what you want to work on and we will find you a

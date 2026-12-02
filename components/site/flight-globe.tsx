@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import createGlobe from "cobe";
 import type { FlightSite } from "@/lib/events";
+import { useIsLight } from "./use-theme";
 
 const BPHC_COORDS: [number, number] = [17.5449, 78.5718];
 
@@ -27,6 +28,27 @@ export function FlightGlobe({
   className?: string;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const light = useIsLight();
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef(activeId);
+  activeRef.current = activeId;
+  const visibleRef = useRef(false);
+  // Build the WebGL globe only once it is close to the screen.
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visibleRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) setNear(true);
+      },
+      { rootMargin: "300px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const targetAngles = useRef<[number, number]>(coordsToAngles(BPHC_COORDS[0], BPHC_COORDS[1]));
   const currentAngles = useRef<[number, number]>(coordsToAngles(BPHC_COORDS[0], BPHC_COORDS[1]));
   const targetScale = useRef(zoom);
@@ -48,9 +70,12 @@ export function FlightGlobe({
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !near) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const small = window.matchMedia("(max-width: 720px)").matches;
+    // Phones get a lighter globe: fewer map dots and a capped pixel ratio.
+    const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
+    const activeId = activeRef.current;
 
     const markers = sites.map((s) => ({
       location: s.coords,
@@ -81,13 +106,10 @@ export function FlightGlobe({
         height: width * dpr,
         phi: currentAngles.current[0],
         theta: currentAngles.current[1],
-        dark: 1,
-        diffuse: 1.35,
-        mapSamples: 14000,
-        mapBrightness: 6.5,
-        baseColor: [0.13, 0.15, 0.18],
-        markerColor: [1, 0.42, 0.17],
-        glowColor: [0.16, 0.18, 0.21],
+        ...(light
+          ? { dark: 0, diffuse: 1.2, mapBrightness: 2.2, baseColor: [0.95, 0.96, 0.97] as [number, number, number], markerColor: [0.76, 0.25, 0.05] as [number, number, number], glowColor: [0.86, 0.88, 0.91] as [number, number, number] }
+          : { dark: 1, diffuse: 1.35, mapBrightness: 6.5, baseColor: [0.13, 0.15, 0.18] as [number, number, number], markerColor: [1, 0.42, 0.17] as [number, number, number], glowColor: [0.16, 0.18, 0.21] as [number, number, number] }),
+        mapSamples: small ? 8000 : 14000,
         scale: currentScale.current,
         markers,
         arcs,
@@ -103,6 +125,10 @@ export function FlightGlobe({
 
     let raf = 0;
     const tick = () => {
+      raf = requestAnimationFrame(tick);
+      // Off screen: skip drawing entirely.
+      if (!visibleRef.current) return;
+      const activeId = activeRef.current;
       const lerp = reduced ? 1 : 0.08;
       const targetPhi = targetAngles.current[0] + dragDelta.current;
       const targetTheta = targetAngles.current[1];
@@ -123,10 +149,6 @@ export function FlightGlobe({
           color: (s.id === activeId ? [1, 0.42, 0.17] : [0.44, 0.83, 0.76]) as [number, number, number],
         })),
       });
-
-      if (!reduced) {
-        raf = requestAnimationFrame(tick);
-      }
     };
     tick();
 
@@ -135,10 +157,10 @@ export function FlightGlobe({
       window.removeEventListener("resize", onResize);
       globe?.destroy();
     };
-  }, [activeId, sites]);
+  }, [sites, light, near]);
 
   return (
-    <div className={`relative mx-auto aspect-square w-full max-w-[440px] select-none ${className}`}>
+    <div ref={wrapRef} className={`relative mx-auto aspect-square w-full max-w-[440px] select-none ${className}`}>
       <canvas
         ref={canvasRef}
         aria-label="Interactive WebGL globe of Aeolus flight and competition locations"

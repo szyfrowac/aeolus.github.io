@@ -11,17 +11,19 @@
   --font-body: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
   /* Graphite Lab: carbon bench, off-white ink, signal orange used sparingly */
-  --color-night: #13161b;
-  --color-hull: #1a1e24;
-  --color-strut: #2b313a;
-  --color-fog: #e9ecef;
-  --color-haze: #8f99a6;
-  --color-gate: #ff6b2c;
-  --color-gate-deep: #d9541c;
-  --color-gate-hot: #ff8a52;
-  --color-led: #6fd3c1;
-  --color-steel: #9fb3c8;
-  --color-bench: #20252c;
+  --color-night: var(--lab-night);
+  --color-hull: var(--lab-hull);
+  --color-strut: var(--lab-strut);
+  --color-fog: var(--lab-fog);
+  --color-haze: var(--lab-haze);
+  --color-gate: var(--lab-gate);
+  --color-gate-deep: var(--lab-gate-deep);
+  --color-gate-hot: var(--lab-gate-hot);
+  --color-led: var(--lab-led);
+  --color-steel: var(--lab-steel);
+  --color-bench: var(--lab-bench);
+  --color-ink: var(--lab-ink);
+  --color-error: var(--lab-error);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -113,12 +115,119 @@
   --ring: #ff6b2c;
 }
 
+
+/* shadcn tokens follow the lab palette in both modes. */
+:root, .dark, .light {
+  --background: var(--lab-night);
+  --foreground: var(--lab-fog);
+  --card: var(--lab-hull);
+  --card-foreground: var(--lab-fog);
+  --popover: var(--lab-hull);
+  --popover-foreground: var(--lab-fog);
+  --primary: var(--lab-gate);
+  --primary-foreground: var(--lab-night);
+  --secondary: var(--lab-bench);
+  --secondary-foreground: var(--lab-fog);
+  --muted: var(--lab-bench);
+  --muted-foreground: var(--lab-haze);
+  --accent: var(--lab-bench);
+  --accent-foreground: var(--lab-fog);
+  --border: var(--lab-strut);
+  --input: var(--lab-input);
+  --ring: var(--lab-gate);
+}
+
+/* Lab palette. Dark is the default; html.light switches it (set before paint by
+   the script in app/layout.tsx). .force-dark keeps a region dark in both modes,
+   used for the hero, which sits on a dark workshop video. */
+:root,
+.force-dark {
+  --lab-night: #13161b;
+  --lab-hull: #1a1e24;
+  --lab-strut: #2b313a;
+  --lab-fog: #e9ecef;
+  --lab-haze: #8f99a6;
+  --lab-gate: #ff6b2c;
+  --lab-gate-deep: #d9541c;
+  --lab-gate-hot: #ff8a52;
+  --lab-led: #6fd3c1;
+  --lab-steel: #9fb3c8;
+  --lab-bench: #20252c;
+  --lab-ink: #ffffff;
+  --lab-error: #ff8a8a;
+  --lab-input: #353c46;
+  --lab-glow: rgb(159 179 200 / 0.10);
+  --lab-vignette: rgb(8 9 11 / 0.55);
+  --lab-grid-major: rgb(233 236 239 / 0.035);
+  --lab-grid-minor: rgb(233 236 239 / 0.018);
+  --lab-mark: rgb(233 236 239 / 0.35);
+  --lab-card-top: rgb(26 30 36 / 0.85);
+  --lab-card-bottom: rgb(19 22 27 / 0.85);
+  --lab-tick: rgb(233 236 239 / 0.28);
+  --lab-card-hover: rgb(143 153 166 / 0.45);
+  --lab-logo-filter: none;
+  color-scheme: dark;
+}
+html.light {
+  --lab-night: #f3f4f6;
+  --lab-hull: #ffffff;
+  --lab-strut: #cfd5dc;
+  --lab-fog: #13161b;
+  --lab-haze: #56606c;
+  --lab-gate: #c2410c;
+  --lab-gate-deep: #9a3412;
+  --lab-gate-hot: #a8380a;
+  --lab-led: #0f766e;
+  --lab-steel: #3f5a78;
+  --lab-bench: #e8ebef;
+  --lab-ink: #000000;
+  --lab-error: #b42318;
+  --lab-input: #b8c0ca;
+  --lab-glow: rgb(63 90 120 / 0.07);
+  --lab-vignette: rgb(19 22 27 / 0.05);
+  --lab-grid-major: rgb(19 22 27 / 0.06);
+  --lab-grid-minor: rgb(19 22 27 / 0.03);
+  --lab-mark: rgb(19 22 27 / 0.3);
+  --lab-card-top: rgb(255 255 255 / 0.92);
+  --lab-card-bottom: rgb(250 251 252 / 0.92);
+  --lab-tick: rgb(19 22 27 / 0.3);
+  --lab-card-hover: rgb(86 96 108 / 0.45);
+  --lab-logo-filter: invert(1);
+  color-scheme: light;
+}
+html.light .force-dark {
+  --lab-night: #13161b;
+  --lab-hull: #1a1e24;
+  --lab-strut: #2b313a;
+  --lab-fog: #e9ecef;
+  --lab-haze: #8f99a6;
+  --lab-gate: #ff6b2c;
+  --lab-gate-deep: #d9541c;
+  --lab-gate-hot: #ff8a52;
+  --lab-led: #6fd3c1;
+  --lab-steel: #9fb3c8;
+  --lab-bench: #20252c;
+  --lab-ink: #ffffff;
+  --lab-error: #ff8a8a;
+  --lab-input: #353c46;
+  --lab-glow: rgb(159 179 200 / 0.10);
+  --lab-vignette: rgb(8 9 11 / 0.55);
+  --lab-grid-major: rgb(233 236 239 / 0.035);
+  --lab-grid-minor: rgb(233 236 239 / 0.018);
+  --lab-mark: rgb(233 236 239 / 0.35);
+  --lab-card-top: rgb(26 30 36 / 0.85);
+  --lab-card-bottom: rgb(19 22 27 / 0.85);
+  --lab-tick: rgb(233 236 239 / 0.28);
+  --lab-card-hover: rgb(143 153 166 / 0.45);
+  --lab-logo-filter: none;
+  color-scheme: dark;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   html {
-    color-scheme: dark;
     scroll-behavior: smooth;
   }
   body {
@@ -154,12 +263,12 @@
   pointer-events: none;
   background-color: var(--color-night);
   background-image:
-    radial-gradient(ellipse 70% 55% at 50% -10%, rgb(159 179 200 / 0.10), transparent 70%),
-    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgb(8 9 11 / 0.55) 100%),
-    linear-gradient(rgb(233 236 239 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(233 236 239 / 0.035) 1px, transparent 1px),
-    linear-gradient(rgb(233 236 239 / 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(233 236 239 / 0.018) 1px, transparent 1px);
+    radial-gradient(ellipse 70% 55% at 50% -10%, var(--lab-glow), transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, var(--lab-vignette) 100%),
+    linear-gradient(var(--lab-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lab-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--lab-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lab-grid-minor) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
   background-position: 0 0, 0 0, -1px -1px, -1px -1px, -1px -1px, -1px -1px;
 }
@@ -184,7 +293,7 @@ body { background-color: transparent; }
 .reg-mark::after {
   content: "";
   position: absolute;
-  background: rgb(233 236 239 / 0.35);
+  background: var(--lab-mark);
 }
 .reg-mark::before { left: 50%; top: 0; bottom: 0; width: 1px; }
 .reg-mark::after { top: 50%; left: 0; right: 0; height: 1px; }
@@ -192,7 +301,7 @@ body { background-color: transparent; }
 /* Scroll reveal: every [data-reveal] eases up once as it enters view.
    Content stays visible when JS never runs (no .js-reveal on <html>). */
 .js-reveal [data-reveal] {
-  opacity: 0;
+  opacity: 0.01;
   transform: translateY(18px);
   transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: var(--reveal-delay, 0s);
@@ -216,7 +325,7 @@ body { background-color: transparent; }
 .lab-card {
   position: relative;
   border: 1px solid var(--color-strut);
-  background: linear-gradient(180deg, rgb(26 30 36 / 0.85), rgb(19 22 27 / 0.85));
+  background: linear-gradient(180deg, var(--lab-card-top), var(--lab-card-bottom));
   transition: border-color 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .lab-card::before,
@@ -225,13 +334,13 @@ body { background-color: transparent; }
   position: absolute;
   width: 10px;
   height: 10px;
-  border-color: rgb(233 236 239 / 0.28);
+  border-color: var(--lab-tick);
   transition: border-color 0.3s ease;
   pointer-events: none;
 }
 .lab-card::before { top: -1px; left: -1px; border-top: 1px solid; border-left: 1px solid; }
 .lab-card::after { bottom: -1px; right: -1px; border-bottom: 1px solid; border-right: 1px solid; }
-.lab-card:hover { border-color: rgb(143 153 166 / 0.45); }
+.lab-card:hover { border-color: var(--lab-card-hover); }
 .lab-card:hover::before,
 .lab-card:hover::after { border-color: var(--color-gate); }
 
@@ -258,12 +367,27 @@ body { background-color: transparent; }
   from { opacity: 0; transform: scale(1.06); }
   to { opacity: 1; transform: scale(1); }
 }
+/* Entrances start at 0.01 opacity, not 0: it looks the same, but browsers then count
+   the content as shown on first paint instead of after the animation (faster LCP). */
 @keyframes rise-in {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0.01; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .anim-osd { animation: osd-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .anim-rise { animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes word-rise {
+  from { opacity: 0.01; transform: translateY(42%); }
+  to { opacity: 1; transform: none; }
+}
+.headline-word {
+  display: inline-block;
+  animation: word-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--hl-delay, 0s);
+}
+.headline-rise { animation: rise-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--hl-delay, 0s); }
+@media (prefers-reduced-motion: reduce) {
+  .headline-word, .headline-rise { animation: none; }
+}
 
 /* Section titles across the inner pages: expanded, upper-case, tight */
 .lab-title {
@@ -285,7 +409,7 @@ body { background-color: transparent; }
   --hero-col: max(1.25rem, calc((100vw - 72rem) / 2 + 2rem));
 }
 
-.scrub-hero { position: relative; height: 520vh; }
+.scrub-hero { position: relative; height: 520vh; background-color: var(--lab-night); color: var(--lab-fog); }
 .scrub-stage {
   position: sticky;
   top: 0;
@@ -561,3 +685,20 @@ body { background-color: transparent; }
 }
 
 html, body { overflow-x: hidden; overflow-x: clip; }
+
+/* The club logo is white artwork: flip it on light surfaces. */
+.logo-mark { filter: var(--lab-logo-filter); }
+
+/* Swap the colours without animating every element when the theme changes. */
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+
+/* Quadrotor icon (components/site/drone-lottie.tsx) */
+@keyframes quad-rotor { to { transform: rotate(360deg); } }
+.quad-rotor { animation: quad-rotor 1s linear infinite; transform-box: view-box; transform-origin: 0 0; }
+.quad-rotor-ccw { animation-direction: reverse; }
+.quad-spin:hover .quad-rotor { animation-duration: 0.42s; }
+@media (prefers-reduced-motion: reduce) { .quad-rotor { animation: none; } }
+
+/* Native text balancing (replaced react-wrap-balancer, which re-measured text in JS after load). */
+h1, h2, h3, .text-balance { text-wrap: balance; }
+p { text-wrap: pretty; }

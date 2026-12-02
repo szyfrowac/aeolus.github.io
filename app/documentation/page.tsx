@@ -1,13 +1,9 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { DronePropLottie } from "@/components/site/drone-lottie";
 import { Cpu, Wind, ShieldAlert, Code2, ChevronRight } from "lucide-react";
 import { PageIntro } from "@/components/site/page-intro";
 
-const DronePropLottie = dynamic(
-  () => import("@/components/site/drone-lottie").then((m) => m.DronePropLottie),
-  { ssr: false }
-);
 
 export default function DocumentationPage() {
   return (

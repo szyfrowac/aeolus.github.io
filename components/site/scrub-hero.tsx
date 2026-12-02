@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { HERO_POSTER_URL, HERO_STATIC_GATES } from "@/lib/hero";
 
 /* ------------------------------------------------------------------ */
 /* Assets and timing                                                   */
@@ -10,16 +11,10 @@ import { ArrowUpRight } from "lucide-react";
 
 const VIDEO_URL = "/hero/build-scrub.mp4";
 const VIDEO_BYTES = 3916107; // fallback when Content-Length is missing
-const POSTER_URL = "/hero/build-poster.jpg";
+const POSTER_URL = HERO_POSTER_URL;
 
 /** Must match the static-hero media query in globals.css character for character. */
-const GATES = [
-  "(max-width: 720px)",
-  "(orientation: portrait) and (max-width: 1024px)",
-  "(orientation: portrait) and (pointer: coarse)",
-  "(orientation: landscape) and (pointer: coarse) and (max-height: 560px)",
-  "(prefers-reduced-motion: reduce)",
-];
+const GATES = HERO_STATIC_GATES;
 
 /** Caption bands in hero progress (0..1). The first opens settled, the last stays settled. */
 const BANDS: [number, number][] = [
@@ -414,7 +409,7 @@ export function ScrubHero() {
   }, []);
 
   return (
-    <section ref={heroRef} className="scrub-hero" aria-label="Aeolus: build, fly, crash">
+    <section ref={heroRef} className="scrub-hero force-dark" aria-label="Aeolus: build, fly, crash">
       <div ref={stageRef} className="scrub-stage">
         <div className="scrub-poster" aria-hidden />
         <video

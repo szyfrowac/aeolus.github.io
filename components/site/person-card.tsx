@@ -1,4 +1,6 @@
 import { Github, Linkedin, Mail } from "lucide-react";
+import Image from "next/image";
+import { skipOptimise } from "@/lib/images";
 
 export type Person = {
   name: string;
@@ -30,12 +32,13 @@ export function PersonCard({ person }: { person: Person }) {
     <article data-reveal className="group">
       <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-strut bg-hull">
         {hasPhoto ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={person.image}
+          <Image
+            src={person.image!}
             alt={person.name}
-            loading="lazy"
-            className="h-full w-full object-cover grayscale-[85%] contrast-[1.05] transition-[filter,transform] duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
+            fill
+            sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 280px"
+            unoptimized={skipOptimise(person.image!)}
+            className="object-cover grayscale-[85%] contrast-[1.05] transition-[filter,transform] duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-hull to-strut">

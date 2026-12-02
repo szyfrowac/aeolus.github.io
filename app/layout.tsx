@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/site-header";
@@ -39,9 +39,19 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Aeolus | Aerial Robotics Club, BITS Pilani Hyderabad",
     description: "We design, build and fly drones for competitions, research and FPV racing.",
-    images: ["/D72_2524.jpg"],
+    images: [{ url: "/og.jpg", width: 1200, height: 630 }],
   },
 };
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f4f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#13161b" },
+  ],
+};
+
+// Runs before first paint: a saved choice wins, otherwise follow the device.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}var c=document.documentElement.classList;c.toggle("light",t==="light");c.toggle("dark",t==="dark")}catch(e){}})()`;
 
 export default function RootLayout({
   children,
@@ -49,7 +59,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${archivo.variable} ${plex.variable} ${plexMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`dark ${archivo.variable} ${plex.variable} ${plexMono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-screen font-body text-fog antialiased">
         <div aria-hidden className="lab-env" />
         <a

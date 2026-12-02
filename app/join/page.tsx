@@ -1,14 +1,10 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import dynamic from "next/dynamic";
+import { DronePropLottie } from "@/components/site/drone-lottie";
 import { Loader2 } from "lucide-react";
 import { PageIntro } from "@/components/site/page-intro";
 
-const DronePropLottie = dynamic(
-  () => import("@/components/site/drone-lottie").then((m) => m.DronePropLottie),
-  { ssr: false }
-);
 
 type JoinFormData = {
   name: string;
@@ -206,7 +202,7 @@ export default function JoinPage() {
             {isSubmitting ? "Sending application…" : "Send application"}
           </button>
 
-          <p role="status" aria-live="polite" className={`text-sm ${isError ? "text-[#ff8a8a]" : "text-led"}`}>
+          <p role="status" aria-live="polite" className={`text-sm ${isError ? "text-error" : "text-led"}`}>
             {statusMessage}
           </p>
         </form>

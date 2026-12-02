@@ -21,6 +21,7 @@ export const can = {
   reviewPosts: (r: Role) => r === "editor" || r === "admin",
   manageContent: (r: Role) => r === "editor" || r === "admin",
   manageMembers: (r: Role) => r === "admin",
+  viewApplications: (r: Role) => r === "admin",
 };
 
 export function emailAllowed(email: string | undefined | null) {

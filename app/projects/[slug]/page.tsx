@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Balancer from "react-wrap-balancer";
 import { ArrowLeft, ArrowRight, Crosshair } from "lucide-react";
 
 import { getProject, getProjects } from "@/lib/data";
@@ -98,7 +97,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                 <span className="lab-label mr-2 text-haze">
                   Mission objective:
                 </span>
-                <Balancer>{project.objective}</Balancer>
+                <span className="text-balance">{project.objective}</span>
               </p>
             </div>
           </div>
@@ -109,7 +108,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         <div className="grid gap-12 md:grid-cols-[2fr_1fr]">
           <div>
             <p className="text-xl leading-relaxed text-fog">
-              <Balancer>{project.summary}</Balancer>
+              <span className="text-balance">{project.summary}</span>
             </p>
             <div className="mt-8 space-y-5">
               {project.details.map((paragraph) => (

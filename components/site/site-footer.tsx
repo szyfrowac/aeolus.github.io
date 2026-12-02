@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Instagram, Linkedin, Mail } from "lucide-react";
 import { sheetFor, socials } from "./nav";
 
@@ -70,8 +71,7 @@ export function SiteFooter() {
 
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.4fr_2fr] md:px-8">
         <div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/AeolsuLogo-removebg-preview.png" alt="Aeolus" className="h-12 w-auto" />
+          <Image src="/AeolsuLogo-removebg-preview.png" alt="Aeolus" width={96} height={48} className="logo-mark h-12 w-auto" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-haze">
             The aerial robotics club of BITS Pilani, Hyderabad Campus. Building and flying since 2019.
           </p>

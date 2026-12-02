@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { google } from "googleapis";
+import { supabaseConfigured } from "@/lib/supabase/config";
+import { createPublicClient } from "@/lib/supabase/public";
 
 export const runtime = "nodejs";
 
@@ -72,6 +74,13 @@ function validate(payload: JoinPayload) {
     }
   }
 
+  const limits: Partial<Record<keyof JoinPayload, number>> = {
+    name: 120, idNumber: 40, email: 200, team: 60, whyJoin: 4000, projectsWorkedOn: 4000, githubLink: 300,
+  };
+  for (const [field, max] of Object.entries(limits)) {
+    if (clean(payload[field as keyof JoinPayload]).length > max!) return `${field} is too long (max ${max} characters).`;
+  }
+
   const email = clean(payload.email);
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailPattern.test(email)) {
@@ -81,126 +90,87 @@ function validate(payload: JoinPayload) {
   return null;
 }
 
-export async function POST(request: NextRequest) {
+/** Saves to the database, shown to admins at /admin/applications. */
+async function saveToDatabase(payload: JoinPayload) {
+  if (!supabaseConfigured) return false;
+  const { error } = await createPublicClient()
+    .from("applications")
+    .insert({
+      name: clean(payload.name),
+      id_number: clean(payload.idNumber),
+      email: clean(payload.email),
+      team: clean(payload.team),
+      why_join: clean(payload.whyJoin),
+      projects_worked_on: clean(payload.projectsWorkedOn),
+      github_link: clean(payload.githubLink) || null,
+    });
+  if (error) {
+    console.error("Join form: database save failed", error);
+    return false;
+  }
+  return true;
+}
+
+/** Optional copy to the club's Google Sheet, when its credentials are set. */
+async function saveToSheet(payload: JoinPayload) {
+  const clientEmail = process.env.GOOGLE_SHEETS_CLIENT_EMAIL?.trim();
+  const privateKey = resolvePrivateKey();
+  const spreadsheetId = process.env.GOOGLE_SHEETS_SPREADSHEET_ID;
+  const sheetName = process.env.GOOGLE_SHEETS_SHEET_NAME ?? "Inductions - Rolling";
+  if (!clientEmail || !privateKey || !spreadsheetId || !privateKey.includes("BEGIN PRIVATE KEY")) return false;
+
   try {
-    const payload = (await request.json()) as JoinPayload;
-    const validationError = validate(payload);
-
-    if (validationError) {
-      return NextResponse.json({ message: validationError }, { status: 400 });
-    }
-
-    const clientEmail = process.env.GOOGLE_SHEETS_CLIENT_EMAIL?.trim();
-    const privateKey = resolvePrivateKey();
-    const spreadsheetId = process.env.GOOGLE_SHEETS_SPREADSHEET_ID;
-    const sheetName = process.env.GOOGLE_SHEETS_SHEET_NAME ?? "Inductions - Rolling";
-
-    const missingVars = [
-      !clientEmail ? "GOOGLE_SHEETS_CLIENT_EMAIL" : null,
-      !privateKey ? "GOOGLE_SHEETS_PRIVATE_KEY (or GOOGLE_SHEETS_PRIVATE_KEY_BASE64)" : null,
-      !spreadsheetId ? "GOOGLE_SHEETS_SPREADSHEET_ID" : null,
-    ].filter((value): value is string => Boolean(value));
-
-    if (missingVars.length > 0) {
-      return NextResponse.json(
-        {
-          message: `Missing server environment variables: ${missingVars.join(", ")}. Add them in Vercel Project Settings -> Environment Variables and redeploy.`,
-        },
-        { status: 500 }
-      );
-    }
-
-    const resolvedClientEmail = clientEmail;
-    const resolvedPrivateKey = privateKey;
-    const resolvedSpreadsheetId = spreadsheetId;
-
-    if (!resolvedClientEmail || !resolvedPrivateKey || !resolvedSpreadsheetId) {
-      return NextResponse.json(
-        { message: "Missing required Google Sheets environment variables." },
-        { status: 500 }
-      );
-    }
-
-    if (!resolvedPrivateKey.includes("BEGIN PRIVATE KEY")) {
-      return NextResponse.json(
-        {
-          message:
-            "GOOGLE_SHEETS_PRIVATE_KEY appears malformed in deployment. Ensure the full key is set with newline support (or use GOOGLE_SHEETS_PRIVATE_KEY_BASE64).",
-        },
-        { status: 500 }
-      );
-    }
-
-    const auth = new google.auth.JWT({
-      email: resolvedClientEmail,
-      key: resolvedPrivateKey,
-      scopes: ["https://www.googleapis.com/auth/spreadsheets"],
-    });
-
+    const auth = new google.auth.JWT({ email: clientEmail, key: privateKey, scopes: ["https://www.googleapis.com/auth/spreadsheets"] });
     const sheets = google.sheets({ version: "v4", auth });
-
-    const metadata = await sheets.spreadsheets.get({
-      spreadsheetId: resolvedSpreadsheetId,
-      fields: "sheets.properties.title",
-    });
-
-    const sheetTitles =
-      metadata.data.sheets
-        ?.map((sheet) => sheet.properties?.title)
-        .filter((title): title is string => Boolean(title)) ?? [];
-
-    if (sheetTitles.length === 0) {
-      return NextResponse.json(
-        { message: "No sheet tabs found in the target spreadsheet." },
-        { status: 500 }
-      );
-    }
-
-    const matchedTitle =
-      sheetTitles.find((title) => normalize(title) === normalize(sheetName)) ?? sheetTitles[0];
-
-    const now = new Date().toISOString();
-    const appendRange = toA1SheetRange(matchedTitle, "A:H");
+    const metadata = await sheets.spreadsheets.get({ spreadsheetId, fields: "sheets.properties.title" });
+    const titles = metadata.data.sheets?.map((x) => x.properties?.title).filter((t): t is string => Boolean(t)) ?? [];
+    if (titles.length === 0) return false;
+    const title = titles.find((t) => normalize(t) === normalize(sheetName)) ?? titles[0];
 
     await sheets.spreadsheets.values.append({
-      spreadsheetId: resolvedSpreadsheetId,
-      range: appendRange,
-      valueInputOption: "USER_ENTERED",
+      spreadsheetId,
+      range: toA1SheetRange(title, "A:H"),
+      valueInputOption: "RAW",
       requestBody: {
-        values: [
-          [
-            now,
-            clean(payload.name),
-            clean(payload.idNumber),
-            clean(payload.email),
-            clean(payload.whyJoin),
-            clean(payload.team),
-            clean(payload.githubLink),
-            clean(payload.projectsWorkedOn),
-          ],
-        ],
+        values: [[
+          new Date().toISOString(),
+          clean(payload.name),
+          clean(payload.idNumber),
+          clean(payload.email),
+          clean(payload.whyJoin),
+          clean(payload.team),
+          clean(payload.githubLink),
+          clean(payload.projectsWorkedOn),
+        ]],
       },
     });
-
-    return NextResponse.json({ message: "Application submitted." }, { status: 200 });
+    return true;
   } catch (error) {
-    console.error("Join form submission failed", error);
-    const fallbackMessage = "Unable to submit application right now. Please try again.";
-    const message =
-      typeof error === "object" &&
-      error !== null &&
-      "response" in error &&
-      typeof error.response === "object" &&
-      error.response !== null &&
-      "status" in error.response
-        ? `Google Sheets API error (${String((error.response as { status?: number }).status)}). Check Vercel env vars and share access for the service account.`
-        : error instanceof Error
-          ? error.message
-          : fallbackMessage;
-
-    return NextResponse.json(
-      { message },
-      { status: 500 }
-    );
+    console.error("Join form: Google Sheets save failed", error);
+    return false;
   }
+}
+
+export async function POST(request: NextRequest) {
+  let payload: JoinPayload;
+  try {
+    payload = (await request.json()) as JoinPayload;
+  } catch {
+    return NextResponse.json({ message: "Invalid request." }, { status: 400 });
+  }
+
+  const validationError = validate(payload);
+  if (validationError) {
+    return NextResponse.json({ message: validationError }, { status: 400 });
+  }
+
+  const [inDatabase, inSheet] = await Promise.all([saveToDatabase(payload), saveToSheet(payload)]);
+  if (inDatabase || inSheet) {
+    return NextResponse.json({ message: "Application submitted." }, { status: 200 });
+  }
+
+  return NextResponse.json(
+    { message: `We could not save your application just now. Please try again, or email us at aeolus@hyderabad.bits-pilani.ac.in.` },
+    { status: 500 }
+  );
 }

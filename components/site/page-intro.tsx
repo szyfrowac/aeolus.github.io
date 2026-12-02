@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import Balancer from "react-wrap-balancer";
 import { SplitHeadline } from "./split-headline";
 import { DimensionLine } from "./lab";
 import { sheetFor } from "./nav";
@@ -49,9 +48,10 @@ export function PageIntro({
         <SplitHeadline className="font-display text-[clamp(2.6rem,7vw,5.75rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.015em] text-fog [font-stretch:118%]">
           {title}
         </SplitHeadline>
+        {/* Intro text is not animated: it is usually the largest text on screen, so it shows at once. */}
         {children && (
-          <div className="anim-rise mt-7 max-w-2xl text-lg leading-relaxed text-haze" style={{ animationDelay: "0.35s" }}>
-            <Balancer>{children}</Balancer>
+          <div className="mt-7 max-w-2xl text-lg leading-relaxed text-haze">
+            <span className="text-balance">{children}</span>
           </div>
         )}
       </div>

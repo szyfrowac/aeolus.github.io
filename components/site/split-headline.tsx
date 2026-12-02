@@ -1,12 +1,3 @@
-"use client";
-
-import { useRef } from "react";
-import gsap from "gsap";
-import { SplitText } from "gsap/SplitText";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(SplitText, useGSAP);
-
 type SplitHeadlineProps = {
   children: React.ReactNode;
   className?: string;
@@ -14,43 +5,31 @@ type SplitHeadlineProps = {
 };
 
 /**
- * Single-use per-page headline reveal powered by GSAP SplitText.
- * Leaves DOM untouched and static when prefers-reduced-motion is enabled.
+ * Page headline whose words rise in one after another. Pure CSS: the words are
+ * in the HTML from the first byte and start animating on first paint, so the
+ * headline never waits for JavaScript (it used to, which delayed every page's
+ * main content by ~2 s on phones). Reduced motion shows it still.
  */
 export function SplitHeadline({ children, className = "", delay = 0 }: SplitHeadlineProps) {
-  const ref = useRef<HTMLHeadingElement>(null);
+  if (typeof children !== "string") {
+    return (
+      <h1 className={`headline-rise ${className}`} style={{ "--hl-delay": `${delay}s` } as React.CSSProperties}>
+        {children}
+      </h1>
+    );
+  }
 
-  useGSAP(
-    () => {
-      const el = ref.current;
-      if (!el) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      const split = SplitText.create(el, {
-        type: "words",
-        aria: "auto",
-      });
-
-      gsap.from(split.words, {
-        yPercent: 42,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.045,
-        delay,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-      });
-
-      return () => {
-        split.revert();
-      };
-    },
-    { scope: ref }
-  );
-
+  const words = children.split(/\s+/).filter(Boolean);
   return (
-    <h1 ref={ref} className={className}>
-      {children}
+    <h1 className={className} aria-label={children}>
+      {words.map((word, i) => (
+        <span key={i} aria-hidden="true">
+          <span className="headline-word" style={{ "--hl-delay": `${delay + i * 0.045}s` } as React.CSSProperties}>
+            {word}
+          </span>
+          {i < words.length - 1 ? " " : null}
+        </span>
+      ))}
     </h1>
   );
 }

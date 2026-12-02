@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import Balancer from "react-wrap-balancer";
 import { ArrowUpRight } from "lucide-react";
 import { PageIntro } from "@/components/site/page-intro";
 import { MissionPatch } from "@/components/site/mission-patch";
@@ -123,8 +122,8 @@ export function ProjectsClient({ projects }: { projects: Project[] }) {
                     </span>
                     <span className="hidden text-xs text-haze md:inline">{p.type}</span>
                   </span>
-                  <span className="mt-2 block font-display text-xl font-bold text-fog transition-colors group-hover:text-white md:text-2xl">
-                    <Balancer>{p.title}</Balancer>
+                  <span className="mt-2 block font-display text-xl font-bold text-fog transition-colors group-hover:text-ink md:text-2xl">
+                    <span className="text-balance">{p.title}</span>
                   </span>
                   <span className="mt-2 block max-w-2xl text-sm font-medium text-fog/90">
                     Objective: <span className="font-normal text-haze">{p.objective}</span>

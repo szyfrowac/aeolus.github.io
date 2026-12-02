@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import Balancer from "react-wrap-balancer";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -114,7 +113,7 @@ export function AboutClient({ sites: FLIGHT_SITES, milestones: TIMELINE }: { sit
         <div className="max-w-2xl">
           <p className="lab-label text-haze">Flight history</p>
           <h2 id="history-heading" className="mt-3 font-display text-3xl font-extrabold uppercase leading-[0.95] text-fog [font-stretch:115%] md:text-5xl">
-            <Balancer>Every season builds on the airframes before it.</Balancer>
+            <span className="text-balance">Every season builds on the airframes before it.</span>
           </h2>
         </div>
 
@@ -160,7 +159,7 @@ export function AboutClient({ sites: FLIGHT_SITES, milestones: TIMELINE }: { sit
                     </div>
                   </div>
                   <h3 className="mt-3 font-display text-xl font-semibold text-fog md:text-2xl">
-                    <Balancer>{item.title}</Balancer>
+                    <span className="text-balance">{item.title}</span>
                   </h3>
                   <p className="mt-2.5 max-w-3xl leading-relaxed text-haze">{item.body}</p>
                   {item.link && (
@@ -186,7 +185,7 @@ export function AboutClient({ sites: FLIGHT_SITES, milestones: TIMELINE }: { sit
           <div className="min-w-0">
             <p className="lab-label text-haze">Where we fly</p>
             <h2 id="map-heading" className="mt-3 font-display text-3xl font-extrabold uppercase leading-[0.95] text-fog [font-stretch:115%] md:text-4xl">
-              <Balancer>Home field in Hyderabad, sorties across India.</Balancer>
+              <span className="text-balance">Home field in Hyderabad, sorties across India.</span>
             </h2>
             <p className="mt-3 text-haze">
               Drag the globe or pick an event pin to inspect where Aeolus builds, races, and competes.
