@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { records } from "@/lib/records";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -128,6 +129,27 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                 </li>
               ))}
             </ul>
+            {records[project.slug] && (
+              <section aria-labelledby="record-title" className="mt-10">
+                <h2 id="record-title" className="lab-label text-haze">Official record</h2>
+                <p className="mt-3 font-display text-lg font-bold text-gate">{records[project.slug].result}</p>
+                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-fog/85">
+                  {records[project.slug].facts.map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+                <p className="lab-label mt-4 text-haze">Sources</p>
+                <ul className="mt-2 space-y-1.5 text-sm">
+                  {records[project.slug].sources.map((src) => (
+                    <li key={src.href}>
+                      <a href={src.href} target="_blank" rel="noopener noreferrer" className="text-fog/85 underline decoration-strut underline-offset-4 hover:text-gate hover:decoration-gate">
+                        {src.label} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </aside>
         </div>
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageIntro } from "@/components/site/page-intro";
 import { getMilestones, getProjects } from "@/lib/data";
+import { records } from "@/lib/records";
 
 export const metadata: Metadata = {
   title: "Achievements",
@@ -50,7 +51,16 @@ export default async function AchievementsPage() {
                       <ArrowUpRight className="h-3 w-3" />
                     </Link>
                   </td>
-                  <td className="py-4 font-mono text-xs text-haze">to be added</td>
+                  <td className="py-4 text-sm">
+                    {records[p.slug] ? (
+                      <a href={records[p.slug].sources[0].href} target="_blank" rel="noopener noreferrer" className="text-fog hover:text-gate">
+                        {records[p.slug].result}
+                        <span className="ml-1 font-mono text-xs text-haze">[source]</span>
+                      </a>
+                    ) : (
+                      <span className="font-mono text-xs text-haze">to be added</span>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>

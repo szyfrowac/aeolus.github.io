@@ -56,10 +56,10 @@ export const projects: Project[] = [
     objective:
       "Unify mechanical, avionics, and software sub-teams into a single competition integration and pre-flight validation pipeline.",
     summary:
-      "Foundational AeroTHON participation that built core team capability in integration, test discipline, and competition workflows.",
+      "The club's first SAE AeroTHON entry: a UAV design submitted to SAEINDIA's national design round.",
     details: [
-      "The 2023 AeroTHON effort was a formative milestone, bringing together mechanical, avionics, and software tracks into a unified competition pipeline.",
-      "This cycle emphasized practical learning: integration debugging, pre-flight validation, and operational coordination under time pressure.",
+      "Aeolus entered AeroTHON 2023 with a design report and a presentation for SAEINDIA's design round, judged by industry and academic experts. The presentation scored 9 out of 10.",
+      "Only the top 20 designs went on to build and fly, so the 2023 entry ended at the design round. The club was shortlisted for the flying round in both 2024 and 2025.",
     ],
     highlights: ["Cross-team integration", "Operational readiness", "Competition foundations"],
   },
