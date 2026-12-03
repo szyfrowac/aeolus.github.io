@@ -42,6 +42,7 @@ export function PageIntro({
           fill
           priority
           sizes="100vw"
+          quality={85}
           className="photo-intro-img object-cover"
           style={{ objectPosition: art.position ?? "50% 50%" }}
         />

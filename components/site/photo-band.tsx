@@ -30,6 +30,7 @@ export function PhotoBand({
             alt=""
             fill
             sizes="100vw"
+            quality={85}
             className="object-cover"
             style={{ objectPosition: art.position ?? "50% 50%" }}
           />
