@@ -31,10 +31,10 @@ export function GoogleSignIn({ domain }: { domain: string }) {
         type="button"
         onClick={signIn}
         disabled={busy}
-        className="inline-flex min-h-[46px] items-center gap-3 rounded-sm bg-fog px-6 font-display font-bold text-night transition-opacity hover:opacity-90 disabled:opacity-60"
+        className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-sm border border-[#dadce0] bg-white px-6 font-display font-bold text-[#1f1f1f] shadow-sm transition-[box-shadow,opacity] hover:shadow-md disabled:opacity-60"
       >
         {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <GoogleMark />}
-        Sign in with BITS Google
+        Continue with BITS Google
       </button>
       {error && <p role="alert" className="mt-3 text-sm text-fog">{error}</p>}
     </div>

@@ -74,7 +74,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
             />
             <div>
               <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-sm border border-strut bg-night/80 px-2.5 py-1 font-mono text-[11px] tracking-[0.16em] text-fog">
+                <span className="rounded-sm border border-strut bg-night/80 px-2.5 py-1 font-mono text-xs tracking-[0.16em] text-fog">
                   <span aria-hidden className="mr-2 inline-block h-1.5 w-1.5 bg-gate align-middle" />
                   MISSION {project.codename}
                 </span>

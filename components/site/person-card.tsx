@@ -54,22 +54,22 @@ export function PersonCard({ person }: { person: Person }) {
       </div>
       <div className="mt-4 flex items-start justify-between gap-3">
         <div>
-          <h3 className="font-display text-lg font-bold leading-snug text-fog">{person.name}</h3>
+          <h2 className="font-display text-lg font-bold leading-snug text-fog">{person.name}</h2>
           <p className="text-sm text-haze">{[person.role, person.group].filter(Boolean).join(", ")}</p>
         </div>
-        <div className="flex shrink-0 gap-3 pt-1 text-haze">
+        <div className="-mr-1.5 -mt-1 flex shrink-0 gap-0.5 text-haze">
           {linkedin && (
-            <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on LinkedIn`} className="hover:text-gate">
+            <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on LinkedIn`} className="inline-flex h-7 w-7 items-center justify-center rounded-sm hover:text-gate">
               <Linkedin className="h-4 w-4" />
             </a>
           )}
           {github && (
-            <a href={github} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on GitHub`} className="hover:text-gate">
+            <a href={github} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on GitHub`} className="inline-flex h-7 w-7 items-center justify-center rounded-sm hover:text-gate">
               <Github className="h-4 w-4" />
             </a>
           )}
           {email && (
-            <a href={`mailto:${email}`} aria-label={`Email ${person.name}`} className="hover:text-gate">
+            <a href={`mailto:${email}`} aria-label={`Email ${person.name}`} className="inline-flex h-7 w-7 items-center justify-center rounded-sm hover:text-gate">
               <Mail className="h-4 w-4" />
             </a>
           )}

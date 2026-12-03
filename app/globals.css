@@ -174,7 +174,7 @@ html.light {
   --lab-strut: #cfd5dc;
   --lab-fog: #13161b;
   --lab-haze: #56606c;
-  --lab-gate: #c2410c;
+  --lab-gate: #b23a0a;
   --lab-gate-deep: #9a3412;
   --lab-gate-hot: #a8380a;
   --lab-led: #0f766e;
@@ -221,6 +221,24 @@ html.light .force-dark {
   --lab-card-hover: rgb(143 153 166 / 0.45);
   --lab-logo-filter: none;
   color-scheme: dark;
+}
+/* Custom properties resolve where they are declared, so the Tailwind colour tokens
+   (declared on :root) and the inherited text colour must be re-pointed here too. */
+.force-dark {
+  color: var(--lab-fog);
+  --color-night: var(--lab-night);
+  --color-hull: var(--lab-hull);
+  --color-strut: var(--lab-strut);
+  --color-fog: var(--lab-fog);
+  --color-haze: var(--lab-haze);
+  --color-gate: var(--lab-gate);
+  --color-gate-deep: var(--lab-gate-deep);
+  --color-gate-hot: var(--lab-gate-hot);
+  --color-led: var(--lab-led);
+  --color-steel: var(--lab-steel);
+  --color-bench: var(--lab-bench);
+  --color-ink: var(--lab-ink);
+  --color-error: var(--lab-error);
 }
 
 @layer base {
@@ -277,8 +295,8 @@ body { background-color: transparent; }
 /* Small mono label used for sheet numbers, eyebrows and measurements */
 .lab-label {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  font-size: 12px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -390,13 +408,13 @@ body { background-color: transparent; }
 }
 
 /* Section titles across the inner pages: expanded, upper-case, tight */
+/* Section headings inside pages: normal case and width, so they read as headings
+   rather than posters. Page titles (PageIntro) keep the expanded uppercase. */
 .lab-title {
   font-family: var(--font-display);
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 0.95;
-  letter-spacing: -0.01em;
-  font-stretch: 115%;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
   color: var(--color-fog);
 }
 
@@ -702,3 +720,49 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 /* Native text balancing (replaced react-wrap-balancer, which re-measured text in JS after load). */
 h1, h2, h3, .text-balance { text-wrap: balance; }
 p { text-wrap: pretty; }
+
+/* Footer: a huge outlined wordmark, cropped at the bottom edge like a drawing border. */
+.footer-wordmark {
+  font-size: min(13.4vw, 13.4rem);
+  margin-bottom: -0.16em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--lab-strut);
+  background: linear-gradient(to bottom, var(--lab-strut), transparent 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0.9;
+}
+
+/* BITS logo: white-text version on dark surfaces, colour version on light ones. */
+.bits-on-light { display: none; }
+.bits-on-dark { display: block; }
+html.light .bits-on-light { display: block; }
+html.light .bits-on-dark { display: none; }
+html.light .force-dark .bits-on-light { display: none; }
+html.light .force-dark .bits-on-dark { display: block; }
+
+/* Long-form reading (Learn chapters, blog posts). Sentence-case headings at a
+   normal width, a measure of about 68 characters, and a calm surface without
+   the drafting grid behind the text. */
+.read-column { max-width: 70ch; }
+.read-surface { background-color: var(--color-night); }
+.read-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 2.3vw, 2.05rem);
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+  color: var(--color-fog);
+  text-wrap: balance;
+}
+.read-h3 {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 1.4rem;
+  line-height: 1.28;
+  color: var(--color-fog);
+}
+.read-h4 { font-family: var(--font-display); font-weight: 650; font-size: 1.15rem; line-height: 1.35; color: var(--color-fog); }
+
+/* Long-form body text in Learn chapters and blog posts. */
+.read-serif { font-family: var(--font-source-serif), Georgia, "Times New Roman", serif; font-optical-sizing: auto; }

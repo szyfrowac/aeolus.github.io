@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Cpu, Layers, Mail, MapPin, ShieldCheck, Wrench } from "lucide-react";
+import { ArrowUpRight, Cpu, FileText, Layers, Mail, MapPin, ShieldCheck, Wrench } from "lucide-react";
 import { PageIntro } from "@/components/site/page-intro";
 import { socials } from "@/components/site/nav";
 import { getSponsors, type Sponsor } from "@/lib/data";
@@ -149,6 +149,44 @@ export default async function SponsorsPage() {
         ))}
       </section>
 
+      {/* Proof of work */}
+      <section aria-label="Our record" className="mt-10 grid gap-px overflow-hidden rounded-sm border border-strut bg-strut sm:grid-cols-3">
+        {[
+          { href: "/achievements", label: "Competition record", body: "Every campaign since ISDC 2019" },
+          { href: "/fleet", label: "The fleet", body: "Aircraft your support would fly on" },
+          { href: "/events", label: "Events & workshops", body: "Where your name is seen on campus" },
+        ].map((l) => (
+          <Link key={l.href} href={l.href} className="group flex items-center justify-between gap-4 bg-night/90 p-5 transition-colors hover:bg-hull">
+            <span>
+              <span className="block font-display font-bold text-fog">{l.label}</span>
+              <span className="mt-0.5 block text-xs text-haze">{l.body}</span>
+            </span>
+            <ArrowUpRight className="h-4 w-4 shrink-0 text-haze transition-colors group-hover:text-gate" />
+          </Link>
+        ))}
+      </section>
+
+      {/* Partners over the years: only once there are any to show */}
+      {sponsors.length > 0 && (
+        <section aria-labelledby="partners-title" className="mt-16">
+          <h2 id="partners-title" className="lab-label text-haze">
+            Partners over the years
+          </h2>
+          <ul className="mt-5 flex flex-wrap items-center gap-x-10 gap-y-6">
+            {sponsors.map((sp) => (
+              <li key={sp.id} className="opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0">
+                {sp.logoUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={sp.logoUrl} alt={sp.name} loading="lazy" className="h-10 w-auto object-contain" />
+                ) : (
+                  <span className="font-display text-lg font-extrabold uppercase text-fog">{sp.name}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* Sponsorship Tiers */}
       <section aria-label="Sponsorship tiers" className="mt-20 space-y-16">
         {TIERS.map((tier) => (
@@ -205,12 +243,13 @@ export default async function SponsorsPage() {
                 <Mail className="h-4 w-4" />
                 Email sponsorship team
               </a>
-              <Link
-                href="/projects"
-                className="rounded-sm border border-strut bg-night/60 px-6 py-3 font-display font-bold text-fog transition-colors hover:border-fog"
+              <a
+                href={`mailto:${socials.email}?subject=Aeolus%20BPHC%20sponsorship%20prospectus%20request`}
+                className="inline-flex items-center gap-2 rounded-sm border border-strut bg-night/60 px-6 py-3 font-display font-bold text-fog transition-colors hover:border-fog"
               >
-                Inspect our projects
-              </Link>
+                <FileText className="h-4 w-4" />
+                Request the prospectus
+              </a>
             </div>
           </div>
 

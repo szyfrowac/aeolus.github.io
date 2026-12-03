@@ -34,10 +34,10 @@ export function PageIntro({
         <p className="lab-label flex items-center gap-3 text-fog/80">
           <span aria-hidden className="inline-block h-2 w-2 bg-gate" />
           Sheet {sheet.n}
-          <span className="text-haze/60">/</span>
+          <span className="text-haze">/</span>
           <span className="text-haze">{sheet.name}</span>
         </p>
-        <p aria-hidden className="lab-label hidden text-haze/70 sm:block">
+        <p aria-hidden className="lab-label hidden text-haze sm:block">
           Aeolus BPHC · Drawn in F-Block
         </p>
       </div>
@@ -45,7 +45,7 @@ export function PageIntro({
       <div className="relative mt-12 md:mt-16">
         <span aria-hidden className="reg-mark -left-7 -top-3 hidden md:block" />
         {eyebrow && <p className="lab-label mb-5 text-haze">{eyebrow}</p>}
-        <SplitHeadline className="font-display text-[clamp(2.6rem,7vw,5.75rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.015em] text-fog [font-stretch:118%]">
+        <SplitHeadline className="font-display text-[clamp(2.1rem,7vw,5.75rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.015em] text-fog [font-stretch:118%]">
           {title}
         </SplitHeadline>
         {/* Intro text is not animated: it is usually the largest text on screen, so it shows at once. */}

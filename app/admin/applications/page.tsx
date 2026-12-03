@@ -111,7 +111,7 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
                       {a.team} · {a.id_number} · {when(a.created_at)}
                     </span>
                   </span>
-                  <span className={`lab-label shrink-0 rounded-sm border px-2 py-0.5 !text-[10px] ${TONE[a.status]}`}>{APPLICATION_STATUS_LABEL[a.status]}</span>
+                  <span className={`lab-label shrink-0 rounded-sm border px-2 py-0.5 !text-xs ${TONE[a.status]}`}>{APPLICATION_STATUS_LABEL[a.status]}</span>
                 </summary>
 
                 <div className="grid gap-6 px-2 pb-6 md:grid-cols-[1.4fr_1fr]">

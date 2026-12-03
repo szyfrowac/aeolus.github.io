@@ -84,7 +84,7 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
                 <button className="rounded-sm border border-strut px-3 py-1.5 text-sm text-fog hover:border-fog">Save</button>
               </form>
               {self ? (
-                <span className="text-sm text-haze/60">&nbsp;</span>
+                <span className="text-sm text-haze">&nbsp;</span>
               ) : (
                 <form action={removeMember.bind(null, m.email)}>
                   <ConfirmButton message={`Remove ${m.email}? They will not be able to sign in.`} className="text-sm text-haze hover:text-gate">

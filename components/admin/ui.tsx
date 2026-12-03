@@ -39,5 +39,5 @@ export const STATUS_LABEL: Record<string, string> = {
 export function StatusChip({ status }: { status: string }) {
   const tone =
     status === "published" ? "border-led/60 text-led" : status === "submitted" ? "border-gate/60 text-gate" : status === "rejected" ? "border-fog/50 text-fog" : "border-strut text-haze";
-  return <span className={`lab-label rounded-sm border px-2 py-0.5 !text-[10px] ${tone}`}>{STATUS_LABEL[status] ?? status}</span>;
+  return <span className={`lab-label rounded-sm border px-2 py-0.5 !text-xs ${tone}`}>{STATUS_LABEL[status] ?? status}</span>;
 }

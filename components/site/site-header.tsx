@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { LayoutDashboard, LogIn, Menu, X } from "lucide-react";
 import { navItems, sheetFor } from "./nav";
 import { ThemeToggle } from "./theme-toggle";
+import { BitsLogo, BITS_HYDERABAD_URL } from "./bits-logo";
+import { useHeaderViewer, type HeaderViewer } from "./use-viewer";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -14,6 +16,8 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [overHero, setOverHero] = useState(false);
   const onHome = pathname === "/";
+  const inMembers = pathname === "/login" || pathname.startsWith("/admin");
+  const viewer = useHeaderViewer();
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -45,16 +49,23 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 md:px-8">
-        <Link href="/" className="flex items-center gap-3" aria-label="Aeolus home">
-          <Image src="/AeolsuLogo-removebg-preview.png" alt="" width={72} height={36} priority className="logo-mark h-9 w-auto" />
-          <span className="lab-label hidden border-l border-strut pl-3 !text-[9.5px] leading-[1.6] text-haze sm:block">
-            Aerial robotics
-            <br />
-            BITS Pilani · Hyderabad
-          </span>
-        </Link>
+        <div className="flex shrink-0 items-center gap-3">
+          <Link href="/" aria-label="Aeolus home">
+            <Image src="/AeolsuLogo-removebg-preview.png" alt="" width={72} height={36} priority className="logo-mark h-9 w-auto" />
+          </Link>
+          <span aria-hidden className="hidden h-8 w-px bg-strut sm:block" />
+          <a
+            href={BITS_HYDERABAD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="BITS Pilani, Hyderabad Campus"
+            className="hidden items-center opacity-90 transition-opacity hover:opacity-100 sm:flex"
+          >
+            <BitsLogo className="h-8 w-auto" priority />
+          </a>
+        </div>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Main" className="hidden shrink-0 items-center gap-5 xl:flex 2xl:gap-7">
           {navItems.map((item) => {
             const active = pathname === item.href || pathname.startsWith(item.href + "/");
             return (
@@ -73,16 +84,41 @@ export function SiteHeader() {
             );
           })}
           <ThemeToggle className="-mx-2" />
-          <Link
-            href="/join"
-            className="rounded-sm bg-gate px-4 py-2 font-display text-sm font-bold text-night transition-colors hover:bg-gate-hot"
-          >
-            Apply to join
-          </Link>
+          {viewer ? (
+            <DashboardLink viewer={viewer} active={inMembers} />
+          ) : (
+            <>
+              <Link
+                href="/login"
+                aria-label="Member sign in"
+                aria-current={inMembers ? "page" : undefined}
+                className={`lab-label inline-flex items-center gap-2 rounded-sm border px-3 py-2 transition-colors hover:border-gate hover:text-fog ${
+                  inMembers ? "border-gate text-fog" : "border-strut text-haze"
+                }`}
+              >
+                <LogIn className="h-3.5 w-3.5" aria-hidden />
+                <span>Members</span>
+              </Link>
+              <Link
+                href="/join"
+                className="whitespace-nowrap rounded-sm bg-gate px-4 py-2 font-display text-sm font-bold text-night transition-colors hover:bg-gate-hot"
+              >
+                Apply now
+              </Link>
+            </>
+          )}
         </nav>
 
-        <div className="-mr-2 flex items-center gap-1 md:hidden">
+        <div className="-mr-2 flex items-center gap-1 xl:hidden">
           <ThemeToggle />
+          <Link
+            href={viewer ? "/admin" : "/login"}
+            aria-label={viewer ? `Dashboard (signed in as ${viewer.firstName})` : "Member sign in"}
+            aria-current={inMembers ? "page" : undefined}
+            className={`rounded p-2 transition-colors hover:text-fog ${inMembers ? "text-gate" : "text-haze"}`}
+          >
+            {viewer ? <Avatar viewer={viewer} size="h-6 w-6" /> : <LogIn className="h-5 w-5" aria-hidden />}
+          </Link>
         <button
           type="button"
           className="rounded p-2 text-fog"
@@ -97,7 +133,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-strut/70 bg-night px-5 pb-6 pt-2 md:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-strut/70 bg-night px-5 pb-6 pt-2 xl:hidden">
           <ul>
             {navItems.map((item) => (
               <li key={item.href}>
@@ -108,14 +144,63 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <Link
-            href="/join"
-            className="mt-5 block rounded-sm bg-gate px-4 py-3 text-center font-display font-bold text-night"
-          >
-            Apply to join
-          </Link>
+          {viewer ? (
+            <Link
+              href="/admin"
+              className="mt-5 flex items-center justify-center gap-3 rounded-sm border border-strut px-4 py-3 text-center font-display font-semibold text-fog transition-colors hover:border-gate"
+            >
+              <Avatar viewer={viewer} size="h-6 w-6" />
+              Hi, {viewer.firstName} · Dashboard
+            </Link>
+          ) : (
+            <>
+              <Link
+                href="/join"
+                className="mt-5 block rounded-sm bg-gate px-4 py-3 text-center font-display font-bold text-night"
+              >
+                Apply now
+              </Link>
+              <Link
+                href="/login"
+                className="mt-3 flex items-center justify-center gap-2 rounded-sm border border-strut px-4 py-3 text-center font-display font-semibold text-fog transition-colors hover:border-gate"
+              >
+                <LogIn className="h-4 w-4" aria-hidden />
+                Member sign in
+              </Link>
+            </>
+          )}
         </nav>
       )}
     </header>
+  );
+}
+
+/** The signed-in member's photo, or their initial when Google gives none. */
+function Avatar({ viewer, size }: { viewer: HeaderViewer; size: string }) {
+  return viewer.avatarUrl ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={viewer.avatarUrl} alt="" referrerPolicy="no-referrer" className={`${size} rounded-full border border-strut object-cover`} />
+  ) : (
+    <span aria-hidden className={`${size} inline-flex items-center justify-center rounded-full bg-gate font-display text-xs font-bold text-night`}>
+      {viewer.firstName.charAt(0).toUpperCase()}
+    </span>
+  );
+}
+
+/** Replaces "Members" and "Apply now" once someone is signed in. */
+function DashboardLink({ viewer, active }: { viewer: HeaderViewer; active: boolean }) {
+  return (
+    <Link
+      href="/admin"
+      aria-current={active ? "page" : undefined}
+      className={`inline-flex items-center gap-2.5 rounded-sm border py-1.5 pl-1.5 pr-3.5 transition-colors hover:border-gate ${
+        active ? "border-gate" : "border-strut"
+      }`}
+    >
+      <Avatar viewer={viewer} size="h-7 w-7" />
+      <span className="font-display text-sm font-bold text-fog">Hi, {viewer.firstName}</span>
+      <LayoutDashboard className="h-3.5 w-3.5 text-haze" aria-hidden />
+      <span className="sr-only">Open your dashboard</span>
+    </Link>
   );
 }

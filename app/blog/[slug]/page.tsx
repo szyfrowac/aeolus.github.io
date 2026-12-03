@@ -37,7 +37,7 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-5 pb-24 md:px-8">
+    <main className="read-surface mx-auto w-full max-w-4xl px-5 pb-24 md:px-8">
       <header className="relative border-b border-strut pb-10 pt-28 md:pt-36">
         <Link href="/blog" className="lab-label inline-flex items-center gap-2 text-haze hover:text-fog">
           <ArrowLeft className="h-4 w-4" />
@@ -65,7 +65,7 @@ export default async function BlogPostPage({ params }: Props) {
             <span className="text-balance">{post.summary}</span>
           </p>
         )}
-        <p className="lab-label mt-5 text-haze/80">Written by {post.authorName}</p>
+        <p className="lab-label mt-5 text-haze">Written by {post.authorName}</p>
       </header>
 
       {post.coverUrl && (
@@ -74,7 +74,7 @@ export default async function BlogPostPage({ params }: Props) {
         </figure>
       )}
 
-      <article className="mt-10 max-w-none">
+      <article className="read-column read-serif mx-auto mt-10">
         <Markdown>{post.bodyMd}</Markdown>
       </article>
     </main>

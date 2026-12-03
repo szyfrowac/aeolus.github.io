@@ -101,7 +101,7 @@ export function BlogClient({ posts }: { posts: Omit<BlogPost, "bodyMd">[] }) {
                     <span className="text-balance">{post.title}</span>
                   </h2>
                   <p className="mt-2.5 max-w-3xl leading-relaxed text-haze">{post.summary}</p>
-                  <p className="mt-4 text-xs text-haze/80">By {post.authorName}</p>
+                  <p className="mt-4 text-xs text-haze">By {post.authorName}</p>
                 </div>
                 <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-haze transition-colors group-hover:text-gate" />
               </div>

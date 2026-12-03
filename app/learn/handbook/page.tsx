@@ -8,7 +8,7 @@ import { PageIntro } from "@/components/site/page-intro";
 export default function DocumentationPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-5 pb-24 md:px-8">
-      <PageIntro title="Technical docs" eyebrow="Flight stack & procedures" measure="4 sections · read before you fly">
+      <PageIntro title="Club handbook" eyebrow="Learn · Start here" measure="4 sections · read before you fly">
         How we design frames, wire flight controllers, run the software, and stay safe on the bench. Start here before
         your first build.
       </PageIntro>

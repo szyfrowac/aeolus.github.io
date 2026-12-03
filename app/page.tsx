@@ -139,7 +139,7 @@ export default async function HomePage() {
               >
                 <span className={`font-mono text-sm tabular-nums ${p.year === "Ongoing" ? "text-fog" : "text-haze"}`}>{p.year}</span>
                 <span>
-                  <span className="mr-2.5 inline-block rounded-sm border border-strut bg-bench px-2 py-0.5 align-middle font-mono text-[11px] tracking-[0.12em] text-fog">
+                  <span className="mr-2.5 inline-block rounded-sm border border-strut bg-bench px-2 py-0.5 align-middle font-mono text-xs tracking-[0.12em] text-fog">
                     {p.codename}
                   </span>
                   <span className="font-display text-xl font-bold text-fog md:text-2xl">{p.title}</span>

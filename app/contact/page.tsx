@@ -5,19 +5,19 @@ import { socials } from "@/components/site/nav";
 
 const routes = [
   {
-    n: "09.1",
+    n: "12.1",
     title: "Joining the club",
     body: "Recruitment, interviews, how much time it takes. Most answers are on the homepage FAQ.",
     link: { href: "/#join", label: "Read the FAQ" },
   },
   {
-    n: "09.2",
+    n: "12.2",
     title: "Build help",
     body: "Flight controller setup, frame standards, the software stack, and bench safety rules.",
-    link: { href: "/documentation", label: "Open the docs" },
+    link: { href: "/learn", label: "Open the tutorials" },
   },
   {
-    n: "09.3",
+    n: "12.3",
     title: "Sponsors & partners",
     body: "Hardware, funding, licences or a workshop on your product. Nucleus handles every partnership.",
     link: { href: "/sponsors", label: "See sponsor tiers" },

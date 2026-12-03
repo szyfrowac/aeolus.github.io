@@ -6,7 +6,7 @@ import { createBrowserSupabase } from "@/lib/supabase/browser";
 import type { Slide } from "@/lib/admin/collections";
 
 export const inputClass =
-  "mt-2 w-full rounded-sm border border-strut bg-night/80 px-3 py-2.5 text-fog placeholder:text-haze/60 transition-colors focus:border-gate focus:outline-none focus:ring-2 focus:ring-gate/30";
+  "mt-2 w-full rounded-sm border border-strut bg-night/80 px-3 py-2.5 text-fog placeholder:text-haze transition-colors focus:border-gate focus:outline-none focus:ring-2 focus:ring-gate/30";
 
 export function FieldShell({ label, hint, error, htmlFor, children }: { label: string; hint?: string; error?: string; htmlFor?: string; children: React.ReactNode }) {
   return (

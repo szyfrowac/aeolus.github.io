@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
     return [
       { source: "/posts", destination: "/blog", permanent: true },
       { source: "/posts/:slug", destination: "/blog/:slug", permanent: true },
+      // Technical docs became the Learn section; refunds and cookies folded into privacy.
+      { source: "/documentation", destination: "/learn", permanent: true },
+      { source: "/refund", destination: "/privacy", permanent: true },
+      { source: "/cookie", destination: "/privacy", permanent: true },
     ];
   },
   eslint: {

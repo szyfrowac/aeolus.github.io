@@ -86,7 +86,7 @@ export function EventCarousel({
 
       {slides.length > 1 && (
         <div className="mt-3 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-1.5" aria-label="Slide indicators">
+          <div className="-ml-2 flex items-center" aria-label="Slide indicators">
             {slides.map((s, idx) => (
               <button
                 key={`${s.caption}-${idx}`}
@@ -94,10 +94,15 @@ export function EventCarousel({
                 aria-label={`Go to slide ${idx + 1}: ${s.caption}`}
                 aria-current={idx === selectedIndex ? "true" : undefined}
                 onClick={() => emblaApi?.scrollTo(idx)}
-                className={`h-2 rounded-full transition-all ${
-                  idx === selectedIndex ? "w-6 bg-gate" : "w-2 bg-strut hover:bg-haze"
-                }`}
-              />
+                className="group flex h-6 min-w-6 items-center justify-center px-1"
+              >
+                <span
+                  aria-hidden
+                  className={`block h-2 rounded-full transition-all ${
+                    idx === selectedIndex ? "w-6 bg-gate" : "w-2 bg-strut group-hover:bg-haze"
+                  }`}
+                />
+              </button>
             ))}
           </div>
           <div className="flex items-center gap-2">

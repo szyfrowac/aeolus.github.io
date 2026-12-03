@@ -2,7 +2,9 @@
 
 import { FormEvent, useState } from "react";
 import { DronePropLottie } from "@/components/site/drone-lottie";
-import { Loader2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Loader2, Plus } from "lucide-react";
+import { faq } from "@/lib/content";
 import { PageIntro } from "@/components/site/page-intro";
 
 
@@ -27,7 +29,7 @@ const initialFormData: JoinFormData = {
 };
 
 const fieldClass =
-  "mt-2 w-full rounded-sm border border-strut bg-night/80 px-3 py-2.5 text-fog placeholder:text-haze/60 transition-colors focus:border-gate focus:outline-none focus:ring-2 focus:ring-gate/30";
+  "mt-2 w-full rounded-sm border border-strut bg-night/80 px-3 py-2.5 text-fog placeholder:text-haze transition-colors focus:border-gate focus:outline-none focus:ring-2 focus:ring-gate/30";
 
 const steps = [
   { n: "01", title: "Apply", body: "Five minutes, right here. Tell us why, and what you have tinkered with. Coursework counts." },
@@ -207,6 +209,45 @@ export default function JoinPage() {
           </p>
         </form>
       </div>
+
+      {/* Full FAQ */}
+      <section aria-labelledby="faq-title" className="mt-24 grid gap-10 md:grid-cols-[1fr_2fr]">
+        <div>
+          <h2 id="faq-title" className="lab-title text-3xl">
+            Questions
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-haze">
+            Anything else? Email{" "}
+            <a href="mailto:aeolus@hyderabad.bits-pilani.ac.in" className="text-fog underline decoration-gate underline-offset-4">
+              aeolus@hyderabad.bits-pilani.ac.in
+            </a>
+            .
+          </p>
+          <div className="mt-8 space-y-2 text-sm">
+            {[
+              { href: "/fleet", label: "See what we fly" },
+              { href: "/learn", label: "Start the tutorials now" },
+              { href: "/events", label: "Come to a workshop first" },
+            ].map((l) => (
+              <Link key={l.href} href={l.href} className="flex items-center gap-1.5 text-fog/85 hover:text-gate">
+                <ArrowUpRight className="h-3.5 w-3.5" />
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div className="border-t border-strut">
+          {faq.map((item) => (
+            <details key={item.q} className="group border-b border-strut">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-display text-lg font-bold text-fog [&::-webkit-details-marker]:hidden">
+                {item.q}
+                <Plus className="h-4 w-4 shrink-0 text-haze transition-transform group-open:rotate-45" aria-hidden />
+              </summary>
+              <p className="pb-6 pr-8 leading-relaxed text-haze">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

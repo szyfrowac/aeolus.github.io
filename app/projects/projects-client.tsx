@@ -114,7 +114,7 @@ export function ProjectsClient({ projects }: { projects: Project[] }) {
                 </span>
                 <span>
                   <span className="flex flex-wrap items-center gap-2.5">
-                    <span className="rounded-sm border border-strut bg-bench px-2 py-0.5 font-mono text-[11px] tracking-[0.12em] text-fog">
+                    <span className="rounded-sm border border-strut bg-bench px-2 py-0.5 font-mono text-xs tracking-[0.12em] text-fog">
                       {p.codename}
                     </span>
                     <span className="font-display text-xs text-haze md:hidden">

@@ -10,7 +10,7 @@ import { HERO_POSTER_URL, HERO_STATIC_GATES } from "@/lib/hero";
 /* ------------------------------------------------------------------ */
 
 const VIDEO_URL = "/hero/build-scrub.mp4";
-const VIDEO_BYTES = 3916107; // fallback when Content-Length is missing
+const VIDEO_BYTES = 1700203; // fallback when Content-Length is missing
 const POSTER_URL = HERO_POSTER_URL;
 
 /** Must match the static-hero media query in globals.css character for character. */
@@ -384,8 +384,11 @@ export function ScrubHero() {
     }
 
     const mqls = GATES.map((q) => window.matchMedia(q));
+    // Data-saver or a slow connection: show the still hero instead of downloading the video.
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const lowData = Boolean(conn?.saveData || (conn?.effectiveType && /(^|-)2g|3g/.test(conn.effectiveType)));
     const applyHeroMode = () => {
-      if (mqls.some((m) => m.matches)) {
+      if (lowData || mqls.some((m) => m.matches)) {
         disableScrub();
         readout.textContent = "READY TO FLY"; // the static hero shows the finished build
       } else {

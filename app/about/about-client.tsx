@@ -102,7 +102,7 @@ export function AboutClient({ sites: FLIGHT_SITES, milestones: TIMELINE }: { sit
         ].map((sub, i) => (
           <div key={sub.name} data-reveal style={{ "--reveal-delay": `${i * 0.08}s` } as React.CSSProperties} className="lab-card p-6">
             <p className="lab-label text-haze">Sub-team {String(i + 1).padStart(2, "0")}</p>
-            <h2 className="mt-3 font-display text-2xl font-extrabold uppercase text-fog [font-stretch:115%]">{sub.name}</h2>
+            <h2 className="mt-3 font-display text-2xl font-extrabold leading-[1.05] tracking-[-0.02em] text-fog">{sub.name}</h2>
             <p className="mt-2 text-sm leading-relaxed text-haze">{sub.desc}</p>
           </div>
         ))}
@@ -112,7 +112,7 @@ export function AboutClient({ sites: FLIGHT_SITES, milestones: TIMELINE }: { sit
       <section aria-labelledby="history-heading" className="mt-24">
         <div className="max-w-2xl">
           <p className="lab-label text-haze">Flight history</p>
-          <h2 id="history-heading" className="mt-3 font-display text-3xl font-extrabold uppercase leading-[0.95] text-fog [font-stretch:115%] md:text-5xl">
+          <h2 id="history-heading" className="mt-3 font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.02em] text-fog md:text-5xl">
             <span className="text-balance">Every season builds on the airframes before it.</span>
           </h2>
         </div>
@@ -147,7 +147,7 @@ export function AboutClient({ sites: FLIGHT_SITES, milestones: TIMELINE }: { sit
                       {item.tags.map((t) => (
                         <span
                           key={t}
-                          className={`rounded-sm px-2 py-0.5 font-mono text-[11px] ${
+                          className={`rounded-sm px-2 py-0.5 font-mono text-xs ${
                             item.placeholder
                               ? "border border-strut text-haze"
                               : "border border-strut bg-night/70 text-fog/85"
@@ -184,7 +184,7 @@ export function AboutClient({ sites: FLIGHT_SITES, milestones: TIMELINE }: { sit
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.15fr]">
           <div className="min-w-0">
             <p className="lab-label text-haze">Where we fly</p>
-            <h2 id="map-heading" className="mt-3 font-display text-3xl font-extrabold uppercase leading-[0.95] text-fog [font-stretch:115%] md:text-4xl">
+            <h2 id="map-heading" className="mt-3 font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.02em] text-fog md:text-4xl">
               <span className="text-balance">Home field in Hyderabad, sorties across India.</span>
             </h2>
             <p className="mt-3 text-haze">
@@ -208,7 +208,7 @@ export function AboutClient({ sites: FLIGHT_SITES, milestones: TIMELINE }: { sit
                 <MapPin className="h-3.5 w-3.5 text-gate" />
                 {activeSite.region} ({activeSite.coords[0].toFixed(4)}° N, {activeSite.coords[1].toFixed(4)}° E)
               </p>
-              {activeSite.coordsNote && <p className="mt-1 text-xs italic text-haze/80">{activeSite.coordsNote}</p>}
+              {activeSite.coordsNote && <p className="mt-1 text-xs italic text-haze">{activeSite.coordsNote}</p>}
               <p className="mt-3 text-sm leading-relaxed text-fog/85">{activeSite.summary}</p>
             </div>
 
