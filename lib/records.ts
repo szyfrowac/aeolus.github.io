@@ -3,7 +3,8 @@
  * source a visitor can open. Add a result only when there is a document to cite;
  * anything else stays "to be added" on the site.
  *
- * Checked on 3 December 2026 against SAEINDIA's AeroTHON pages and result PDFs.
+ * Checked on 3 December 2026 against SAEINDIA's AeroTHON pages and result PDFs; AuToWN'25
+ * dates confirmed by the club president.
  */
 
 export type RecordSource = { label: string; href: string };
@@ -55,6 +56,18 @@ export const records: Record<string, CompetitionRecord> = {
     sources: [
       { label: "SAEINDIA: AeroTHON 2023 Phase 1 final rank list", href: `${SAE}/2023/07/Aerothon-2023-Phase-1-Final-Rank-List.pdf` },
       { label: "SAEINDIA: AeroTHON 2023 event page", href: "https://www.saeindia.org/events/aerothon2023/" },
+    ],
+  },
+  "wilp-autonomous-drone-workshop": {
+    result: "AuToWN’25 finale, 20–21 Feb 2026",
+    facts: [
+      "Aeolus and BITS WILP ran the AuToWN’25 Autonomous Drone Competition, for GPS-denied indoor drones.",
+      "Teams of four to six qualified in a ROS 2 and Gazebo simulation round, then flew on site at BITS Pilani Hyderabad Campus.",
+      "The finale ran on 20–21 February 2026, with a prize pool of up to ₹1,00,000.",
+    ],
+    sources: [
+      { label: "Aeolus BPHC on LinkedIn: competition announcement", href: "https://www.linkedin.com/company/aeolus-bphc" },
+      { label: "BITS WILP: AuToWN’25", href: "https://bits-pilani-wilp.ac.in/autown/" },
     ],
   },
 };

@@ -20,10 +20,10 @@ export const milestones: Milestone[] = [
   },
   {
     year: "2020–2021",
-    title: "Remote CAD, simulation & bench continuity",
+    title: "Constitution formalised, and the club works remotely",
     placeholder: true,
-    body: "The pandemic years moved the club online: CAD, simulation and small bench builds at home. We are still pulling the exact dates from the archive. Were you here then? Tell us what you built.",
-    tags: ["Archival Placeholder", "2020–2021"],
+    body: "Aeolus formalised its constitution in 2020. The pandemic years then moved the club online: CAD, simulation and small bench builds at home. We are still pulling the exact dates from the archive. Were you here then? Tell us what you built.",
+    tags: ["Constitution 2020", "Archival Placeholder", "2020–2021"],
   },
   {
     year: "2022",
@@ -54,9 +54,9 @@ export const milestones: Milestone[] = [
   },
   {
     year: "2026–27",
-    title: "VLSID 2026 ChipWings, Aerothon 2026–27 & active research",
-    body: "90+ students across Mechanical, Avionics, and Nucleus are advancing VLSID 2026 (ChipWings edge autonomy), Aerothon 2026–27 preparations, Swarm Robotics, Chakravaat, Pralaya, Drone Bank, and the Drone Testbench.",
-    tags: ["VLSID 2026", "Aerothon 2026–27", "Swarm Robotics", "ChipWings"],
+    title: "ChipWings, AuToWN’25, the BITS DRL at ATMoS ’26 & active research",
+    body: "90+ students across Mechanical, Avionics, and Nucleus are advancing VLSID 2026 (ChipWings edge autonomy), Aerothon 2026–27 preparations, Swarm Robotics, Chakravaat, Pralaya, Drone Bank, and the Drone Testbench. In February 2026 the club ran the AuToWN’25 Autonomous Drone Competition with BITS WILP, for GPS-denied indoor drones, with the finale at BPHC on 20–21 February. At ATMoS ’26 in October, Aeolus’s BITS Drone Racing League put more than 15 drones flown by professional FPV pilots on the track, the largest field on the South India circuit.",
+    tags: ["VLSID 2026", "AuToWN’25", "ATMoS ’26", "Aerothon 2026–27", "Swarm Robotics"],
     link: { href: "/projects/vlsid-2026-chipwings", label: "ChipWings research" },
   },
 ];

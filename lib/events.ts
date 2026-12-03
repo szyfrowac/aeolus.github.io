@@ -32,10 +32,10 @@ export const FLIGHT_SITES: FlightSite[] = [
     name: "ATMoS Night FPV Track & DRL",
     region: "BITS Pilani, Hyderabad Campus",
     coords: [17.5449, 78.5718],
-    years: "2022–2025",
-    tag: "DRL ’22–’24 · ATMoS ’25",
+    years: "2022–2026",
+    tag: "DRL ’22–’25 · BITS DRL at ATMoS ’26",
     summary:
-      "Home turf night FPV racing through LED gates on tracks over 350 m long during ATMoS, alongside student-built 5-inch racing quads.",
+      "Aeolus’s night FPV racing through LED gates on tracks over 350 m long during ATMoS. From 2022 to 2025 the races were for BITS students. At ATMoS ’26 the BITS Drone Racing League opened to professional FPV pilots, with more than 15 drones on the track.",
     campusZone: { x: 64, y: 38, sector: "Athletics Field · 350 m Night Gate Loop" },
     slides: [
       {

@@ -128,6 +128,7 @@ export const projects: Project[] = [
     details: [
       "The workshop combines short theory modules with guided lab sessions, enabling participants to understand autonomy stacks from sensing to control.",
       "A key objective is accessibility: lowering the barrier for new learners while keeping content technically rigorous and project-relevant.",
+      "Alongside the workshop, Aeolus and BITS WILP ran AuToWN’25, an Autonomous Drone Competition for GPS-denied indoor drones. Teams of four to six qualified in a ROS 2 and Gazebo simulation round, then flew on site in the finale at BITS Pilani Hyderabad Campus on 20–21 February 2026, for a prize pool of up to ₹1,00,000.",
     ],
     highlights: ["Learning pipeline", "Hands-on labs", "Autonomy fundamentals"],
   },
