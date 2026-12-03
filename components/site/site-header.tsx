@@ -15,7 +15,6 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [overHero, setOverHero] = useState(false);
-  const onHome = pathname === "/";
   const inMembers = pathname === "/login" || pathname.startsWith("/admin");
   const viewer = useHeaderViewer();
 
@@ -24,8 +23,8 @@ export function SiteHeader() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
-      // While the dark hero video is behind it, the header stays dark in both themes.
-      const hero = document.querySelector(".scrub-hero");
+      // While the dark hero video or a page's photo header is behind it, the header stays dark in both themes.
+      const hero = document.querySelector(".scrub-hero, .photo-intro");
       setOverHero(Boolean(hero && hero.getBoundingClientRect().bottom > 64));
     };
     onScroll();
@@ -37,14 +36,18 @@ export function SiteHeader() {
     };
   }, [pathname]);
 
-  const solid = !onHome || scrolled || open;
+  const [hasPhotoTop, setHasPhotoTop] = useState(false);
+  useEffect(() => {
+    setHasPhotoTop(Boolean(document.querySelector(".scrub-hero, .photo-intro")));
+  }, [pathname]);
+  const solid = !hasPhotoTop || scrolled || open;
 
   // Theme prototypes under /themes/* bring their own chrome.
   if (pathname.startsWith("/themes/")) return null;
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${onHome && overHero && !open ? "force-dark " : ""}${
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${overHero && !open ? "force-dark " : ""}${
         solid ? "border-b border-strut/70 bg-night/85 backdrop-blur-md" : "border-b border-transparent bg-transparent"
       }`}
     >

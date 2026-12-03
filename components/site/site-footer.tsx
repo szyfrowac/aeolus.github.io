@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ArrowUpRight, Instagram, Linkedin, Mail } from "lucide-react";
 import { sheetFor, socials } from "./nav";
 import { BitsLogo, BITS_HYDERABAD_URL } from "./bits-logo";
+import { footerArtFor } from "@/lib/page-art";
 
 const columns = [
   {
@@ -22,7 +23,7 @@ const columns = [
   {
     title: "Get involved",
     links: [
-      { href: "/join", label: "Apply to join" },
+      { href: "/join", label: "Join Aeolus" },
       { href: "/events", label: "Events & workshops" },
       { href: "/learn", label: "Learn" },
       { href: "/blog", label: "Blog" },
@@ -44,18 +45,28 @@ export function SiteFooter() {
   const pathname = usePathname();
   if (pathname.startsWith("/themes/")) return null;
   const sheet = sheetFor(pathname);
+  const bandArt = footerArtFor(pathname);
   return (
     <footer className="relative mt-10 border-t border-strut bg-night/80 backdrop-blur-[2px]">
       {/* The one call to action every page funnels toward */}
       {pathname !== "/join" && pathname !== "/" && (
-        <div className="border-b border-strut">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-14 md:flex-row md:items-end md:justify-between md:px-8 md:py-16">
+        <div className="force-dark relative overflow-hidden border-b border-strut bg-[#0b0d10]">
+          <Image
+            src={bandArt.src}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover"
+            style={{ objectPosition: bandArt.position ?? "50% 50%" }}
+          />
+          <div aria-hidden className="photo-band-shade absolute inset-0" />
+          <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-20 md:flex-row md:items-end md:justify-between md:px-8 md:py-28">
             <div data-reveal>
-              <p className="lab-label text-haze">Open to every branch, every year</p>
-              <p className="mt-3 font-display text-3xl font-extrabold uppercase leading-[0.95] text-fog [font-stretch:118%] md:text-5xl">
+              <p className="lab-label text-gate-hot">Open to every branch, every year</p>
+              <p className="mt-4 font-display text-4xl font-extrabold uppercase leading-[0.92] text-fog [font-stretch:118%] md:text-6xl">
                 No experience needed.
                 <br />
-                <span className="text-haze">Just show up and build.</span>
+                <span className="text-fog/60">Just show up and build.</span>
               </p>
             </div>
             <Link prefetch={false}
@@ -63,7 +74,7 @@ export function SiteFooter() {
               data-reveal
               className="inline-flex shrink-0 items-center gap-2 self-start rounded-sm bg-gate px-7 py-3.5 font-display font-bold text-night transition-colors hover:bg-gate-hot md:self-auto"
             >
-              Apply to join
+              Apply for membership
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>

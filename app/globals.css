@@ -766,3 +766,37 @@ html.light .force-dark .bits-on-dark { display: block; }
 
 /* Long-form body text in Learn chapters and blog posts. */
 .read-serif { font-family: var(--font-source-serif), Georgia, "Times New Roman", serif; font-optical-sizing: auto; }
+
+/* ---------- Cinematic photo headers and bands (lib/page-art.ts) ---------- */
+/* Dark from the bottom (where the title sits) and the left, so white type always reads. */
+.photo-intro-shade,
+.photo-band-shade {
+  background:
+    linear-gradient(to top, #0b0d10 0%, rgb(11 13 16 / 0.82) 32%, rgb(11 13 16 / 0.35) 68%, rgb(11 13 16 / 0.6) 100%),
+    linear-gradient(to right, rgb(11 13 16 / 0.7) 0%, rgb(11 13 16 / 0) 62%);
+}
+/* The drawing grid carries over the photo, faintly. */
+.photo-intro-grid {
+  background-image:
+    linear-gradient(rgb(233 236 239 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(233 236 239 / 0.05) 1px, transparent 1px);
+  background-size: 120px 120px;
+  background-position: -1px -1px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+/* A slow settle, like the hero coming to rest. */
+.photo-intro-img { animation: photo-settle 2.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes photo-settle {
+  from { transform: scale(1.08); opacity: 0.4; }
+  to { transform: scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-intro-img { animation: none; }
+}
+/* Mid-page dark band without a photo: the bench under a warm work light. */
+.band-glow {
+  background:
+    radial-gradient(ellipse 60% 70% at 85% 0%, rgb(255 107 44 / 0.16), transparent 70%),
+    radial-gradient(ellipse 70% 80% at 0% 100%, rgb(159 179 200 / 0.10), transparent 70%),
+    #0b0d10;
+}

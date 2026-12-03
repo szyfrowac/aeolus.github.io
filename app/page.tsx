@@ -169,7 +169,7 @@ export default async function HomePage() {
               href="/join"
               className="mt-8 inline-block rounded-sm bg-gate px-6 py-3.5 font-display font-bold text-night transition-colors hover:bg-gate-hot"
             >
-              Apply to join
+              Apply for membership
             </Link>
           </div>
           <Accordion type="single" collapsible className="w-full border-t border-strut">

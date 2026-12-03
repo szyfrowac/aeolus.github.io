@@ -59,7 +59,7 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
           </a>
         }
       >
-        Everything submitted through the Apply to join form. Only admins can see this page.
+        Everything submitted through the Join Aeolus form. Only admins can see this page.
       </AdminHeading>
 
       {q.saved && <Notice>Saved.</Notice>}

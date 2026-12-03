@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowUpRight, CircleAlert, CircleCheck, PenLine, ShieldCheck, Stamp } from "lucide-react";
+import { ArrowUpRight, Check, CircleAlert, CircleCheck } from "lucide-react";
 import { BitsLogo } from "@/components/site/bits-logo";
 import { getViewer } from "@/lib/auth";
 import { ALLOWED_EMAIL_DOMAIN, supabaseConfigured } from "@/lib/supabase/config";
@@ -18,11 +18,11 @@ const ERRORS: Record<string, string> = {
   "missing-code": "Google sign-in did not finish. Try again.",
 };
 
-/** What each role can do once inside (kept in step with docs/ADMIN-SETUP.md). */
-const ROLES = [
-  { role: "Writer", Icon: PenLine, text: "Write blog posts and send them to an editor for review." },
-  { role: "Editor", Icon: Stamp, text: "Review and publish posts, and keep projects, team, timeline, events, sponsors and FAQ up to date." },
-  { role: "Admin", Icon: ShieldCheck, text: "Add members, set roles, and handle join applications." },
+/** Shown beside the sign-in card: most visitors here are not members yet. */
+const PITCH = [
+  "Open to every BPHC student, any branch, any year",
+  "No experience needed: workshops cover CAD, electronics and flight control from zero",
+  "Three sub-teams: Mechanical, Avionics and Nucleus",
 ];
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
@@ -60,7 +60,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             Members&rsquo; hangar
           </h1>
           <p className="mt-4 max-w-md leading-relaxed text-haze">
-            Sign in to write for the blog and keep the club&rsquo;s pages up to date.
+            For Aeolus members. Sign in with your BITS Google account to open your dashboard.
           </p>
 
           <div className="mt-8">
@@ -93,35 +93,37 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           </p>
         </section>
 
-        {/* What members get */}
-        <section aria-labelledby="inside-title">
-          <h2 id="inside-title" className="lab-label text-haze">
-            What&rsquo;s inside
-          </h2>
-          <ol className="mt-5 border-t border-strut">
-            {ROLES.map(({ role, Icon, text }, i) => (
-              <li key={role} className="flex gap-5 border-b border-strut py-5">
-                <span className="lab-label pt-1 text-gate">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <p className="flex items-center gap-2 font-display text-lg font-bold text-fog">
-                    <Icon className="h-4 w-4 text-haze" aria-hidden />
-                    {role}
-                  </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-haze">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-6 text-sm text-haze">
-            Admins choose each member&rsquo;s role. Not in the club yet?
-          </p>
-          <Link
-            href="/join"
-            className="mt-3 inline-flex items-center gap-2 font-display font-bold text-fog underline decoration-gate decoration-2 underline-offset-[6px] hover:text-gate"
-          >
-            Apply to join
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
+        {/* Not a member yet: the invitation to apply */}
+        <section aria-labelledby="apply-title" className="force-dark relative overflow-hidden rounded-sm border border-strut">
+          <Image
+            src="/photos/atmos-race-night.jpg"
+            alt=""
+            fill
+            sizes="(min-width: 768px) 45vw, 100vw"
+            className="object-cover"
+          />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b0d10] via-[#0b0d10]/80 to-[#0b0d10]/25" />
+          <div className="relative flex min-h-[420px] flex-col justify-end p-7 sm:p-10">
+            <p className="lab-label text-gate">Not a member yet?</p>
+            <h2 id="apply-title" className="mt-3 font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.02em] text-fog sm:text-4xl">
+              Build and fly drones with us.
+            </h2>
+            <ul className="mt-6 space-y-2.5">
+              {PITCH.map((line) => (
+                <li key={line} className="flex items-start gap-3 text-fog/90">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-gate" aria-hidden />
+                  {line}
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/join"
+              className="mt-8 inline-flex items-center justify-center gap-2 self-start rounded-sm bg-gate px-6 py-3.5 font-display font-bold text-night transition-colors hover:bg-gate-hot"
+            >
+              Apply for membership
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
         </section>
       </div>
     </main>

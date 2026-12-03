@@ -102,7 +102,7 @@ export default function JoinPage() {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-5 pb-24 md:px-8">
-      <PageIntro title="Apply to join" eyebrow="Recruitment open" measure="Apply → Talk → Build">
+      <PageIntro title="Join Aeolus" eyebrow="Recruitment open" measure="Apply → Talk → Build">
         Open to every BPHC student, any branch, any year. We read every application and invite shortlisted students to
         a short interview.
       </PageIntro>

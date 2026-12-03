@@ -465,7 +465,7 @@ export function ScrubHero() {
           </p>
           <div className="band-cta">
             <Link href="/join" className="hero-btn hero-btn--primary">
-              Apply to join
+              Apply for membership
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <Link href="/projects" className="hero-btn">

@@ -1,5 +1,6 @@
 "use client";
 
+import { PhotoBand } from "@/components/site/photo-band";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -107,6 +108,18 @@ export function AboutClient({ sites: FLIGHT_SITES, milestones: TIMELINE }: { sit
           </div>
         ))}
       </section>
+
+      <PhotoBand
+        className="mt-24"
+        eyebrow="The club in numbers"
+        title={<>Designed, built and flown <span className="text-fog/60">by students.</span></>}
+        stats={[
+          { value: "2019", label: "Founded on one workbench in F-Block" },
+          { value: "90+", label: "Students across every discipline" },
+          { value: "3", label: "Sub-teams: Mechanical, Avionics, Nucleus" },
+          { value: "350 m", label: "Night race track at ATMoS" },
+        ]}
+      />
 
       {/* Scroll-driven History Timeline (2019 -> 2026-27) */}
       <section aria-labelledby="history-heading" className="mt-24">

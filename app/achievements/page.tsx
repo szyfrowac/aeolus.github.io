@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { PageIntro } from "@/components/site/page-intro";
 import { getMilestones, getProjects } from "@/lib/data";
 import { records } from "@/lib/records";
+import { PhotoBand } from "@/components/site/photo-band";
 
 export const metadata: Metadata = {
   title: "Achievements",
@@ -67,6 +68,18 @@ export default async function AchievementsPage() {
           </table>
         </div>
       </section>
+
+      <PhotoBand
+        className="mt-20"
+        eyebrow="On the national circuit"
+        title={<>Three AeroTHON campaigns. <span className="text-fog/60">Twice shortlisted to fly.</span></>}
+        stats={[
+          { value: "3", label: "SAE AeroTHON campaigns, 2023 to 2025" },
+          { value: "2×", label: "Shortlisted for Phase 2, in 2024 and 2025" },
+          { value: "27", label: "National finalists at AeroTHON 2025, Aeolus among them" },
+          { value: "15+", label: "Drones on the track at the BITS DRL, ATMoS ’26" },
+        ]}
+      />
 
       {/* Year by year */}
       <section aria-labelledby="timeline-title" className="mt-20">

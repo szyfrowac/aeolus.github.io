@@ -28,7 +28,7 @@ export const sheets: Record<string, { n: string; name: string }> = {
   "/sponsors": { n: "08", name: "Sponsors" },
   "/achievements": { n: "09", name: "Achievements" },
   "/alumni": { n: "10", name: "Alumni" },
-  "/join": { n: "11", name: "Apply" },
+  "/join": { n: "11", name: "Join Aeolus" },
   "/contact": { n: "12", name: "Contact" },
   "/privacy": { n: "P1", name: "Privacy" },
   "/terms": { n: "P2", name: "Terms" },
