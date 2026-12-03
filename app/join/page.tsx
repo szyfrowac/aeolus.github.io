@@ -1,79 +1,12 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { motion } from "framer-motion";
-import { useRouter } from 'next/navigation';
+import { DronePropLottie } from "@/components/site/drone-lottie";
 import Link from "next/link";
-import { 
-  ArrowLeft, 
-  Loader2, 
-  Send, 
-  Plus, 
-  Menu, 
-  X 
-} from "lucide-react";
+import { ArrowUpRight, Loader2, Plus } from "lucide-react";
+import { faq } from "@/lib/content";
+import { PageIntro } from "@/components/site/page-intro";
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-
-// --- Custom Fonts ---
-const Fonts = () => (
-  <style jsx global>{`
-    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap');
-    .font-display { font-family: 'Orbitron', sans-serif; }
-    .font-body { font-family: 'Exo 2', sans-serif; }
-  `}</style>
-);
-
-// --- Local Floating Header (Consistent with Team/Terms/Privacy pages) ---
-const FloatingHeader = ({ onCreateNew }: { onCreateNew: () => void }) => {
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-    const navItems = [
-      { id: "about", label: "About Us" },
-      { id: "projects", label: "Projects" },
-      { id: "blogs", label: "Blogs" },
-      { id: "team", label: "Team" },
-      { id: "contact", label: "Contact" },
-    ];
-
-    return (
-        <header className="sticky top-1 z-20 mx-auto px-4 max-w-7xl">
-            <motion.div 
-                className="rounded-full bg-slate-900/90 border border-gray-700/50 backdrop-blur-lg shadow-lg"
-                initial={{ y: -20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-            >
-                <div className="flex items-center justify-between h-14 px-4 sm:px-6 relative space-x-3">
-                    <Link href="/" className="flex items-center space-x-2">
-                        <img src="/AeolsuLogo-removebg-preview.png" alt="Logo" className="h-10 w-auto object-contain" />
-                        <div className="flex flex-col leading-tight hidden sm:flex">
-                            <span className="font-bold text-sm text-slate-100 font-display">Aeolus</span>
-                            <span className="text-xs text-slate-400 font-body">BITS Hyderabad</span>
-                        </div>
-                    </Link>
-                    
-                    <nav className="hidden md:flex items-center gap-6">
-                        {navItems.map((n) => (
-                            <a key={n.id} href={`/#${n.id}`} className="text-sm font-medium text-slate-400 hover:text-cyan-400 transition-colors">
-                                {n.label}
-                            </a>
-                        ))}
-                        <Button onClick={onCreateNew} size="sm" className="bg-cyan-500 text-slate-900 hover:bg-cyan-400 shadow-cyan-500/30">
-                            <Plus className="h-4 w-4 mr-2" /> Join Us
-                        </Button>
-                    </nav>
-
-                    <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-                        {mobileMenuOpen ? <X /> : <Menu />}
-                    </Button>
-                </div>
-            </motion.div>
-        </header>
-    );
-};
 
 type JoinFormData = {
   name: string;
@@ -95,17 +28,47 @@ const initialFormData: JoinFormData = {
   projectsWorkedOn: "",
 };
 
+const fieldClass =
+  "mt-2 w-full rounded-sm border border-strut bg-night/80 px-3 py-2.5 text-fog placeholder:text-haze transition-colors focus:border-gate focus:outline-none focus:ring-2 focus:ring-gate/30";
+
+const steps = [
+  { n: "01", title: "Apply", body: "Five minutes, right here. Tell us why, and what you have tinkered with. Coursework counts." },
+  { n: "02", title: "Talk", body: "A short interview with people from the sub-team you picked. Half technical, half getting to know you." },
+  { n: "03", title: "Build", body: "Join a project team and get a mentor. Your first workshop takes you from sketch to hover." },
+];
+
+const answers = [
+  { q: "No experience?", a: "Most members start with none. Workshops cover CAD, electronics and flight control from zero." },
+  { q: "How much time?", a: "Usually 5 to 10 hours a week. More in the weeks before a competition." },
+  { q: "Which branch?", a: "Any branch, any year. Nucleus also needs people who run events, money and outreach." },
+];
+
+function Field({
+  label,
+  hint,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <label className="block">
+      <span className="lab-label text-fog/90">{label}</span>
+      {hint && <span className="ml-2 text-xs text-haze">{hint}</span>}
+      {children}
+    </label>
+  );
+}
+
 export default function JoinPage() {
-  const router = useRouter();
   const [formData, setFormData] = useState<JoinFormData>(initialFormData);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [isError, setIsError] = useState(false);
 
-  // Theme Constants
-  const textColor = "text-slate-100";
-  const mutedTextColor = "text-slate-400";
-  const accentColor = "text-cyan-400";
+  const set = (key: keyof JoinFormData) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+    setFormData((prev) => ({ ...prev, [key]: e.target.value }));
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -123,10 +86,10 @@ export default function JoinPage() {
       const payload = (await response.json()) as { message?: string };
 
       if (!response.ok) {
-        throw new Error(payload.message ?? "Failed to submit the form.");
+        throw new Error(payload.message ?? "The application could not be sent. Check your connection and try again.");
       }
 
-      setStatusMessage("Application submitted successfully. We will reach out soon.");
+      setStatusMessage("Application sent. We will email you about next steps.");
       setFormData(initialFormData);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Something went wrong.";
@@ -138,138 +101,153 @@ export default function JoinPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 font-body text-slate-300 antialiased">
-      <Fonts />
-      
-      <FloatingHeader onCreateNew={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
+    <main className="mx-auto w-full max-w-6xl px-5 pb-24 md:px-8">
+      <PageIntro title="Join Aeolus" eyebrow="Recruitment open" measure="Apply → Talk → Build">
+        Open to every BPHC student, any branch, any year. We read every application and invite shortlisted students to
+        a short interview.
+      </PageIntro>
 
-      <main className="mx-auto w-full max-w-3xl px-4 md:px-6 py-20 md:py-28">
-        {/* Back Button */}
-        <div className="flex items-center mb-8">
-          <Button 
-            variant="ghost" 
-            onClick={() => router.push('/')} 
-            className="text-slate-400 hover:text-cyan-400 p-0 bg-transparent hover:bg-transparent group"
-          >
-            <ArrowLeft className="h-4 w-4 mr-2 transition-transform group-hover:-translate-x-1" />
-            Back to Home
-          </Button>
-        </div>
+      <ol className="grid gap-5 md:grid-cols-3">
+        {steps.map((st, i) => (
+          <li key={st.n} data-reveal style={{ "--reveal-delay": `${i * 0.08}s` } as React.CSSProperties} className="lab-card p-6">
+            <p className="font-mono text-sm text-gate">{st.n}</p>
+            <h2 className="lab-title mt-3 text-2xl">{st.title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-haze">{st.body}</p>
+          </li>
+        ))}
+      </ol>
 
-        {/* Hero Header */}
-        <div className="mb-12 text-center md:text-left">
-          <h1 className={`text-4xl md:text-5xl font-bold tracking-tight ${textColor} font-display mb-4`}>
-            Join Our <span className={accentColor}>Squadron</span>
-          </h1>
-          <p className={`${mutedTextColor} text-lg`}>
-            Ready to build the future of aerial robotics? Fill out the flight application below.
-          </p>
-        </div>
-
-        <Card className="border border-slate-700 bg-slate-800/50 backdrop-blur-sm shadow-xl">
-          <CardHeader>
-            <CardTitle className={`text-xl font-display ${textColor}`}>Application Form</CardTitle>
-          </CardHeader>
-
-          <CardContent>
-            <form onSubmit={handleSubmit} className="grid gap-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Input
-                  name="name"
-                  placeholder="Full Name"
-                  value={formData.name}
-                  onChange={(event) => setFormData((prev) => ({ ...prev, name: event.target.value }))}
-                  required
-                  className="border-slate-600 bg-slate-900/50 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500"
-                />
-
-                <Input
-                  name="idNumber"
-                  placeholder="BITS ID Number"
-                  value={formData.idNumber}
-                  onChange={(event) => setFormData((prev) => ({ ...prev, idNumber: event.target.value }))}
-                  required
-                  className="border-slate-600 bg-slate-900/50 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500"
-                />
+      <div className="mt-16 grid gap-14 md:grid-cols-[1fr_2fr]">
+        <aside className="space-y-6 text-haze md:pt-2">
+          <div className="lab-card flex items-center gap-3.5 p-4">
+            <DronePropLottie size={46} label="Spinning quadrotor recruitment indicator" />
+            <div>
+              <p className="lab-label text-fog/90">F-Block flight line</p>
+              <p className="mt-0.5 text-xs text-haze">Applications open across all 3 sub-teams</p>
+            </div>
+          </div>
+          <dl className="space-y-5 border-t border-strut pt-6">
+            {answers.map((x) => (
+              <div key={x.q}>
+                <dt className="font-display font-bold text-fog">{x.q}</dt>
+                <dd className="mt-1 text-sm leading-relaxed">{x.a}</dd>
               </div>
+            ))}
+          </dl>
+          <p className="lab-label border-t border-strut pt-6 text-haze">The three sub-teams</p>
+          <div>
+            <h2 className="font-display text-lg font-bold text-fog">Nucleus</h2>
+            <p className="mt-1 text-sm leading-relaxed">Runs the club: events, sponsorships, finances and outreach.</p>
+          </div>
+          <div>
+            <h2 className="font-display text-lg font-bold text-fog">Mechanical</h2>
+            <p className="mt-1 text-sm leading-relaxed">Airframes, CAD, structures, aerodynamics and fabrication.</p>
+          </div>
+          <div>
+            <h2 className="font-display text-lg font-bold text-fog">Avionics</h2>
+            <p className="mt-1 text-sm leading-relaxed">Flight controllers, electronics, firmware and autonomy software.</p>
+          </div>
+        </aside>
 
-              <Input
-                name="email"
-                type="email"
-                placeholder="BITS Email Address"
-                value={formData.email}
-                onChange={(event) => setFormData((prev) => ({ ...prev, email: event.target.value }))}
-                required
-                className="border-slate-600 bg-slate-900/50 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500"
-              />
+        <form onSubmit={handleSubmit} className="lab-card grid gap-6 p-6 md:p-8">
+          <p className="lab-label flex items-center justify-between border-b border-strut pb-4 text-haze">
+            <span>Application form</span>
+            <span>Takes about 5 min</span>
+          </p>
+          <div className="grid gap-6 md:grid-cols-2">
+            <Field label="Full name">
+              <input required name="name" autoComplete="name" value={formData.name} onChange={set("name")} className={fieldClass} />
+            </Field>
+            <Field label="BITS ID">
+              <input required name="idNumber" placeholder="2024A3PS0000H" value={formData.idNumber} onChange={set("idNumber")} className={fieldClass} />
+            </Field>
+          </div>
+          <Field label="BITS email">
+            <input
+              required
+              type="email"
+              name="email"
+              autoComplete="email"
+              placeholder="f2024xxxx@hyderabad.bits-pilani.ac.in"
+              value={formData.email}
+              onChange={set("email")}
+              className={fieldClass}
+            />
+          </Field>
+          <Field label="Sub-team you want to join">
+            <select required name="team" value={formData.team} onChange={set("team")} className={fieldClass}>
+              <option value="" disabled>
+                Choose one
+              </option>
+              <option>Nucleus</option>
+              <option>Mechanical</option>
+              <option>Avionics</option>
+              <option>Not sure yet</option>
+            </select>
+          </Field>
+          <Field label="GitHub profile" hint="Optional">
+            <input type="url" name="githubLink" placeholder="https://github.com/…" value={formData.githubLink} onChange={set("githubLink")} className={fieldClass} />
+          </Field>
+          <Field label="Why do you want to join Aeolus?">
+            <textarea required name="whyJoin" rows={4} value={formData.whyJoin} onChange={set("whyJoin")} className={fieldClass} />
+          </Field>
+          <Field label="Projects or experience" hint="Anything counts, including coursework and hobbies">
+            <textarea required name="projectsWorkedOn" rows={4} value={formData.projectsWorkedOn} onChange={set("projectsWorkedOn")} className={fieldClass} />
+          </Field>
 
-              <Input
-                name="team"
-                placeholder="Preferred Team (e.g., Aerodynamics, Avionics, Nucleus)"
-                value={formData.team}
-                onChange={(event) => setFormData((prev) => ({ ...prev, team: event.target.value }))}
-                required
-                className="border-slate-600 bg-slate-900/50 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500"
-              />
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="flex items-center justify-center gap-2 rounded-sm bg-gate px-6 py-3.5 font-display font-bold text-night transition-colors hover:bg-gate-hot disabled:opacity-60"
+          >
+            {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
+            {isSubmitting ? "Sending application…" : "Send application"}
+          </button>
 
-              <Input
-                name="githubLink"
-                type="url"
-                placeholder="GitHub Profile Link (Optional)"
-                value={formData.githubLink}
-                onChange={(event) => setFormData((prev) => ({ ...prev, githubLink: event.target.value }))}
-                className="border-slate-600 bg-slate-900/50 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500"
-              />
+          <p role="status" aria-live="polite" className={`text-sm ${isError ? "text-error" : "text-led"}`}>
+            {statusMessage}
+          </p>
+        </form>
+      </div>
 
-              <Textarea
-                name="whyJoin"
-                placeholder="Tell us why you want to join Aeolus..."
-                value={formData.whyJoin}
-                onChange={(event) => setFormData((prev) => ({ ...prev, whyJoin: event.target.value }))}
-                required
-                className="min-h-[120px] border-slate-600 bg-slate-900/50 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500"
-              />
-
-              <Textarea
-                name="projectsWorkedOn"
-                placeholder="List any technical projects or relevant experience..."
-                value={formData.projectsWorkedOn}
-                onChange={(event) => setFormData((prev) => ({ ...prev, projectsWorkedOn: event.target.value }))}
-                required
-                className="min-h-[120px] border-slate-600 bg-slate-900/50 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500"
-              />
-
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full bg-cyan-500 font-bold text-slate-900 hover:bg-cyan-400 transition-all shadow-lg shadow-cyan-500/20"
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                    Transmitting...
-                  </>
-                ) : (
-                  <>
-                    <Send className="h-4 w-4 mr-2" />
-                    Submit Application
-                  </>
-                )}
-              </Button>
-
-              {statusMessage && (
-                <p className={`text-center text-sm font-medium ${isError ? "text-red-400" : "text-emerald-400"}`}>
-                  {statusMessage}
-                </p>
-              )}
-            </form>
-          </CardContent>
-        </Card>
-      </main>
-
-      <footer className="bg-slate-900 border-t border-slate-800 py-12 text-center text-sm text-slate-500">
-        &copy; {new Date().getFullYear()} Aeolus — BITS Pilani, Hyderabad Campus.
-      </footer>
-    </div>
+      {/* Full FAQ */}
+      <section aria-labelledby="faq-title" className="mt-24 grid gap-10 md:grid-cols-[1fr_2fr]">
+        <div>
+          <h2 id="faq-title" className="lab-title text-3xl">
+            Questions
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-haze">
+            Anything else? Email{" "}
+            <a href="mailto:aeolus@hyderabad.bits-pilani.ac.in" className="text-fog underline decoration-gate underline-offset-4">
+              aeolus@hyderabad.bits-pilani.ac.in
+            </a>
+            .
+          </p>
+          <div className="mt-8 space-y-2 text-sm">
+            {[
+              { href: "/fleet", label: "See what we fly" },
+              { href: "/learn", label: "Start the tutorials now" },
+              { href: "/events", label: "Come to a workshop first" },
+            ].map((l) => (
+              <Link key={l.href} href={l.href} className="flex items-center gap-1.5 text-fog/85 hover:text-gate">
+                <ArrowUpRight className="h-3.5 w-3.5" />
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div className="border-t border-strut">
+          {faq.map((item) => (
+            <details key={item.q} className="group border-b border-strut">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-display text-lg font-bold text-fog [&::-webkit-details-marker]:hidden">
+                {item.q}
+                <Plus className="h-4 w-4 shrink-0 text-haze transition-transform group-open:rotate-45" aria-hidden />
+              </summary>
+              <p className="pb-6 pr-8 leading-relaxed text-haze">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }

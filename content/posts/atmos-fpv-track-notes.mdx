@@ -1,0 +1,31 @@
+---
+title: "Designing a 350 m Night FPV Track for ATMoS"
+date: "2025-11-12"
+author: "Aeolus Race Operations (Sample Draft)"
+category: "FPV Racing"
+featured: true
+draft: true
+summary: "Sample draft notes on gate geometry, LED visibility in FPV goggles, ELRS 2.4 GHz link separation, and pit-lane safety for campus night racing."
+---
+
+> **Sample Draft:** This post is a clearly marked placeholder draft demonstrating MDX technical notes for Aeolus. Replace or approve with final club race-ops notes before publishing.
+
+Running a night FPV track during **ATMoS** (following our DRL ’22, ’23, and ’24 tracks) turns an open campus athletics ground into a three-dimensional circuit over **350 m** long. At night, pilots navigate almost entirely by illuminated gate silhouettes and OSD horizon references.
+
+## 1. Gate contrast and approach lines
+
+Standard **5-inch racing quads** Built on 3K carbon-fibre frames close distance quickly on straights. To keep lines readable in analog and digital FPV feeds:
+
+- Alternate gate hues between magenta (`#f25ad6`) and high-visibility green (`#4ee6a6`) so consecutive gates never blend into a single rectangle on approach.
+- Anchor ground reference markers before hairpins so pilots can judge altitude during hard pitch-back braking.
+
+## 2. Radio & video channel management
+
+In a crowded college fest environment, clean RF discipline prevents failsafes:
+
+- Control links standardized around **ELRS 2.4 GHz** with pre-assigned packet rates and bounded output power in the pits.
+- Strict pit-mode enforcement: no VTX powers up on the bench while heats are airborne.
+
+## 3. Bench and pit-lane safety
+
+Every quad passing technical inspection follows our workshop rule: **props come off for any bench calibration or betaflight/firmware check**. Arming switches and failsafe drop behavior are verified before a pilot steps to the flight line.

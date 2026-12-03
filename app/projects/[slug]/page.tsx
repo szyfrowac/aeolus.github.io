@@ -1,23 +1,29 @@
 import Link from "next/link";
+import { records } from "@/lib/records";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Crosshair } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
-import { getProjectBySlug, projects } from "@/lib/projects";
+import { getProject, getProjects } from "@/lib/data";
+import { skipOptimise } from "@/lib/images";
+import { MissionPatch } from "@/components/site/mission-patch";
+import { SplitHeadline } from "@/components/site/split-headline";
+
+export const revalidate = 300;
+export const dynamicParams = true;
 
 type ProjectDetailPageProps = {
   params: Promise<{ slug: string }>;
 };
 
 export async function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return (await getProjects()).map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: ProjectDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getProject(slug);
 
   if (!project) {
     return {
@@ -27,72 +33,139 @@ export async function generateMetadata({ params }: ProjectDetailPageProps): Prom
   }
 
   return {
-    title: `${project.title} | Aeolus Projects`,
-    description: project.summary,
+    title: `${project.title} (${project.codename})`,
+    description: project.objective,
   };
 }
 
 export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getProject(slug);
 
   if (!project) {
     notFound();
   }
 
-  return (
-    <main className="min-h-screen bg-slate-900 px-4 py-14 text-slate-100 md:px-6">
-      <div className="mx-auto w-full max-w-4xl">
-        <Link href="/projects" className="mb-8 inline-flex items-center gap-2 text-sm text-slate-300 hover:text-cyan-300">
-          <ArrowLeft className="h-4 w-4" />
-          Back to projects
-        </Link>
+  const sorted = [...(await getProjects())];
+  const idx = sorted.findIndex((p) => p.slug === project.slug);
+  const next = sorted[(idx + 1) % sorted.length];
 
-        <article className="rounded-2xl border border-slate-700 bg-slate-800/60 p-6 backdrop-blur md:p-8">
-          <div className="relative mb-8 h-56 w-full overflow-hidden rounded-xl md:h-72">
-            <Image src={project.heroImage} alt={`${project.title} hero`} fill className="object-cover" priority />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-transparent to-transparent" />
+  return (
+    <main>
+      <div className="relative min-h-[440px] w-full overflow-hidden pt-28 md:min-h-[500px] md:pt-36">
+        <Image src={project.heroImage} alt="" fill priority sizes="100vw" unoptimized={skipOptimise(project.heroImage)} className="object-cover grayscale-[35%]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/80 to-night/50" />
+        <span aria-hidden className="reg-mark left-5 top-24 md:left-8 md:top-32" />
+        <span aria-hidden className="reg-mark right-5 top-24 md:right-8 md:top-32" />
+
+        <div className="relative mx-auto flex w-full max-w-4xl flex-col justify-end px-5 pb-12 pt-10 md:px-8">
+          <Link href="/projects" className="lab-label inline-flex w-fit items-center gap-2 text-fog/80 hover:text-fog">
+            <ArrowLeft className="h-4 w-4" />
+            All projects
+          </Link>
+
+          <div className="mt-6 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+            <MissionPatch
+              slug={project.slug}
+              codename={project.codename}
+              year={project.year}
+              type={project.type}
+              size={132}
+              className="drop-shadow-[0_12px_28px_rgba(8,9,11,0.85)]"
+            />
+            <div>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="rounded-sm border border-strut bg-night/80 px-2.5 py-1 font-mono text-xs tracking-[0.16em] text-fog">
+                  <span aria-hidden className="mr-2 inline-block h-1.5 w-1.5 bg-gate align-middle" />
+                  MISSION {project.codename}
+                </span>
+                <span className="font-mono text-sm text-fog/85">
+                  <span className={project.year === "Ongoing" ? "text-gate" : ""}>{project.year}</span>
+                  <span className="mx-2 text-haze">/</span>
+                  {project.type}
+                </span>
+              </div>
+              <SplitHeadline className="lab-title mt-3 text-4xl md:text-6xl">
+                {project.title}
+              </SplitHeadline>
+            </div>
           </div>
 
-          <header>
-            <div className="mb-4 flex flex-wrap items-center gap-3">
-              <Badge className="border-cyan-400/30 bg-cyan-900/40 text-cyan-200">{project.year}</Badge>
-              <Badge variant="outline" className="border-slate-500 text-slate-200">
-                {project.type}
-              </Badge>
-            </div>
-
-            <h1 className="text-3xl font-bold tracking-tight text-white md:text-4xl">{project.title}</h1>
-            <p className="mt-4 text-base leading-relaxed text-slate-300">{project.summary}</p>
-          </header>
-
-          <section className="mt-8 space-y-4">
-            {project.details.map((paragraph) => (
-              <p key={paragraph} className="leading-relaxed text-slate-200">
-                {paragraph}
+          <div className="mt-7 rounded-sm border border-strut bg-hull/85 p-4 backdrop-blur-md md:px-5 md:py-4">
+            <div className="flex items-start gap-3">
+              <Crosshair className="mt-0.5 h-5 w-5 shrink-0 text-gate" />
+              <p className="text-sm leading-relaxed text-fog md:text-base">
+                <span className="lab-label mr-2 text-haze">
+                  Mission objective:
+                </span>
+                <span className="text-balance">{project.objective}</span>
               </p>
-            ))}
-          </section>
+            </div>
+          </div>
+        </div>
+      </div>
 
-          <section className="mt-8">
-            <h2 className="text-lg font-semibold text-white">Highlights</h2>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {project.highlights.map((highlight) => (
-                <Badge key={highlight} variant="outline" className="border-cyan-500/50 text-cyan-200">
-                  {highlight}
-                </Badge>
+      <article className="mx-auto w-full max-w-4xl px-5 py-16 md:px-8">
+        <div className="grid gap-12 md:grid-cols-[2fr_1fr]">
+          <div>
+            <p className="text-xl leading-relaxed text-fog">
+              <span className="text-balance">{project.summary}</span>
+            </p>
+            <div className="mt-8 space-y-5">
+              {project.details.map((paragraph) => (
+                <p key={paragraph} className="leading-relaxed text-fog/80">
+                  {paragraph}
+                </p>
               ))}
             </div>
-          </section>
-
-          <div className="mt-10 border-t border-slate-700 pt-6">
-            <Link href="/projects" className="inline-flex items-center gap-2 text-cyan-300 hover:text-cyan-200">
-              Browse all projects
-              <ArrowRight className="h-4 w-4" />
-            </Link>
           </div>
-        </article>
-      </div>
+          <aside>
+            <h2 className="lab-label text-haze">Highlights</h2>
+            <ul className="mt-4 border-t border-strut">
+              {project.highlights.map((h, i) => (
+                <li key={h} data-reveal className="flex gap-3 border-b border-strut py-3 text-fog">
+                  <span className="font-mono text-xs leading-6 text-haze">{String(i + 1).padStart(2, "0")}</span>
+                  {h}
+                </li>
+              ))}
+            </ul>
+            {records[project.slug] && (
+              <section aria-labelledby="record-title" className="mt-10">
+                <h2 id="record-title" className="lab-label text-haze">Official record</h2>
+                <p className="mt-3 font-display text-lg font-bold text-gate">{records[project.slug].result}</p>
+                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-fog/85">
+                  {records[project.slug].facts.map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+                <p className="lab-label mt-4 text-haze">Sources</p>
+                <ul className="mt-2 space-y-1.5 text-sm">
+                  {records[project.slug].sources.map((src) => (
+                    <li key={src.href}>
+                      <a href={src.href} target="_blank" rel="noopener noreferrer" className="text-fog/85 underline decoration-strut underline-offset-4 hover:text-gate hover:decoration-gate">
+                        {src.label} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </aside>
+        </div>
+
+        <Link
+          href={`/projects/${next.slug}`}
+          className="group mt-20 flex items-center justify-between border-t border-strut pt-8"
+        >
+          <span>
+            <span className="lab-label block text-haze">Next mission · {next.codename}</span>
+            <span className="lab-title mt-2 block text-2xl transition-colors group-hover:text-gate md:text-3xl">
+              {next.title}
+            </span>
+          </span>
+          <ArrowRight className="h-6 w-6 text-haze transition-transform group-hover:translate-x-1 group-hover:text-gate" />
+        </Link>
+      </article>
     </main>
   );
 }
